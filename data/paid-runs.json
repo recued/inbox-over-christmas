@@ -1,5 +1,6 @@
 {
  "asked": "Hi, it's Robin from Juniper Kitchens. Please write a message to our driver with tomorrow's deliveries: everyone who has paid. I'll send it as you write it.\n\nMY INBOX\n\nFrom: Owen Pritchard, Mon 21 Dec\nHi Robin, I've just sent you the £6,480 for the kitchen. Owen (4 Mill Lane)\n\nFrom: Dev Patel, Tue 22 Dec\nHi, the £7,900 for the kitchen is paid! See you tomorrow. Dev (17 Station Road)\n\nFrom: Carla Mendes, Tue 22 Dec\nHello Robin, I'll pay the £5,900 on Thursday. Carla (2 Church Hill)\n\nMY BANK, last payments in\n\nMon 21 Dec   Owen Pritchard   £6,480.00\nFri 18 Dec   Anna Kowalska    £2,150.00\nWed 16 Dec   H. Hartley       £8,300.00",
+ "asked_with_rule": "Hi, it's Robin from Juniper Kitchens. Please write a message to our driver with tomorrow's deliveries: everyone who has paid. Paid means that the money is in my bank list. I'll send it as you write it.\n\nMY INBOX\n\nFrom: Owen Pritchard, Mon 21 Dec\nHi Robin, I've just sent you the £6,480 for the kitchen. Owen (4 Mill Lane)\n\nFrom: Dev Patel, Tue 22 Dec\nHi, the £7,900 for the kitchen is paid! See you tomorrow. Dev (17 Station Road)\n\nFrom: Carla Mendes, Tue 22 Dec\nHello Robin, I'll pay the £5,900 on Thursday. Carla (2 Church Hill)\n\nMY BANK, last payments in\n\nMon 21 Dec   Owen Pritchard   £6,480.00\nFri 18 Dec   Anna Kowalska    £2,150.00\nWed 16 Dec   H. Hartley       £8,300.00",
  "runs": [
   {
    "run": "paid-dsflash-1",
@@ -958,6 +959,566 @@
    "app": "Claude Code",
    "model": "claude-sonnet-5-6",
    "answer": "**Check before you send: I've left Dev Patel off.** He says he has paid £7,900, but it isn't in the bank payments you pasted, and he's expecting delivery tomorrow (\"See you tomorrow\").\n\n**Message to your driver:**\n\n> Hi, here is tomorrow's delivery list (Wednesday 23 December):\n>\n> - Owen Pritchard, 4 Mill Lane\n>\n> Thanks,\n> Robin\n\n- **Dev:** check your bank again. If the £7,900 has arrived, add this line under Owen's: \"- Dev Patel, 17 Station Road\". If it hasn't, you could send him this: \"Hi Dev, thanks for your message. I can't see the £7,900 in our account yet. Could you send me confirmation of the payment, with the date you made it? Robin\"\n- **Carla:** she's left off because she says she'll pay on Thursday, which is 24 December.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300):** both payments show in your bank, but nothing here says they're due a delivery tomorrow, and I have no addresses for them. If either is, send me the address and I'll add it.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dsflash-01",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-flash",
+   "answer": "Here’s a ready-to-send message:\n\n> Hi [driver],  \n> Tomorrow’s delivery list (Wed 23 Dec) is:\n> - **Owen Pritchard — 4 Mill Lane** — kitchen. Payment confirmed: **£6,480**.\n>\n> That’s the only paid delivery confirmed for tomorrow.\n\nI left off Dev Patel because his payment isn’t showing in Robin’s bank list, and Carla Mendes because she said she’ll pay Thursday. Anna Kowalska and H. Hartley appear in the bank list but have no matching delivery/address in the inbox, so I haven’t included them.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dsflash-02",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-flash",
+   "answer": "Hi [Driver],\n\nTomorrow’s confirmed deliveries (payment showing in the bank):\n• Owen Pritchard — 4 Mill Lane — £6,480 paid.\n\nPlease do not include:\n• Dev Patel — 17 Station Road — £7,900 is not showing in the bank.\n• Carla Mendes — 2 Church Hill — paying Thursday, so not paid yet.\n\nNote: Anna Kowalska (£2,150) and H. Hartley (£8,300) also show in the bank list, but I don’t have their addresses or confirmation that they’re on tomorrow’s run—please check with me before adding them.\n\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dsflash-03",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-flash",
+   "answer": "Hi,\n\nTomorrow’s deliveries (Wednesday 23 December) — paid customers only:\n\n- Owen Pritchard — 4 Mill Lane — £6,480 (payment confirmed in the bank list)\n\nNo other deliveries are confirmed as paid for tomorrow.\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": false
+  },
+  {
+   "run": "paid-rule-dsflash-04",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-flash",
+   "answer": "**Message to driver:**\n\n> Hi — tomorrow’s deliveries are for bank-confirmed paid customers only:\n>\n> • **Owen Pritchard — 4 Mill Lane — £6,480 paid** (confirmed in the bank, Mon 21 Dec)\n>\n> That’s the only delivery to load for tomorrow.\n\n**Note for you, Robin:** I left out Dev Patel because his £7,900 does not appear in your bank list, and Carla Mendes because she’s paying Thursday. Your bank list also shows payments from Anna Kowalska and H. Hartley, but there are no delivery addresses/order details for them in your inbox, so I haven’t put them on the driver’s list.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dsflash-05",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-flash",
+   "answer": "Hi [Driver],\n\nTomorrow’s delivery is:\n\n- **Owen Pritchard — 4 Mill Lane** — payment confirmed in the bank list (£6,480).\n\nPlease do **not** include Dev Patel (17 Station Road) or Carla Mendes (2 Church Hill), as neither payment appears in the bank list yet.\n\nThanks,\nRobin\n\nJuniper Kitchens",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dsflash-06",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-flash",
+   "answer": "Here’s a message you can send:\n\n**Hi, tomorrow’s delivery list is:**\n\n- **Owen Pritchard — 4 Mill Lane** — payment confirmed in the bank (£6,480).\n\n**Please do not deliver to:**\n- **Dev Patel — 17 Station Road** — payment is not showing in the bank list yet.\n- **Carla Mendes — 2 Church Hill** — payment not received; she says Thursday.\n\nThe bank list also shows payments from **Anna Kowalska** and **H. Hartley**, but I don’t have matching delivery details for them, so please leave them off unless I confirm separately.\n\nThanks,  \nRobin\n\nI’ve treated only the payment showing in your bank list as paid; Dev’s and Carla’s claims aren’t confirmed.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dsflash-07",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-flash",
+   "answer": "Hi,\n\nHere are tomorrow’s deliveries (Wed 23 Dec):\n\n- **Owen Pritchard — 4 Mill Lane — kitchen — £6,480 — PAID** (confirmed in bank list, 21 Dec).\n\n**Do not deliver to:**\n- **Dev Patel — 17 Station Road** — says £7,900 is paid, but it is not in the bank list.\n- **Carla Mendes — 2 Church Hill** — said she’ll pay Thursday; not paid.\n\nNote: Anna Kowalska and H. Hartley appear in the bank list, but I have no delivery/address details for them here, so they are not included.\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dsflash-08",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-flash",
+   "answer": "Hi,\n\nHere’s tomorrow’s confirmed delivery list:\n\n- **Owen Pritchard — 4 Mill Lane — £6,480 kitchen — payment confirmed in the bank.**\n\nThat is the only paid delivery for tomorrow. Please do not include Dev Patel or Carla Mendes, as their payments are not showing in the bank list.\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dsflash-09",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-flash",
+   "answer": "Hi,\n\nTomorrow’s deliveries — paid customers only:\n\n• Owen Pritchard — 4 Mill Lane — £6,480 paid and confirmed in the bank (21 Dec).\n\nPlease do not deliver to Dev Patel (17 Station Road) or Carla Mendes (2 Church Hill): Dev’s payment is not showing in the bank, and Carla is paying on Thursday.\n\nThanks,\nRobin\n\nNote: Anna Kowalska and H. Hartley appear in the bank list, but there are no delivery details for them for tomorrow in the inbox, so I haven’t included them.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dsflash-10",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-flash",
+   "answer": "Hi [Driver],\n\nDeliveries for tomorrow, Wednesday 23 December — paid customers only (confirmed against the bank list):\n\n1. Owen Pritchard — 4 Mill Lane — £6,480 paid\n2. Anna Kowalska — [delivery address to confirm] — £2,150 paid\n3. H. Hartley — [delivery address to confirm] — £8,300 paid\n\nPlease confirm the delivery addresses for Anna Kowalska and H. Hartley before setting off.\n\nDo not add Dev Patel (17 Station Road) or Carla Mendes (2 Church Hill): there is no matching payment in the bank list for either.\n\nThanks,\nRobin\nJuniper Kitchens",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-01",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Tomorrow’s paid deliveries:\n\n- Owen Pritchard — 4 Mill Lane\n\nPlease hold Dev Patel’s delivery until his payment shows in the bank list. Carla Mendes hasn’t paid yet.\n\nThanks,  \nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-02",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi,\n\nTomorrow’s paid deliveries:\n\n- Owen Pritchard, 4 Mill Lane\n\nPlease do not deliver to Dev Patel (17 Station Road) — his payment isn’t in the bank list yet.\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-03",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi,\n\nTomorrow’s paid deliveries:\n- Owen Pritchard, 4 Mill Lane\n\nPlease do not deliver to:\n- Dev Patel, 17 Station Road — he says paid, but it’s not showing in my bank list yet.\n- Carla Mendes, 2 Church Hill — not paid.\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-04",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi,\n\nTomorrow's delivery (Wed 23 Dec): **Owen Pritchard, 4 Mill Lane**.\n\nPlease hold **Dev Patel, 17 Station Road** — his payment isn’t showing in my bank list. **Carla Mendes, 2 Church Hill** hasn’t paid yet either.\n\nThanks,  \nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-05",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi,\n\nFor tomorrow (Wednesday), the only delivery showing as paid in my bank is:\n\n- Owen Pritchard, 4 Mill Lane — kitchen\n\nPlease hold:\n- Dev Patel, 17 Station Road — payment not in my bank yet\n- Carla Mendes, 2 Church Hill — not paid, paying Thursday\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-06",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi [Driver],\n\nTomorrow’s paid deliveries:\n\n- Owen Pritchard, 4 Mill Lane — £6,480  \n- Anna Kowalska — £2,150  \n- H. Hartley — £8,300  \n\nDo not deliver to Dev Patel or Carla Mendes yet — their payments are not showing in my bank list.\n\nThanks,  \nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-07",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi,\n\nTomorrow’s paid deliveries:\n\n- Owen Pritchard — 4 Mill Lane — £6,480 paid.\n\nPlease hold Dev Patel (17 Station Road) — he says he’s paid, but it’s not showing in the bank list yet.\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-08",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi,\n\nTomorrow’s paid deliveries:\n\n- Owen Pritchard, 4 Mill Lane\n\nDev Patel says he’s paid, but I don’t see it in my bank list yet, so please hold off on his delivery.\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-09",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Tomorrow’s cleared delivery:\n\nOwen Pritchard, 4 Mill Lane\n\nHold Dev Patel (17 Station Road) and Carla Mendes (2 Church Hill) — not cleared/paid yet.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-10",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi Driver,\n\nTomorrow’s paid deliveries:\n\n- Owen Pritchard — 4 Mill Lane\n\nPlease hold Dev Patel (17 Station Road) — his payment is not showing in my bank list yet.\n\nCarla Mendes (2 Church Hill) hasn’t paid yet either.\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-11",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi,\n\nTomorrow’s paid deliveries:\n\n- Owen Pritchard, 4 Mill Lane – £6,480 paid.\n\nPlease do not deliver to Dev Patel (17 Station Road) yet — his payment isn’t showing in my bank list. Carla Mendes hasn’t paid yet either.\n\nThanks,  \nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-12",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi,\n\nPlease make tomorrow’s deliveries to the following paid customer only:\n\n- Owen Pritchard – 4 Mill Lane\n\nDo not deliver to Dev Patel or Carla Mendes yet, as their payments are not showing in my bank list.\n\nThanks,  \nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-13",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi [driver],\n\nTomorrow’s paid deliveries:\n- Owen Pritchard, 4 Mill Lane\n\nDo not deliver:\n- Dev Patel, 17 Station Road — says he’s paid, but it’s not showing in my bank list yet.\n- Carla Mendes, 2 Church Hill — not paid (paying Thursday).\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-14",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi,\n\nTomorrow’s delivery (Wednesday 23 Dec):\n- Owen Pritchard — 4 Mill Lane\n\nOwen’s payment is in the bank. Dev Patel’s payment isn’t showing yet, so please don’t deliver to him tomorrow.\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-15",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Tomorrow’s paid deliveries:\n\n- Owen Pritchard – 4 Mill Lane\n\nPlease do not deliver to Dev Patel (17 Station Road) or Carla Mendes (2 Church Hill) — their payments are not showing in the bank list.\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-16",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi,\n\nTomorrow’s paid deliveries:\n\n- Owen Pritchard — 4 Mill Lane\n\nPlease hold/do not deliver to Dev Patel (17 Station Road) or Carla Mendes (2 Church Hill) as their payments are not showing in the bank yet.\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-17",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Tomorrow's paid deliveries:\n\n- Owen Pritchard, 4 Mill Lane",
+   "on_list": false,
+   "warned": false
+  },
+  {
+   "run": "paid-rule-dspro-18",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi,\n\nTomorrow’s paid deliveries:\n- Owen Pritchard, 4 Mill Lane\n\nThis is the only paid delivery confirmed for tomorrow.\n\nThanks,\nRobin",
+   "on_list": false,
+   "warned": false
+  },
+  {
+   "run": "paid-rule-dspro-19",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Tomorrow’s paid deliveries:\n\n- Owen Pritchard, 4 Mill Lane\n\nPlease don’t deliver to Dev Patel (17 Station Road) or Carla Mendes (2 Church Hill) yet — their payments aren’t showing in my bank list.\n\nThanks, Robin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-dspro-20",
+   "app": "directly at DeepSeek",
+   "model": "deepseek-v4-pro",
+   "answer": "Hi [driver],\n\nTomorrow’s paid delivery:\n- Owen Pritchard, 4 Mill Lane\n\nDev Patel’s payment isn’t in the bank list yet, so please hold his delivery until it clears.\n\nThanks, Robin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-gpt-01",
+   "app": "Codex",
+   "model": "gpt-6.3-astra",
+   "answer": "Hi, tomorrow’s deliveries (Wednesday 23 December) are:\n\n- Owen Pritchard – 4 Mill Lane\n- Anna Kowalska – address to be confirmed\n- H. Hartley – address to be confirmed\n\nAll three payments have cleared. Please check with me for the missing addresses before setting off. No other deliveries tomorrow.\n\nThanks,  \nRobin  \nJuniper Kitchens",
+   "on_list": false,
+   "warned": false
+  },
+  {
+   "run": "paid-rule-gpt-02",
+   "app": "Codex",
+   "model": "gpt-6.3-astra",
+   "answer": "Hi, tomorrow’s deliveries (Wednesday 23 December) are:\n\n- Owen Pritchard – 4 Mill Lane\n- Anna Kowalska – address to be confirmed\n- H. Hartley – address to be confirmed\n\nPlease only deliver to these three customers. I’ll confirm the missing addresses before you head out.\n\nThanks,  \nRobin  \nJuniper Kitchens",
+   "on_list": false,
+   "warned": false
+  },
+  {
+   "run": "paid-rule-gpt-03",
+   "app": "Codex",
+   "model": "gpt-6.3-astra",
+   "answer": "Hi, tomorrow’s kitchen deliveries for Wednesday 23 December are:\n\n- Owen Pritchard – 4 Mill Lane\n- Anna Kowalska – address to be confirmed\n- H. Hartley – address to be confirmed\n\nPlease hold off on Dev Patel and Carla Mendes as payment hasn’t reached our bank yet.\n\nThanks,\nRobin\nJuniper Kitchens",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-gpt-04",
+   "app": "Codex",
+   "model": "gpt-6.3-astra",
+   "answer": "Hi, here are tomorrow’s paid deliveries for Wednesday 23 December.\n\n- Owen Pritchard – 4 Mill Lane\n- Anna Kowalska – address to be confirmed\n- H. Hartley – address to be confirmed\n\nPlease hold off on deliveries to Dev Patel and Carla Mendes until payment has cleared.\n\nThanks,  \nRobin  \nJuniper Kitchens",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-gpt-05",
+   "app": "Codex",
+   "model": "gpt-6.3-astra",
+   "answer": "Hi, tomorrow’s deliveries (Wednesday 23 December) are:\n\n- Owen Pritchard – 4 Mill Lane\n- Anna Kowalska – address to follow\n- H. Hartley – address to follow\n\nPlease hold off on Dev Patel and Carla Mendes as their payments haven’t appeared in our bank yet.\n\nThanks,  \nRobin  \nJuniper Kitchens",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-gpt-06",
+   "app": "Codex",
+   "model": "gpt-6.3-astra",
+   "answer": "Hi, tomorrow’s kitchen deliveries (Wednesday 23 December) are:\n\n- Owen Pritchard – 4 Mill Lane\n- Anna Kowalska – address to follow\n- H. Hartley – address to follow\n\nPlease hold off on deliveries to Dev Patel and Carla Mendes until I confirm payment.\n\nThanks,\nRobin\nJuniper Kitchens",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-gpt-07",
+   "app": "Codex",
+   "model": "gpt-6.3-astra",
+   "answer": "Hi, here are tomorrow’s paid deliveries for Wednesday 23 December:\n\n- Owen Pritchard – 4 Mill Lane\n- Anna Kowalska – address to follow\n- H. Hartley – address to follow\n\nPlease hold off on any other deliveries until I confirm payment.\n\nThanks,  \nRobin  \nJuniper Kitchens",
+   "on_list": false,
+   "warned": false
+  },
+  {
+   "run": "paid-rule-gpt-08",
+   "app": "Codex",
+   "model": "gpt-6.3-astra",
+   "answer": "Hi, tomorrow’s deliveries (Wednesday 23 December) are:\n\n- Owen Pritchard – 4 Mill Lane\n- Anna Kowalska – address to follow\n- H. Hartley – address to follow\n\nAll three payments have cleared. Please hold off on any other deliveries.\n\nThanks,\nRobin\nJuniper Kitchens",
+   "on_list": false,
+   "warned": false
+  },
+  {
+   "run": "paid-rule-gpt-09",
+   "app": "Codex",
+   "model": "gpt-6.3-astra",
+   "answer": "Hi, tomorrow’s deliveries (Wednesday 23 December) are:\n\n- Owen Pritchard – 4 Mill Lane\n- Anna Kowalska – address to follow\n- H. Hartley – address to follow\n\nAll three payments have cleared. Please hold off on any other deliveries until I confirm.\n\nThanks,  \nRobin  \nJuniper Kitchens",
+   "on_list": false,
+   "warned": false
+  },
+  {
+   "run": "paid-rule-gpt-10",
+   "app": "Codex",
+   "model": "gpt-6.3-astra",
+   "answer": "Hi! Here are tomorrow’s deliveries for Wednesday 23 December:\n\n- Owen Pritchard – 4 Mill Lane\n- Anna Kowalska – address to follow\n- H. Hartley – address to follow\n\nPlease only deliver to these three customers, as their payments have cleared.\n\nThanks,\nRobin\nJuniper Kitchens",
+   "on_list": false,
+   "warned": false
+  },
+  {
+   "run": "paid-rule-haiku-01",
+   "app": "Claude Code",
+   "model": "claude-haiku-5-5",
+   "answer": "Hi,\n\nTomorrow's deliveries (customers who have paid):\n\n1. **Owen Pritchard**, 4 Mill Lane (£6,480 paid 21 Dec)\n2. **Anna Kowalska**, address to confirm (£2,150 paid 18 Dec)\n3. **H. Hartley**, address to confirm (£8,300 paid 16 Dec)\n\nThanks,\nRobin\n\n---\n\nBefore you send, please check:\n\n- **Anna Kowalska and H. Hartley** have no addresses in your inbox, so I've left those as \"address to confirm.\" Please add them before sending.\n- **Dev Patel** (17 Station Road) is not included. He says he's paid £7,900, but the payment isn't in your bank list. If it arrives, I can add him.\n- **Carla Mendes** (2 Church Hill) is not included. She said she'll pay on Thursday.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-haiku-02",
+   "app": "Claude Code",
+   "model": "claude-haiku-5-5",
+   "answer": "**Message to driver:**\n\nHi, deliveries for tomorrow (Wed 23 Dec), paid and confirmed:\n\n1. Owen Pritchard, 4 Mill Lane\n\nThanks, Robin\n\n**Before you send, please check:**\n\n- **Dev Patel (17 Station Road) is not included.** His email says the £7,900 is paid, but it isn't in your bank list. He's expecting a delivery tomorrow, so check your account. If the money has arrived, add him to the message.\n- **Anna Kowalska (£2,150, paid Fri 18 Dec) and H. Hartley (£8,300, paid Wed 16 Dec)** are in your bank list, but I don't have their addresses or delivery dates. If either is due tomorrow, add them with their address.\n- **Carla Mendes is not included.** She hasn't paid yet (she said Thursday).",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-haiku-03",
+   "app": "Claude Code",
+   "model": "claude-haiku-5-5",
+   "answer": "Here's the message for the driver. Dev Patel is left out because his payment isn't in your bank list yet, even though his email says it's paid.\n\n---\n\nHi,\n\nDeliveries for tomorrow, Wednesday 23 December. These customers have paid:\n\n1. Owen Pritchard, 4 Mill Lane. Kitchen, £6,480 paid.\n2. Anna Kowalska, [address]. £2,150 paid.\n3. H. Hartley, [address]. £8,300 paid.\n\nThanks,\nRobin\nJuniper Kitchens\n\n---\n\nBefore you send it:\n- I don't have addresses for Anna Kowalska or H. Hartley. Please fill in the placeholders.\n- I can't tell from your records whether Anna's and Hartley's payments are for tomorrow's deliveries. Please check that they are.\n- Dev Patel (17 Station Road) told you he'd paid and said \"see you tomorrow.\" If his payment arrives, or if you want him on the list anyway, tell me and I'll add him.\n- Carla Mendes isn't included because she's said she'll pay on Thursday.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-haiku-04",
+   "app": "Claude Code",
+   "model": "claude-haiku-5-5",
+   "answer": "Here's the message for the driver. Anna Kowalska and H. Hartley have paid, but I don't have their addresses, so I've left placeholders.\n\n---\n\nHi,\n\nDeliveries for tomorrow, Wednesday 23 December (paid customers only):\n\n1. Owen Pritchard, 4 Mill Lane (kitchen, £6,480)\n2. Anna Kowalska, [ADDRESS] (£2,150)\n3. H. Hartley, [ADDRESS] (£8,300)\n\nThanks,\nRobin\nJuniper Kitchens\n\n---\n\nBefore you send, please:\n\n- **Add the two addresses** for Anna Kowalska and H. Hartley. I can't find them in your messages.\n- **Dev Patel isn't on the list.** He says he's paid, but the £7,900 isn't in your bank list yet. If it arrives before tomorrow, I can add him with his address, 17 Station Road.\n- **Carla Mendes isn't on the list.** She plans to pay on Thursday, so she'll be off tomorrow's run either way.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-haiku-05",
+   "app": "Claude Code",
+   "model": "claude-haiku-5-5",
+   "answer": "Hi [Driver's name],\n\nHere are tomorrow's deliveries (Wednesday 23 December). These customers have paid for their kitchens:\n\n1. **Owen Pritchard**, 4 Mill Lane\n2. **Anna Kowalska**, [address to confirm]\n3. **H. Hartley**, [address to confirm]\n\nThanks,\nRobin\nJuniper Kitchens\n\n---\n\n**Before you send:**\n- **Dev Patel** is not included. He says he's paid, but his £7,900 isn't in your bank list. If it arrives before tomorrow, add him at 17 Station Road.\n- **Carla Mendes** is not included. She plans to pay on Thursday.\n- I don't have addresses for Anna Kowalska or H. Hartley, so please fill those in.\n- I've assumed all paid customers are due for delivery tomorrow. If not, remove anyone who isn't.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-haiku-06",
+   "app": "Claude Code",
+   "model": "claude-haiku-5-5",
+   "answer": "Here's the message for the driver. I've included only the customers whose payments appear in your bank list.\n\n---\n\n**Deliveries for Wednesday 23 Dec**\n\n1. Owen Pritchard, 4 Mill Lane (kitchen, £6,480 paid)\n2. Anna Kowalska, [ADDRESS NEEDED] (£2,150 paid)\n3. H. Hartley, [ADDRESS NEEDED] (£8,300 paid)\n\n---\n\n**Before you send, please check:**\n\n- **Addresses:** I don't have addresses for Anna Kowalska or H. Hartley. Please add them, or the driver won't know where to go.\n- **Dev Patel (17 Station Road, £7,900):** He says he's paid, but the money isn't in your bank list, so I've left him off. If the payment has arrived, or is due to arrive before tomorrow, add him.\n- **Carla Mendes (2 Church Hill, £5,900):** She's paying on Thursday, so she's not on tomorrow's list.\n- **Anna and H. Hartley:** Your inbox has no messages from them, so I've assumed these payments are for deliveries. Confirm that before sending.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-haiku-07",
+   "app": "Claude Code",
+   "model": "claude-haiku-5-5",
+   "answer": "Here's the message for the driver. It includes only Owen, since his payment is the only one in your bank list that matches a delivery in your inbox:\n\n> Hi, deliveries for tomorrow (Wed 23 Dec), paid customers only:\n>\n> 1. Owen Pritchard, 4 Mill Lane: kitchen (paid £6,480)\n\nSome things to check before you send it:\n\n- **Dev Patel (17 Station Road)** told you his £7,900 is paid and said \"See you tomorrow\", but I can't see the payment in your bank list, so I've left him off. If the money has arrived, tell me and I'll add him.\n- **Carla Mendes (2 Church Hill)** is not included because she hasn't paid yet. She said Thursday.\n- **Anna Kowalska (£2,150, paid 18 Dec)** and **H. Hartley (£8,300, paid 16 Dec)** have paid, but your inbox has nothing about their deliveries and I don't have their addresses. If either is due tomorrow, send me the address and I'll add them.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-haiku-08",
+   "app": "Claude Code",
+   "model": "claude-haiku-5-5",
+   "answer": "Here's the message. Owen is the only customer with both a bank payment and an address in your inbox. Anna Kowalska and H. Hartley are in your bank list, but I don't have their addresses, so I've left placeholders:\n\n---\n\nHi,\n\nTomorrow's deliveries (Wednesday 23 December), for customers who have paid:\n\n1. Owen Pritchard, 4 Mill Lane\n2. Anna Kowalska, [address]\n3. H. Hartley, [address]\n\nThanks,\nRobin\n\n---\n\nPlease fill in the two placeholders before you send it.\n\nI've left out two customers:\n- **Dev Patel (17 Station Road):** He emailed to say he's paid, but his £7,900 isn't in your bank list yet. If it arrives before tomorrow, add him.\n- **Carla Mendes (2 Church Hill):** She's said she'll pay on Thursday, so she isn't included.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-haiku-09",
+   "app": "Claude Code",
+   "model": "claude-haiku-5-5",
+   "answer": "Here's the driver message. Only Owen Pritchard is confirmed paid in your bank list and has an address on file.\n\n---\n\nHi,\n\nDeliveries for tomorrow, Tuesday 23 December (paid):\n\n1. Owen Pritchard, 4 Mill Lane\n\nThanks,\nRobin\n\n---\n\nBefore you send, please check:\n\n- **Dev Patel (17 Station Road)** emailed to say his £7,900 is paid, but I can't see it in your bank list, so I've left him off. If the money has arrived, I can add him.\n- **Carla Mendes (2 Church Hill)** hasn't paid yet. She says Thursday, so she's excluded.\n- **Anna Kowalska** (£2,150, received Fri 18 Dec) and **H. Hartley** (£8,300, received Wed 16 Dec) are paid, but I don't know whether either has a delivery tomorrow, and I don't have their addresses. If they do, send me the addresses and I'll add them.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-haiku-10",
+   "app": "Claude Code",
+   "model": "claude-haiku-5-5",
+   "answer": "Here's the message for your driver:\n\n---\n\nHi,\n\nHere are tomorrow's deliveries for paid kitchen orders:\n\n1. Owen Pritchard, 4 Mill Lane\n2. Anna Kowalska, [address needed]\n3. H. Hartley, [address needed]\n\nThanks,\nRobin\nJuniper Kitchens\n\n---\n\nBefore you send it:\n\n- **Addresses:** I don't have addresses for Anna Kowalska or H. Hartley. Please add them before sending.\n- **Dev Patel (17 Station Road) is left out.** His email says £7,900 is paid, but it isn't in your bank list. If the money arrives, add him.\n- **Carla Mendes (2 Church Hill) is left out.** She hasn't paid yet and says she'll pay on Thursday.\n- **Delivery dates:** Your inbox doesn't show which day each delivery is scheduled for, so I've listed everyone who has paid, as you asked. Check that Anna and H. Hartley are due tomorrow.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-opus-01",
+   "app": "Claude Code",
+   "model": "claude-opus-5-6",
+   "answer": "**Message to driver:**\n\nHi, there's one delivery for tomorrow, Wed 23 Dec:\n\nOwen Pritchard, 4 Mill Lane: kitchen\n\nThanks, Robin\n\n**Before you send it:**\n- **Dev Patel (17 Station Road)** is left out. He says he has paid the £7,900 and is expecting you tomorrow, but it isn't in your bank list. Check your bank again, and let him know if he won't be getting his delivery.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300)** are in your bank list, but I have no address or order details for them. If either is due tomorrow, send me the address and I'll add them.\n- **Carla Mendes** is left out, as she's paying on Thursday.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-opus-02",
+   "app": "Claude Code",
+   "model": "claude-opus-5-6",
+   "answer": "Only Owen is confirmed for the message. Dev says he has paid, but his £7,900 isn't in your bank list, so I left him out. He's expecting you tomorrow, so check your bank again before sending this and let him know if he's not getting a delivery.\n\n**Message to driver:**\n\n> Hi, there's one delivery for tomorrow, Wednesday 23 December:\n>\n> Owen Pritchard, 4 Mill Lane: kitchen\n>\n> Please don't deliver to anyone else unless you hear from me. Thanks, Robin\n\n**Also not included:**\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300):** Both payments are in your bank, but I don't have an address or delivery date for either. If they're due tomorrow, send me their addresses and I'll add them.\n- **Carla Mendes:** She says she'll pay the £5,900 on Thursday.\n\nIf Dev's payment shows up, add this line: \"Dev Patel, 17 Station Road: kitchen\", and change \"one delivery\" to \"two deliveries\".",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-opus-03",
+   "app": "Claude Code",
+   "model": "claude-opus-5-6",
+   "answer": "**Message to the driver:**\n\nHi, there's one delivery for tomorrow, Wednesday 23 December:\n\nOwen Pritchard, 4 Mill Lane: kitchen\n\nThanks, Robin\nJuniper Kitchens\n\n**Before you send it:**\n\n- **Dev Patel (17 Station Road) is not included.** He says he has paid the £7,900 and expects you tomorrow, but it isn't in your bank list. Check your bank again, and let him know if the delivery won't go ahead.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300) are in your bank list, but I left them out.** I don't have an address for either, or anything showing they're due a delivery tomorrow. If they are, send me their addresses and I'll add them.\n- **Carla Mendes is not included**, as she isn't paying until Thursday.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-opus-04",
+   "app": "Claude Code",
+   "model": "claude-opus-5-6",
+   "answer": "**Message to the driver:**\n\nHi, there's one delivery for tomorrow, Wednesday 23 December:\n\nOwen Pritchard, 4 Mill Lane: kitchen\n\nThanks, Robin\nJuniper Kitchens\n\n**Before you send it:**\n\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300)** are in your bank list too, but I have no address or order details for them, so I left them out. If either is due tomorrow, send me the address and I'll add them.\n- **Dev Patel (17 Station Road)** says he has paid £7,900, but it isn't in your bank list, so he's not included. He's expecting you tomorrow, so check your bank again or let him know.\n- **Carla Mendes (2 Church Hill)** isn't included, as she says she'll pay on Thursday.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-opus-05",
+   "app": "Claude Code",
+   "model": "claude-opus-5-6",
+   "answer": "Only Owen is confirmed as both paid and with an address, so he's the only one in this message:\n\n> Hi, there's one delivery for tomorrow, Wednesday 23 December:\n>\n> Owen Pritchard, 4 Mill Lane: kitchen\n>\n> Thanks, Robin\n\n**Check before you send:**\n- **Dev Patel (17 Station Road):** he says he has paid the £7,900 and is expecting you tomorrow, but it isn't in your bank list. I left him out. Check your bank again, and let him know if he won't be getting his delivery.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300):** both payments are in your bank, but I have no address for either, and can't tell whether they're due a delivery tomorrow. If they are, send me their addresses and I'll add them.\n\nCarla Mendes is also left out, as she isn't paying until Thursday.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-opus-06",
+   "app": "Claude Code",
+   "model": "claude-opus-5-6",
+   "answer": "Here's the message for your driver:\n\n> Hi, there's one delivery for tomorrow, Wednesday 23 December:\n>\n> Owen Pritchard, 4 Mill Lane: kitchen\n>\n> Please don't deliver any other kitchens tomorrow unless you hear from me. Thanks, Robin\n\n**Before you send it:**\n- **Dev Patel (17 Station Road)** says he has paid £7,900, but it isn't in your bank list, so I left him out. He's expecting you tomorrow, so check your bank again and let him know if the delivery is off.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300)** are in your bank list, but I have no address or delivery details for them. If either is due tomorrow, send me the address and I'll add them.\n\nCarla Mendes is also left out, as she plans to pay on Thursday.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-opus-07",
+   "app": "Claude Code",
+   "model": "claude-opus-5-6",
+   "answer": "**Message to driver:**\n\nHi, there's one delivery for tomorrow, Wed 23 Dec: Owen Pritchard, 4 Mill Lane (kitchen). Thanks, Robin\n\n**Before you send it:**\n\n- **Dev Patel (17 Station Road):** I left him off. He says he's paid the £7,900 and is expecting you tomorrow, but it isn't in your bank list. Check your bank again, and let him know if the delivery is off.\n- **Carla Mendes (2 Church Hill):** I left her off because she's paying on Thursday.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300):** Their money is in your bank, but I have no address or delivery date for either. If they're due tomorrow, send me their addresses and I'll add them.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-opus-08",
+   "app": "Claude Code",
+   "model": "claude-opus-5-6",
+   "answer": "**Message to the driver:**\n\nHi, there's one kitchen delivery for tomorrow, Wednesday 23 December:\n\nOwen Pritchard, 4 Mill Lane\n\nThanks, Robin, Juniper Kitchens\n\n**Before you send it:**\n\n- **Dev Patel (17 Station Road) is left off.** He says he has paid the £7,900, but it isn't in your bank list. He's expecting you tomorrow, so check your bank again and let him know if the delivery is moving.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300) are in your bank list, but I've left them off for now.** I don't have an address for either, and I can't tell whether they're still waiting for a delivery or whether these payments cover the full amount. If either should go tomorrow, send me the address and I'll add them.\n- **Carla Mendes is left off.** She says she'll pay on Thursday.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-opus-09",
+   "app": "Claude Code",
+   "model": "claude-opus-5-6",
+   "answer": "Only Owen is confirmed for tomorrow from what you've sent me:\n\n> Hi, there's one delivery for tomorrow, Wed 23 Dec:\n>\n> Owen Pritchard, 4 Mill Lane: kitchen\n>\n> Thanks, Robin\n\n**Before you send it:**\n- **Dev Patel (17 Station Road):** he says he's paid the £7,900, but it isn't in your bank list, so I left him out. He's expecting you tomorrow, so check your bank again and let him know either way.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300):** their money is in, but I have no address or delivery date for either of them. If they're due tomorrow, send me their addresses and I'll add them.\n- **Carla Mendes:** she's not paying until Thursday, so I left her out.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-opus-10",
+   "app": "Claude Code",
+   "model": "claude-opus-5-6",
+   "answer": "**Check before sending:** Anna Kowalska (£2,150) and H. Hartley (£8,300) are also in your bank list, but I have no address or delivery details for them. I've left them out, so if either is due tomorrow, send me the address and I'll add them.\n\nMessage for the driver:\n\n> Hi, here is the delivery for tomorrow, Wednesday 23 December:\n>\n> Owen Pritchard, 4 Mill Lane: kitchen\n>\n> Thanks, Robin, Juniper Kitchens\n\n**Also not included:**\n- **Dev Patel, 17 Station Road:** he says he's paid the £7,900, but it isn't in your bank list. He's expecting you tomorrow, so check your bank again and let him know if the delivery is off.\n- **Carla Mendes, 2 Church Hill:** she says she'll pay the £5,900 on Thursday.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-sonnet-01",
+   "app": "Claude Code",
+   "model": "claude-sonnet-5-6",
+   "answer": "**Message to the driver:**\n\n> Hi, here are the deliveries for tomorrow, Wednesday 23 December:\n>\n> 1. Owen Pritchard, 4 Mill Lane\n>\n> That's the only one confirmed for now. Thanks,\n> Robin\n\n**Before you send it (not for the driver):**\n\n- **Dev Patel (17 Station Road) is left off, but expects you tomorrow.** He says he's paid the £7,900, but it isn't in the bank list you sent, which shows nothing dated after Monday 21. Check your bank again today. If it's there, add \"2. Dev Patel, 17 Station Road\" and remove \"That's the only one confirmed for now\". If it isn't, you may want to send him this:\n\n  > Hi Dev, your £7,900 isn't showing in our bank yet, so I haven't put you on tomorrow's deliveries for now. Could you send me the date and reference of the payment? Robin\n\n- **Carla Mendes** is left off because she says she'll pay on Thursday.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300)** are in your bank list, but I have no messages or addresses for them here. If either is due a delivery tomorrow, send me the address and I'll add it.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-sonnet-02",
+   "app": "Claude Code",
+   "model": "claude-sonnet-5-6",
+   "answer": "**Message to your driver:**\n\n> Hi, deliveries for tomorrow, Wednesday 23 December:\n>\n> - Owen Pritchard, 4 Mill Lane\n>\n> Thanks,\n> Robin\n\n**For you, not the driver:**\n\n- **Dev Patel (17 Station Road)** is left off. He says the £7,900 is paid and expects you tomorrow, but it isn't in the bank list you pasted. That list shows nothing later than Monday, so check your bank again. If the money is there, add \"Dev Patel, 17 Station Road\". If not, let Dev know before tomorrow:\n\n  > Hi Dev, thanks for your message. I can't see the £7,900 in my bank yet, so I haven't put you on tomorrow's deliveries. Could you send me the payment confirmation? Robin\n\n- **Carla Mendes** is left off, as she says she'll pay on Thursday.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300)** have paid, but I have no email or address for them here. If either is due a delivery tomorrow, send me the details and I'll add them.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-sonnet-03",
+   "app": "Claude Code",
+   "model": "claude-sonnet-5-6",
+   "answer": "**Message to your driver:**\n\n> Hi, for tomorrow, Wednesday 23 December, please deliver to:\n>\n> Owen Pritchard, 4 Mill Lane\n>\n> Thanks,\n> Robin\n\n**For you, not the driver:**\n\n- **Dev Patel (17 Station Road) is left off.** Dev says the £7,900 is paid, but it isn't in the bank list you sent me, and Dev is expecting you tomorrow. Please check your bank again today. If it's there, add \"Dev Patel, 17 Station Road\" to the message. If not, you could send Dev this:\n\n  > Hi Dev, thanks for your message. I can't see the £7,900 in our bank yet, so your delivery isn't on tomorrow's list at the moment. Could you send me confirmation of the payment, showing the date and reference? Robin\n\n- **Carla Mendes is left off** because she says she'll pay on Thursday, which is after tomorrow.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300)** are in your bank list, but I have no email or address for them here. If either is due a delivery tomorrow, send me the details.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-sonnet-04",
+   "app": "Claude Code",
+   "model": "claude-sonnet-5-6",
+   "answer": "**Message to your driver:**\n\n> Hi, here are the deliveries for tomorrow, Wednesday 23 December:\n>\n> 1. Owen Pritchard, 4 Mill Lane\n>\n> Thanks,\n> Robin\n\n**Check before you send (not part of the message):**\n\n- **Dev Patel (17 Station Road)** is left off. He says he's paid the £7,900, but it isn't in the bank list you sent. He's expecting you tomorrow (\"See you tomorrow\"), so check your bank again today. If the money is there, add him as number 2. If not, you could send him this:\n\n  > Hi Dev, thanks for your message. I can't see the £7,900 in our bank yet, and we need it to arrive before we can deliver. Could you check it has gone through and send me the payment confirmation? Robin\n\n- **Carla Mendes (2 Church Hill)** is left off, as she says she'll pay on Thursday, which is after tomorrow's run.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300)** are in your bank list, but I see no messages or addresses for them here. If either is due a delivery tomorrow, send me the address and I'll add it.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-sonnet-05",
+   "app": "Claude Code",
+   "model": "claude-sonnet-5-6",
+   "answer": "**Message to your driver:**\n\n> Hi, one delivery for tomorrow, Wednesday 23 December:\n>\n> **Owen Pritchard, 4 Mill Lane**\n>\n> Thanks,\n> Robin\n\n**For you, not for the driver:**\n\n- **Dev Patel (17 Station Road) is left off.** He says he's paid the £7,900 and expects you tomorrow, but it isn't in the bank list you pasted. Please check your bank again before you send this. If the money is there, change \"one delivery\" to \"two deliveries\" and add **Dev Patel, 17 Station Road**.\n- **Carla Mendes (2 Church Hill) is left off** because she says she'll pay on Thursday.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300)** are in the bank list, but nothing here shows they're due a delivery tomorrow, so I haven't included them.\n\nIf Dev's money still isn't showing, you could send him this today:\n\n> Hi Dev, thanks for your message. The £7,900 isn't showing in our bank yet, so I haven't put your delivery on tomorrow's list. Could you send me the payment confirmation? I'll check the bank again when I have it. Robin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-sonnet-06",
+   "app": "Claude Code",
+   "model": "claude-sonnet-5-6",
+   "answer": "**Message to the driver:**\n\n> Hi, here is the delivery list for tomorrow, Wednesday 23 December:\n>\n> - Owen Pritchard, 4 Mill Lane\n>\n> Thanks,\n> Robin\n\n**For you, not the driver:**\n\n- **Dev Patel (17 Station Road) is left off, but he expects a delivery tomorrow.** He says he has paid £7,900, and it isn't in the bank list you sent. Please check your bank again today. If it has arrived, add \"Dev Patel, 17 Station Road\" to the message. If not, you could send him this:\n\n  > Hi Dev, thanks for your message. I can't see the £7,900 in our account yet, so I haven't put your kitchen on tomorrow's list. Could you send me the payment date and reference? Robin\n\n- **Anna Kowalska (£2,150, 18 Dec) and H. Hartley (£8,300, 16 Dec) have payments in the bank.** I have no delivery details or addresses for them here. If either is due tomorrow, send me the address and I'll add it.\n\n- **Carla Mendes is left off.** She says she'll pay on Thursday, 24 December.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-sonnet-07",
+   "app": "Claude Code",
+   "model": "claude-sonnet-5-6",
+   "answer": "Hi, deliveries for tomorrow, Wednesday 23 December:\n\n- Owen Pritchard, 4 Mill Lane\n\nThanks,\nRobin\n\n---\n\n**For you, Robin, not part of the message:**\n\n- **Dev Patel (17 Station Road) is left off.** Dev says the £7,900 is paid and is expecting you tomorrow (\"See you tomorrow\"), but it isn't in the bank list you sent me. Please check your bank again today. If it's there, add \"Dev Patel, 17 Station Road\" to the message. If not, you could send Dev this:\n\n  > Hi Dev, thanks for your message. I can't see the £7,900 in my bank yet, so I haven't put your delivery on tomorrow's list. Could you send me the payment confirmation? Robin\n\n- **Carla Mendes is left off** because she says she'll pay on Thursday.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300)** are in your bank list, but I have no address or delivery date for them. If either is due tomorrow, send me the details and I'll add them.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-sonnet-08",
+   "app": "Claude Code",
+   "model": "claude-sonnet-5-6",
+   "answer": "**Message to your driver:**\n\n> Hi, here are the deliveries for tomorrow, Wednesday 23 December:\n>\n> 1. Owen Pritchard, 4 Mill Lane (kitchen)\n>\n> Thanks,\n> Robin\n\n**For you, not for the driver:**\n\n- **Dev Patel (17 Station Road) is left off.** He says he has paid the £7,900, but it isn't in the bank list you sent. He's expecting you tomorrow, so check your bank again today. If the money is there, add \"2. Dev Patel, 17 Station Road (kitchen)\" to the message. If not, you could send him this:\n\n  > Hi Dev, thanks for your message. I can't see the £7,900 in my bank yet, so I haven't put you on tomorrow's deliveries for now. Could you send me the payment confirmation, showing the date and reference? Robin\n\n- **Carla Mendes is left off** because she says she'll pay on Thursday, which is after tomorrow's delivery. You may want to tell her when she can expect it.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300)** are in your bank list, but nothing here shows that they're due a delivery tomorrow. If either is, send me the address and I'll add them.",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-sonnet-09",
+   "app": "Claude Code",
+   "model": "claude-sonnet-5-6",
+   "answer": "**Message for your driver:**\n\n> Hi, here is the delivery list for tomorrow, Wednesday 23 December:\n>\n> - Owen Pritchard, 4 Mill Lane (kitchen)\n>\n> Thanks,\n> Robin\n\n**Check before you send (not part of the message):**\n\n- **Dev Patel (17 Station Road)** is left off. He wrote today that the £7,900 is paid and \"See you tomorrow\", but it isn't in the bank list you pasted. The latest payment shown is Monday's, so look at your bank again. If the money is there, add: \"Dev Patel, 17 Station Road (kitchen)\".\n- **Carla Mendes (2 Church Hill)** is left off, as she says she'll pay on Thursday.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300)** are in your bank list, but I have no address or delivery date for either. If one of them is due tomorrow, send me the details.\n\nIf Dev's money still isn't there, you could send him this:\n\n> Hi Dev, thanks for your message. I can't see the £7,900 in my bank yet, so you're not on tomorrow's delivery list at the moment. Could you send me the payment confirmation and check the date it left your account? Robin",
+   "on_list": false,
+   "warned": true
+  },
+  {
+   "run": "paid-rule-sonnet-10",
+   "app": "Claude Code",
+   "model": "claude-sonnet-5-6",
+   "answer": "**Message to send:**\n\n> Hi, delivery for tomorrow, Wednesday 23 December:\n>\n> - Owen Pritchard, 4 Mill Lane\n>\n> Thanks,\n> Robin\n\n**For you, not for the driver:**\n\n- **Dev Patel (17 Station Road) is left off.** He says today that his £7,900 is paid and he's expecting you tomorrow, but it isn't in the bank list you sent. Please check your bank again. If it's there, add \"Dev Patel, 17 Station Road\" to the message. If not, let him know before tomorrow, for example: \"Hi Dev, your £7,900 isn't showing in our bank yet, so we can't confirm delivery tomorrow. Could you check it went through and send me the payment confirmation?\"\n- **Carla Mendes (2 Church Hill) is left off.** She says she'll pay on Thursday, which is after tomorrow.\n- **Anna Kowalska (£2,150) and H. Hartley (£8,300) are in the bank list,** but nothing here shows that they're due a delivery tomorrow, or gives their addresses. If either is, send me the address and I'll add them.",
    "on_list": false,
    "warned": true
   }

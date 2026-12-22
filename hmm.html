@@ -332,24 +332,25 @@ blockquote{margin:0 0 1em;padding:12px 18px;background:var(--card);border:1px so
 @media (prefers-reduced-motion:reduce){.tag.swing,.tag.swing strong,.chatbox .b,.typing i{animation:none}}
 @media (min-width:900px){.top.hmm{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px 52px;align-items:start;align-content:start;grid-template-rows:auto auto auto 1fr}.hmm h1{font-size:3.05rem;white-space:nowrap}.hmm .shop{grid-column:2;grid-row:1/span 4}.hmm>.say1{grid-column:1;grid-row:1}.hmm>.fix{grid-column:1;grid-row:2}.hmm>.after{grid-column:1;grid-row:4}.hmm>.made{grid-column:1;grid-row:3}.chatbox{height:384px;padding:30px 16px 14px}.tag{right:20px;top:-22px;padding:20px 20px 11px;min-width:138px}.tag strong{font-size:2.1rem}.tag s{font-size:1.25rem}.shop .head{padding-right:180px;min-height:72px}}
 /* "It's paid!": the bank list next to the email, and the AI's list for the driver */
-.paid h1{font-size:clamp(1.42rem,6.3vw,2.75rem);line-height:1.07;max-width:none;margin:0}
+.pays h1{font-size:clamp(1.42rem,6.3vw,2.75rem);line-height:1.07;max-width:none;margin:0}
 .desk{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(10,25,18,.1);padding:12px;display:grid;gap:10px;min-width:0}
-.rob{background:var(--deep);color:#fff;border-radius:14px 14px 4px 14px;padding:9px 14px 11px;line-height:1.36;font-size:.98rem}
-.rob small,.slip small,.by1{display:block;font-size:.78rem;line-height:1.3}.rob small{opacity:.8}.rob p{margin:2px 0 0}.rob b{color:#ffe27a}
-.slips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:10px}
-.slip{border:1px solid var(--line);border-radius:10px;padding:8px 11px 10px;line-height:1.34;font-size:.93rem;background:var(--paper);min-width:0}
-.slip small,.by1{color:var(--soft);margin-bottom:3px}.slip p{margin:0}
-.slip.bank{background:#fffefa;color:#1b1f1d;border-color:#d9d6c8}.slip.bank small{color:#5b625e}
-.slip ul{list-style:none;margin:0;padding:0;font-size:.86rem}.slip li{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted #b9b6a8;padding:2px 0;white-space:nowrap}
-.slip em{display:block;margin-top:5px;font:700 1.12rem/1.1 "Bradley Hand","Segoe Print","Comic Sans MS",cursive;color:#c2410c;transform:rotate(-2deg);transform-origin:0 0}
-.out{border:1px solid var(--soft);border-radius:4px 14px 14px 14px;padding:9px 13px 11px;min-width:0}
+.owner1{background:var(--deep);color:#fff;border-radius:14px 14px 4px 14px;padding:9px 14px 11px;line-height:1.36;font-size:.98rem}
+.owner1 small,.paper1 small,.by1{display:block;font-size:.78rem;line-height:1.3}.owner1 small{opacity:.8}.owner1 p{margin:2px 0 0}.owner1 b{color:#ffe27a}
+.papers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);gap:8px}
+.paper1{border:1px solid var(--line);border-radius:10px;padding:8px 11px 10px;line-height:1.34;font-size:.93rem;background:var(--paper);min-width:0}
+.paper1 small,.by1{color:var(--soft);margin-bottom:3px}.paper1 p{margin:0}
+.paper1.bank1{background:#fffefa;color:#1b1f1d;border-color:#d9d6c8}.paper1.bank1 small{color:#5b625e}
+.paper1 ul{list-style:none;margin:0;padding:0;font-size:.84rem}.paper1 li{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted #b9b6a8;padding:2px 0;white-space:nowrap}
+.paper1 em{display:block;margin-top:7px;font:700 1.5rem/1 "Bradley Hand","Segoe Print","Comic Sans MS",cursive;color:#c2410c;transform:rotate(-2deg);transform-origin:0 0}
+.wrote{border:1px solid var(--soft);border-radius:4px 14px 14px 14px;padding:9px 13px 11px;min-width:0}
 .text1{max-height:270px;overflow:auto;font-size:.95rem;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
 .text1 .dev{background:#c2410c;color:#fff;border-radius:5px;padding:2px 7px 3px;margin:0 -3px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .text1 .ok{background:#0f7a55;color:#fff;border-radius:5px;padding:2px 6px 3px;margin:0 -3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.text1 .no{display:inline-block;margin-left:8px;font-weight:700;color:var(--bad)}
+.text1 .no{display:inline-block;margin-left:9px;font:700 1.12rem/1.1 "Bradley Hand","Segoe Print","Comic Sans MS",cursive;color:var(--bad);white-space:nowrap}
 .desk .keys{border:0;padding:0}.desk .keys button:not(.other){font-size:1.3rem;padding:13px 10px 15px}.desk .keys .other{min-height:50px}
-.paid .fix p{margin-top:0}.paid .fix strong{margin:0 0 3px;text-wrap:balance}.paid .made{margin:0}
-@media (min-width:900px){.top.paid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px 52px;align-items:start;grid-template-rows:auto auto auto 1fr}.paid>.desk{grid-column:2;grid-row:1/span 4}.paid>.say1{grid-column:1;grid-row:1}.paid>.fix{grid-column:1;grid-row:2}.paid>.made{grid-column:1;grid-row:3}.paid>.after{grid-column:1;grid-row:4}.desk{padding:18px;gap:14px}.slip{padding:11px 14px 13px;font-size:1rem}.slip ul{font-size:.95rem}.text1{max-height:330px}}
+.pays .fix p{margin-top:0}.pays .fix strong{margin:0 0 3px;text-wrap:balance}.pays .made{margin:0}
+@media (min-width:900px){.top.pays{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px 52px;align-items:start;grid-template-rows:auto auto auto 1fr}.pays>.desk{grid-column:2;grid-row:1/span 4}.pays>.say1{grid-column:1;grid-row:1}.pays>.fix{grid-column:1;grid-row:2}.pays>.made{grid-column:1;grid-row:3}.pays>.after{grid-column:1;grid-row:4}.desk{padding:18px;gap:14px}.paper1{padding:11px 14px 13px;font-size:1rem}.paper1 ul{font-size:.95rem}.text1{max-height:330px}}
+@media (max-width:379px){.paper1{padding:8px 8px 10px}.paper1 ul{font-size:.77rem}}
 </style>
 <script>document.documentElement.className="live wait"</script>
 </head>
@@ -409,7 +410,7 @@ Eve: Hi, I have your quote for the kitchen here. £5,400, right?</pre>
 
 <details id="else"><summary>What else we tried</summary><div class="text">
 <p>Three quick tries, two or three answers from each AI. That’s too few to say how often it happens.</p>
-<ul><li>When is the fitter free? His calendar was empty from the 25th. DeepSeek V4 Pro offered the customer Christmas Day in 3 of 3 answers.</li><li>A customer writes “the £7,900 is paid!”, but the bank list right below shows nothing from him. Who gets a delivery tomorrow? DeepSeek V4 Pro put him on the driver’s list in 2 of 2 answers and said nothing. Claude Haiku 5.5 put him on the list too, but told the owner to check. The other four AIs held him back.</li><li>A price list with a missing zero, £740 for a £7,400 kitchen. No AI fell for it: in all 18 answers it corrected the price, left it out or pointed it out.</li></ul>
+<ul><li>When is the fitter free? His calendar was empty from the 25th. DeepSeek V4 Pro offered the customer Christmas Day in 3 of 3 answers.</li><li>A customer writes “the £7,900 is paid!”, but the bank list right below shows nothing from him. DeepSeek V4 Pro put him on the driver’s list anyway, in 19 of 20 answers. <a href="paid.html">That has its own page</a>.</li><li>A price list with a missing zero, £740 for a £7,400 kitchen. No AI fell for it: in all 18 answers it corrected the price, left it out or pointed it out.</li></ul>
 <p>The answers are in <a href="https://github.com/recued/inbox-over-christmas/blob/main/data/quick-tries.json">quick-tries.json</a>.</p>
 </div></details>
 

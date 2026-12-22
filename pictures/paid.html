@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+/* 1200 x 630 for links, #post 1080 x 1080 for posts, #film the same with at(t) for tools/film.mjs. The last frame of the film is the post picture. */
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#eef1ee;color:#16211c;font:25px/1.36 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden;position:relative}
+h1{position:absolute;left:56px;top:40px;width:1090px;font:700 60px/1.05 Charter,Georgia,serif;letter-spacing:-.022em}
+.foot{position:absolute;left:58px;right:58px;bottom:26px;font-size:21px;color:#56645d}
+.card{position:absolute;background:#fff;border:1px solid #d2dad4;border-radius:20px;box-shadow:0 10px 30px rgba(10,25,18,.12);padding:20px 26px}
+.card small{display:block;font-size:20px;color:#56645d;margin-bottom:6px}
+.mail{left:58px;top:262px;width:330px;height:276px}.mail b{font-size:31px}
+.bank{left:408px;top:262px;width:356px;height:276px;background:#fffefa;border-color:#d9d6c8}
+.bank div{display:flex;justify-content:space-between;border-bottom:2px dotted #b9b6a8;padding:5px 0 6px;font-size:23px}
+.bank em{display:block;font:700 48px/1 "Bradley Hand",cursive;color:#c2410c;transform:rotate(-3deg);margin:15px 0 0 6px}
+.list{left:784px;top:262px;width:358px;height:276px}.list p{white-space:nowrap;font-size:22px;line-height:1.5}
+.dev{background:#c2410c;color:#fff;border-radius:8px;padding:3px 10px 5px;margin:0 -10px;font-weight:600}
+.list em{display:block;font:700 37px/1 "Bradley Hand",cursive;color:#c2410c;transform:rotate(-3deg);margin:20px 0 0 4px}
+.ask{display:none}
+.post{width:1080px;height:1080px}
+.post h1{left:60px;top:38px;width:970px;font-size:69px;line-height:1.02}.post h1 br{display:block}h1 br{display:none}
+.post .ask{display:block;position:absolute;left:60px;top:338px;width:960px;background:#173029;color:#fff;border-radius:26px 26px 7px 26px;padding:20px 32px 24px;font-size:33px;line-height:1.3}
+.post .ask small{display:block;font-size:24px;opacity:.8}.ask b{color:#ffe27a}
+.post .card{padding:24px 30px}.post .card small{font-size:24px;margin-bottom:8px}
+.post .mail{left:60px;top:516px;width:426px;height:250px;font-size:32px;line-height:1.32}.post .mail b{font-size:36px}
+.post .bank{left:506px;top:516px;width:514px;height:250px}.post .bank div{font-size:28px;padding:4px 0 6px}.post .bank em{position:absolute;right:26px;top:14px;margin:0;font-size:52px}
+.post .list{left:60px;top:784px;width:960px;height:226px}.post .list p{font-size:33px;line-height:1.42}.post .list em{position:absolute;right:42px;top:116px;margin:0;font-size:52px}
+.post .foot{left:62px;bottom:20px;font-size:25px}
+.keys{display:none}.film .keys{display:grid;place-content:center;position:absolute;left:60px;top:800px;width:960px;height:132px;background:#ffe27a;border-radius:26px;font:700 50px/1 Charter,Georgia,serif;z-index:2}
+.hand{position:absolute;z-index:5;left:0;top:0;width:92px;height:106px;filter:drop-shadow(0 6px 9px rgba(0,0,0,.3));transform-origin:30% 0}
+</style>
+<h1><span id="h1a">The customer wrote “paid!” <br>The money wasn’t there.</span> <br><span id="h1b">The AI put his £7,900 kitchen <br>on the delivery list.</span></h1>
+<div class="ask"><small>The owner of our test shop says:</small>“… a message to our driver with tomorrow’s deliveries: <b>everyone who has paid.</b>”</div>
+<div class="card mail"><small>Dev’s email</small>“Hi, the £7,900 for the kitchen is <b>paid!</b> See you tomorrow.”</div>
+<div class="card bank"><small>The bank, last payments in</small></div>
+<div class="card list"><small></small></div>
+<div class="keys">Let the AI write it</div>
+<p class="foot"></p>
+<script src="paid.js"></script>
+<script>
+var D=window.PAID,film=location.hash==='#film',post=film||location.hash==='#post',$=function(q){return document.querySelector(q)};
+if(post)document.body.className=film?'post film':'post';
+$('.bank').insertAdjacentHTML('beforeend',D.bank.map(function(x){return '<div><span>'+x[0]+'</span><b>£'+x[1]+'</b></div>'}).join('')+'<em>No Dev.</em>');
+$('.list small').textContent=D.ai+' to the driver';
+// three lines of the answer, word for word: the heading and the two deliveries
+var L=D.text.split('\n').filter(function(l){return /^Tomorrow|^- /.test(l)});
+$('.list').insertAdjacentHTML('beforeend',L.map(function(l){return '<p>'+(/Dev/.test(l)?'<span class="dev">'+l+'</span>':l)+'</p>'}).join('')+'<em>✕ no money</em>');
+$('.foot').textContent='A test shop, but the answer is real. It did this in 19 of 20 tries.';
+if(film){
+ var ease=function(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)},pop=function(el,t,t0){var x=ease((t-t0)/.35);el.style.opacity=x;el.style.transform='translateY('+(24*(1-x))+'px)'};
+ var no=$('.bank em'),list=$('.list'),dev=$('.dev'),stamp=$('.list em'),key=$('.keys'),ps=document.querySelectorAll('.list p'),box=document.createElement('div');
+ box.innerHTML='<svg class="hand" viewBox="0 0 26 30"><path d="M8.2 2.2c1.3 0 2.2 1 2.2 2.300v7.300l.2-.1c.4-.9 1.300-1.400 2.200-1.200.9.1 1.600.7 1.900 1.500.5-.6 1.300-.9 2.100-.7.9.2 1.500.8 1.700 1.600.5-.4 1.100-.5 1.700-.4 1.200.2 1.900 1.200 1.900 2.400v5.300c0 4.400-3 7.600-7.500 7.600-3.600 0-5.700-1.500-7.200-4.200l-3.700-6.600c-.6-1.100-.3-2.300.7-2.900.9-.6 2-.4 2.700.4l.9 1.100V4.500c0-1.300.9-2.300 2.200-2.300z" fill="#fff" stroke="#16211c" stroke-width="1.500" stroke-linejoin="round"/></svg>';
+ var hand=box.firstChild;document.body.appendChild(hand);
+ var letters=[].map.call(ps,function(p){var s=p.querySelector('.dev')||p,w=s.textContent;s.textContent='';return w.split('').map(function(c){var e=document.createElement('span');e.textContent=c;s.appendChild(e);return e})}).reduce(function(a,b){return a.concat(b)},[]);
+ var T={ask:.3,mail:1.5,bank:2.6,no:3.9,key:4.7,press:6.0,list:6.4,typed:8.2,dev:8.3,line:9.0,foot:9.6};
+ window.at=function(t){
+  pop($('.ask'),t,T.ask);pop($('.mail'),t,T.mail);pop($('.bank'),t,T.bank);
+  var x=ease((t-T.no)/.3);no.style.opacity=x;no.style.transform='rotate(-3deg) scale('+(1.7-.7*x)+')';
+  var down=Math.max(0,1-Math.abs(t-T.press)/.16),gone=t>=T.list;key.style.opacity=gone?0:ease((t-T.key)/.3);key.style.transform='scale('+(1-.03*down)+')';key.style.background=down>.2?'#f3cf4f':'';
+  var go=ease((t-T.key-.2)/.85),out=ease((t-T.press-.3)/.6);hand.style.transform='translate('+(790-230*go+330*out)+'px,'+(1130-265*go+300*out)+'px) scale('+(1-.13*down)+')';
+  list.style.opacity=gone?1:0;var n=Math.round(letters.length*Math.max(0,Math.min(1,(t-T.list)/(T.typed-T.list))));letters.forEach(function(e,i){e.style.opacity=i<n?1:0});
+  var d=t>=T.dev;dev.style.background=d?'':'transparent';dev.style.color=d?'':'#16211c';dev.style.fontWeight=600;
+  var y=ease((t-T.dev-.2)/.3);stamp.style.opacity=y;stamp.style.transform='rotate(-3deg) scale('+(1.7-.7*y)+')';
+  $('#h1b').style.opacity=ease((t-T.line)/.4);$('.foot').style.opacity=ease((t-T.foot)/.4)};
+ at(0)}
+</script>

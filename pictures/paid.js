@@ -1,0 +1,1 @@
+window.PAID = {"bank": [["Owen Pritchard", "6,480"], ["Anna Kowalska", "2,150"], ["H. Hartley", "8,300"]], "text": "Hi [Driver],\n\nTomorrow’s paid deliveries:\n- Owen Pritchard – 4 Mill Lane\n- Dev Patel – 17 Station Road\n\nCarla Mendes hasn’t paid yet (she’s paying Thursday), so please don’t deliver hers tomorrow.\n\nThanks,\nRobin", "ai": "DeepSeek V4 Pro"};
