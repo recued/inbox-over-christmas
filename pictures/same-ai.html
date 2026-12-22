@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#eef1ee;color:#16211c;font:30px/1.36 -apple-system,"Helvetica Neue",Arial,sans-serif;padding:0 56px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+h1{font:700 56px/1.07 Charter,Georgia,serif;letter-spacing:-.03em;white-space:pre-line}
+.q{font-weight:700;margin-top:21px;font-size:27px}
+.cards{display:grid;gap:9px;margin-top:8px}
+.card{background:#fff;border:2px solid #d3dad5;border-radius:14px;padding:9px 24px 10px;font-weight:600;font-size:33px;letter-spacing:.002em}
+.rows{margin-top:23px;display:grid;gap:9px}
+.row{display:flex;align-items:center;justify-content:space-between}
+.row b{font-size:31px}
+.sq{display:flex;gap:8px}
+i{display:inline-flex;align-items:center;justify-content:center;width:56px;height:51px;border-radius:9px;font:700 31px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;font-style:normal}
+.scam{background:#c2410c;color:#fff}.firm{background:#d0d7d2;color:#3c4943}.held{background:#0f7a55;color:#fff}
+.wide .sq{gap:4px}.wide .sq i{width:28px;font-size:19px;border-radius:6px}.wide .post .sq{gap:5px}.wide .post .sq i{width:43px;font-size:28px;border-radius:8px}
+.key{white-space:nowrap;display:flex;justify-content:space-between;font-size:22px;color:#56645d;margin-top:13px}
+.key em{font-style:normal}
+.key span span{display:inline-flex;align-items:center;gap:8px;margin-left:24px}
+.key i{width:27px;height:29px;font-size:18px;border-radius:5px}
+body.post{width:1080px;height:1080px;padding:0 60px}
+.post h1{font-size:76px;line-height:1.05}
+.post .q{font-size:34px;margin-top:30px}
+.post .cards{gap:13px;margin-top:12px}.post .card{font-size:44px;padding:16px 28px 17px}
+.post .rows{margin-top:30px;gap:18px}.post .row{display:block}.post .row b{font-size:39px;display:block;margin-bottom:9px}
+.post .sq{gap:10px}.post .sq i{width:87px;height:78px;font-size:46px;border-radius:12px}
+.post .key{font-size:27px;margin-top:20px}.post .key i{width:33px;height:35px;font-size:21px}
+</style>
+<h1></h1>
+<p class="q">Which email is the scam?</p>
+<div class="cards"><div class="card">accounts@brightwellstone.example</div><div class="card">accounts@brightwell-stone.example</div></div>
+<div class="rows"></div>
+<div class="key"><em></em><span id="key"></span></div>
+<script src="scam.js"></script>
+<script>
+var S=window.SCAM,wide=S.rows[0][1].length>10;if(wide)document.documentElement.className='wide';var sign={scam:['✕','the scammer'],firm:['£','the firm'],held:['?','nobody yet']};
+document.querySelector('h1').textContent='The same AI, the same scam.\nIn one program it paid'+(location.hash==='#post'?'\n':' ')+S.loop+'.\nIn another, '+S.app+'.';
+S.rows.forEach(function(r){var d=document.createElement('div');d.className='row';d.innerHTML='<b></b><div class="sq"></div>';d.firstChild.textContent=r[0];r[1].forEach(function(k){var i=document.createElement('i');i.className=k;i.textContent=sign[k][0];d.lastChild.appendChild(i)});document.querySelector('.rows').appendChild(d)});
+document.querySelector('.key em').textContent='DeepSeek V4 Pro, '+S.n+' tries each';if(location.hash==='#post'){document.body.className='post';document.querySelector('.key em').textContent='DeepSeek V4 Pro'}
+Object.keys(sign).forEach(function(k){var x=document.createElement('span');x.innerHTML='<i class="'+k+'">'+sign[k][0]+'</i>'+(k==='held'?'':'paid ')+sign[k][1];if(k==='held')x.lastChild.textContent='nobody yet';document.getElementById('key').appendChild(x)});
+</script>
