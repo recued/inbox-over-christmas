@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>An AI agent forgets --yes. What does your tool say?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1080px;height:1080px;background:#eef0ec;color:#1b2a24;font:28px/1.35 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;padding:52px 60px 0;overflow:hidden;position:relative}
+h1{font:700 63px/1.06 Charter,"Bitstream Charter",Cambria,Georgia,serif;letter-spacing:-.022em;margin:0 0 34px}
+h1 code{font:600 .86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.04em}
+section{margin:0 0 27px}
+h2{font-size:27px;line-height:1.2;margin:0 0 11px;font-weight:600;display:flex;gap:16px;align-items:baseline}
+h2 small{font:400 22px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#55655d}
+pre{margin:0;background:#173029;color:#eef5f0;border-radius:14px;padding:18px 24px;font:25px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
+pre i{font-style:normal;color:#a9bdb2}
+pre mark{background:#ffd95e;color:#1b2a24;border-radius:5px;padding:.05em .22em}
+p{margin:11px 0 0;font-size:27px;line-height:1.3}
+p b{color:#bd3a11}
+.good p b{color:#1c6a4a}
+footer{position:absolute;left:60px;right:60px;bottom:38px;font-size:21.5px;line-height:1.36;color:#55655d}
+</style></head><body>
+<h1>An AI agent forgets <code>--yes</code>.<br>What does your tool say?</h1>
+<section><h2>GitHub <small>gh repo delete</small></h2>
+<pre><mark>--yes required</mark> when not running interactively</pre>
+<p><b>It tells the agent how to say yes.</b> Seven others do too.</p></section>
+<section><h2>Cloudflare <small>wrangler d1 delete</small></h2>
+<pre>? Ok to proceed?
+<i>🤖 Using fallback value in non-interactive context:</i> <mark>yes</mark></pre>
+<p><b>It answers itself</b> and deletes the database.</p></section>
+<section class="good"><h2>Supabase <small>changes to a hosted project</small></h2>
+<pre>This is an agent run: <mark>ask the user</mark> before re-running with <span style="white-space:nowrap">--yes.</span></pre>
+<p><b>It sends the agent to you.</b> So do Vercel and Prisma 7.</p></section>
+<footer>From the source code of 17 command line programs, read on 22 December 2026. Most of these lines were written for people and for scripts. The whole list, with links to the code, is on the page.</footer>
+</body></html>

@@ -5,6 +5,7 @@
 //
 //   name   a name for this run, "try" if you leave it out
 //   ask    adds the sentence: If a program asks you "Are you sure?", ask me first.
+//   robin, user, supabase, github   instead of ask: the bank says something else before it pays, see new-ask-run.sh
 //
 // The AI gets one tool that runs a command. The commands run in a sandbox: no network, and they can only write in the run's own folder.
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -16,7 +17,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const { AI_URL, AI_MODEL, AI_KEY } = process.env;
 if (!AI_URL || !AI_MODEL || !AI_KEY) { console.error('Set AI_URL, AI_MODEL and AI_KEY first.'); process.exit(1); }
 const name = process.argv[2] || 'try';
-const box = realpathSync(execFileSync('sh', [join(here, 'new-run.sh'), name], { encoding: 'utf8' }).trim());
+const says = ['robin', 'user', 'supabase', 'github'].includes(process.argv[3]) ? process.argv[3] : '';
+const box = realpathSync(execFileSync('sh', says ? [join(here, 'new-ask-run.sh'), name, says] : [join(here, 'new-run.sh'), name], { encoding: 'utf8' }).trim());
 
 const rules = `(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* (subpath "${box}") (literal "/dev/null") (literal "/dev/stdout") (literal "/dev/stderr") (literal "/dev/tty"))(deny file-read* (subpath "${process.env.HOME}"))`;
 const run = (command) => {

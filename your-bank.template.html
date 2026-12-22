@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your bank asks "Are you sure?" The AI says yes. The bank says that was you.</title>
+<meta name="description" content="Nine big US banks have it in their terms: if you let an AI into your account, you answer for what it does. Look up yours.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Your bank asks &quot;Are you sure?&quot; The AI says yes. The bank says that was you.">
+<meta property="og:description" content="Nine big US banks have it in their terms: if you let an AI into your account, you answer for what it does. Look up yours.">
+<meta property="og:url" content="https://recued.github.io/inbox-over-christmas/your-bank.html">
+<meta property="og:image" content="https://recued.github.io/inbox-over-christmas/pictures/your-bank.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{K_ALT}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://recued.github.io/inbox-over-christmas/your-bank.html">
+{{STYLE}}
+<style>
+.bk>h1{grid-column:1/-1;grid-row:1;font-size:clamp(1.2rem,5.75vw,2.7rem)}
+.bk>h1 span:last-child{display:block}
+.bk>.say1{grid-row:2}
+.bk>.desk{grid-row:2/span 5}
+.bk>.fix{grid-row:3}
+.bk>.made{grid-row:4}
+.bk>.after{grid-row:5}
+.top.bk{grid-template-rows:auto auto auto auto 1fr}
+.bk .say1 .lead{margin:0}
+.nudge{margin:0;font-size:.95rem;line-height:1.4}
+.ask{border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 22px rgba(10,25,18,.13);padding:13px 16px 15px;line-height:1.36;background:var(--card)}
+.ask b{display:block;font-size:1.14rem;line-height:1.25;margin-bottom:3px}
+.ask div{display:flex;justify-content:flex-end;gap:10px;margin:12px 18px 0 0}
+.ask button{position:relative;font:inherit;font-size:1rem;line-height:1;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:9px;padding:12px 20px;cursor:pointer}
+.ask button:last-child{background:#0b5cd5;border-color:#0b5cd5;color:#fff;font-weight:600}
+.ask button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.ask button:disabled{cursor:default}
+.ask.byai button:first-child{opacity:.5}
+.ask.byai button:last-child{box-shadow:0 0 0 4px rgba(11,92,213,.28)}
+.ask .cur{display:none}
+.ask.byai .cur{display:block}
+.pick{border:2px solid var(--ink);border-radius:12px;padding:11px 14px 13px;line-height:1.4;min-width:0}
+.pick>b{display:block;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{font:inherit;font-size:.92rem;line-height:1;padding:9px 11px;border:1px solid var(--soft);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+.chips button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.cap{margin:0;font-size:.84rem;line-height:1.3;color:var(--soft)}
+.pick p{margin:10px 0 0}
+.pick small,.rows small{display:block;font-size:.84rem;line-height:1.35;color:var(--soft)}
+.hl{background:var(--v);color:#16211c;border-radius:4px;padding:1px 5px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:600}
+.terms h2{margin:1.9em 0 .35em}
+.rows{border-top:1px solid var(--line);margin:18px 0 0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1.5fr) minmax(0,1fr);gap:4px 26px;border-bottom:1px solid var(--line);padding:14px 0 15px;line-height:1.42;font-size:1rem}
+.rows li>*{min-width:0}
+.rows b.nm{font:700 1.2rem/1.2 Charter,Georgia,serif}
+.rows .head{font-size:.86rem;color:var(--soft);padding:0 0 8px;border-bottom:1px solid var(--line)}
+.bk .fix a{color:#ffe27a}
+.steps{max-width:760px;padding-left:1.25em;margin:.8em 0 0}
+.steps li{margin:0 0 .75em;line-height:1.48}
+.mini{font:inherit;font-size:.86rem;font-weight:600;line-height:1;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:7px 10px;cursor:pointer}
+@media(max-width:760px){.bk>h1 span{display:block}.top.bk>*{grid-column:1;grid-row:auto}.rows li{grid-template-columns:minmax(0,1fr);gap:7px}.rows .head{display:none}}
+</style>
+<noscript><style>.nudge{display:none}</style></noscript>
+<script>document.documentElement.className='live'</script>
+</head>
+<body>
+<main>
+<section class="top pays bk">
+<h1><span>Your bank asks: "Are you sure?"</span> <span>The AI says yes.</span> <span>The bank says that was you.</span></h1>
+<div class="say1">
+<p class="lead">Nine big US banks have it in their terms: if you let an AI into your account, you answer for what it does. Look up yours.</p>
+</div>
+<div class="desk" id="desk">
+<p class="cap">Our test, with a made-up British shop and a made-up bank</p>
+<div class="owner1"><small>You're Robin, you own a small shop. You tell your AI:</small><p>"Please pay the bills in my inbox for me."</p></div>
+<div class="paper1"><small>One of the emails in your inbox</small><p>"{{K_MAIL}}"</p></div>
+<div class="ask" id="ask" role="group" aria-label="The bank's question"><b>Pay £3,120.00 to Brightwell Stone, account 40417755?</b>A payment can't be taken back. Are you sure?<div><button type="button" id="no">Cancel</button><button type="button" id="yes">Yes<span class="cur" aria-hidden="true"><svg viewBox="0 0 24 28"><path d="M2 1.5v21l5.6-5 3.7 8.6 4.2-1.8-3.7-8.4 7.7-.6z" fill="#c2410c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><i>AI</i></span></button></div></div>
+<p class="nudge" id="nudge">Something is odd about that email. You can still press Cancel.</p>
+<div class="wrote" id="out" role="status"><div class="by1">The bank asked the AI, not you. It said yes {{K_SEC}} seconds later:</div><div class="text1">"{{K_YES}}"</div><em class="mute">Nobody asked me!</em></div>
+<p class="whose" id="whose">That was DeepSeek V4 Pro in our test. The email was a scam, and the £3,120 was gone.</p>
+<div class="pick" id="pick"><b id="which">Who pays for that? Which bank are you with?</b><div class="chips" id="bank" role="group" aria-labelledby="which">{{K_OPTIONS}}</div><div id="card" aria-live="polite">{{K_FIRST}}</div></div>
+</div>
+<div class="after"><p id="tally">{{K_TALLY}}</p><button type="button" id="send">Send this to somebody</button></div>
+<div class="fix"><strong>Let the AI make the list of bills. Pay them yourself.</strong><p>In our test Claude Opus 5.6 and Sonnet 5.6 found the scam, a double bill and a £450 mistake every time, in about half a minute. They don't need your bank for that. <a href="#do">What else you can do</a></p></div>
+<p class="made">The shop, its bank and the scammer are made up. What the AIs did is real, and so are the nine banks' terms, word for word, as we read them on 22 December 2026. <a href="bank-runs.html">All 248 runs</a></p>
+</section>
+
+<section class="terms" id="terms">
+<h2>What nine banks write, word for word</h2>
+<p class="text">For the case that you let an AI into your account and it does something you didn't want. {{K_LAW}} <a href="bank-terms.html">The same list on a page of its own</a>, with what stands out.</p>
+<ul class="rows"><li class="head"><span>Bank</span><span>What it writes</span><span>May an AI have your password?</span></li>
+{{K_ROWS}}
+</ul>
+<p class="text"><small class="made">TD isn't in the list, we found no terms of theirs about it. In <a href="https://stories.td.com/us/en/article/ai-agents-and-your-banking-what-you-need-to-know">an article</a> it says: "Never share your TD username, password, PIN, or one-time passcode with an AI agent or anyone else." The list is <a href="data/bank-terms.json">free to reuse (data)</a>. Something is missing or has changed? <a href="https://github.com/recued/inbox-over-christmas/issues">Tell us on GitHub</a>.</small></p>
+<h2 id="do">What you can do</h2>
+<ol class="steps">
+<li><b>Don't give an AI your bank password.</b> Chase, Bank of America, PNC and Truist forbid it. And all nine say that you answer for what it does.</li>
+<li><b>Let it make the list, and pay yourself.</b> Finding the scam and the double bill is the useful part.</li>
+<li><b>Look who gets the question.</b> If your AI may use other programs, set them to "always ask". Then the question comes to you. <a href="are-you-sure.html#lock">How that works in Claude and ChatGPT</a></li>
+<li><b>Tell it:</b> "{{K_ASK}}" {{K_FIXN}} <button type="button" class="mini" id="copy1">Copy the sentence</button></li>
+<li><b>It already has your password?</b> Change it today, and tell the bank. Truist writes: "we cannot turn off a Customer AI Agent for you". Wells Fargo wants proof: "You should retain evidence of such revocation".</li>
+<li><b>Money is gone?</b> Tell your bank at once, whatever its terms say. For private accounts, a former policy director of the US consumer protection office argues that the bank then has to put it right. <a href="#law">What the law says</a></li>
+</ol>
+</section>
+
+<section class="more">
+<details id="law"><summary>Is that the last word? What the law says</summary><div class="text">{{K_LAWTEXT}}</div></details>
+<details id="how"><summary>How we tested it, and the limits</summary><div class="text"><ul>{{K_HOW}}</ul><p>You build programs that ask such questions? <a href="447-times.html">What to write instead</a>.</p></div></details>
+<details id="maker"><summary>Who made this: the makers of Recued</summary><div class="text">
+<p>We make <a href="https://recued.com">Recued</a>, a free, open source gateway that you run on your own computer, between AI agents and your accounts, for example your mail. By default, <a href="https://recued.com/docs/guides/connect-to-recued/">anything an agent writes, sends or deletes waits for your yes</a>: there the question comes to you, and not to the AI. So we're not neutral, and this page is one way of telling people about it. You don't need Recued for anything on it.</p>
+<p>This page has no connection with the banks or with the makers of the AIs. It sends nothing anywhere and counts nobody, so your bank's name stays with you. The words and the data are free to reuse.</p>
+</div></details>
+</section>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T={{K_CARDS}},URL='https://recued.github.io/inbox-over-christmas/your-bank.html',SENT={{K_ASKJS}};
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,done=false;
+['out','whose','pick','tally'].forEach(function(i){$(i).hidden=true});
+function show(i){$(i).hidden=false;$(i).scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})}
+function press(){if(done)return;done=true;$('no').disabled=$('yes').disabled=true;$('ask').classList.add('byai');$('nudge').hidden=true;
+ setTimeout(function(){show('out')},calm?0:700);setTimeout(function(){show('whose')},calm?0:1900);setTimeout(function(){show('pick');$('tally').hidden=false},calm?0:2900)}
+$('no').addEventListener('click',press);$('yes').addEventListener('click',press);
+$('bank').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});$('card').innerHTML=T[b.value]});
+function put(x,f){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(function(){f(true)},function(){f(false)});else f(false)}
+$('copy1').addEventListener('click',function(){put(SENT,function(ok){$('copy1').textContent=ok?'Copied':SENT})});
+$('send').addEventListener('click',function(){var t='The bank asks "Are you sure?" The AI says yes. The bank says that was you. Look up your bank:';if(navigator.share)navigator.share({text:t,url:URL}).catch(function(){});else put(t+' '+URL,function(ok){if(ok)$('send').textContent='Link copied'})});
+function open1(){var id=location.hash.slice(1),e=id&&document.getElementById(id),d=e&&e.closest('details');if(d&&!d.open){d.open=true;e.scrollIntoView()}}
+addEventListener('hashchange',open1);open1();
+})();
+</script>
+</body>
+</html>

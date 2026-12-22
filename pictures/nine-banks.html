@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+/* 1080 x 1350: what nine banks write. For a post or a comment. */
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;background:#eef1ee;color:#16211c;font:26px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden;position:relative;padding:30px 54px 0}
+h1{font:700 51px/1.08 Charter,Georgia,serif;letter-spacing:-.022em;margin-bottom:16px}
+ul{list-style:none;padding:0;border-top:2px solid #16211c}
+li{display:grid;grid-template-columns:236px 1fr;gap:0 20px;border-bottom:1px solid #c6cfc8;padding:9px 0 10px;align-items:baseline}
+li b{font:700 28px/1.15 Charter,Georgia,serif}li p{display:inline}li small{display:inline-block;font-size:19px;color:#56645d;margin-left:10px}
+.hl{background:#ffe27a;border-radius:5px;padding:1px 5px 3px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.foot{position:absolute;left:57px;right:57px;bottom:20px;font-size:21px;line-height:1.36;color:#56645d}
+</style>
+<h1>An AI does something wrong in your <br>account. What nine US banks write:</h1>
+<ul></ul>
+<p class="foot">Word for word from their terms, read on 22 December 2026. Eight of the nine add something like “unless the law says otherwise”. Links to all nine: recued.github.io/inbox-over-christmas/your-bank.html</p>
+<script src="your-bank.js"></script>
+<script>
+document.querySelector('ul').innerHTML=YOURBANK.nine.map(function(b){return '<li><b>'+b.bank+'</b><div>'+b.say+'<small>'+b.since+'</small></div></li>'}).join('');
+document.title=document.querySelector('ul').getBoundingClientRect().bottom+' of '+document.querySelector('.foot').getBoundingClientRect().top;
+</script>

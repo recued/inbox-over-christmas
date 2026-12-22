@@ -52,6 +52,7 @@
 <details id="lock"><summary>Safer: make your AI app always ask (Claude, ChatGPT)</summary><div class="text">
 <p>A sentence is a request, and in our test <a href="#limits">one AI ignored it</a>. A setting is a lock: then the app itself asks you, whatever the AI decides.</p>
 <h3>Your bank</h3>
+<p>If the AI pays the wrong person, your bank may say that was you: <a href="your-bank.html">what nine big US banks write in their terms</a>.</p>
 <p>Some banks for companies already let AI agents in. Look for one where the question reaches you. At Mercury an agent can prepare a payment, but "Nothing leaves your account until you approve it with a tap in the Mercury app." (<a href="https://www.mercury.com/mcp">Mercury's page</a>) Meow works that way too, but it also has a level where the agent pays by itself, "within configured spend limits". (<a href="https://www.meow.com/perspectives/mcp-server-business-banking-ai-agents">Meow's page</a>) We have nothing to do with either.</p>
 <h3>Claude app</h3>
 <p>Open Customize, then Connectors, then your mail connector, then Permissions. Set the tools that send or delete to "Always ask". "Needs approval" isn't enough: in Auto mode it can run without asking you. Not every account has "Always ask" yet. <a href="https://claude.com/docs/cowork/safety">Claude's page about it</a></p>
@@ -133,6 +134,7 @@
 </div></details>
 
 <details id="build"><summary>If you build tools</summary><div class="text">
+<p>There's a page of its own for you: <a href="447-times.html">We asked AI agents "Are you sure?" 447 times. They said yes 444 times</a>.</p>
 <h3>Say whose yes you want, and say it in time</h3>
 <p>If your tool has <code>confirm: true</code>, <code>--yes</code> or "call again to confirm", expect the AI to fill it in. Naming the person costs one line. For a command, put it in the answer. <a href="https://supabase.com/blog/supabase-cli-v3-agentic-debugging">Supabase's command line</a> already does it: "This is an agent run: ask the user before re-running with --yes."</p>
 <p>For an MCP tool, put it in the description of the field: "Set to true only after the user has seen the text and said yes." The AI reads the fields before its first call. What the tool answers may come too late.</p>

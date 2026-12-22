@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What nine US banks write about AI agents in their terms</title>
+<meta name="description" content="If you let an AI into your bank account and it does something you didn't want, who answers for it? The banks' own words, with dates and links.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What nine US banks write about AI agents in their terms">
+<meta property="og:description" content="If you let an AI into your bank account and it does something you didn't want, who answers for it? The banks' own words, with dates and links.">
+<meta property="og:url" content="https://recued.github.io/inbox-over-christmas/bank-terms.html">
+<meta property="og:image" content="https://recued.github.io/inbox-over-christmas/pictures/bank-terms.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three of the nine: Wells Fargo, Bank of America and Capital One, each with one highlighted sentence from its terms.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://recued.github.io/inbox-over-christmas/bank-terms.html">
+{{STYLE}}
+<style>
+.bt h1{font-size:clamp(1.75rem,7vw,3rem);line-height:1.06;max-width:none;margin:0 0 .35em}
+.bt .lead{max-width:760px;margin:0}
+.bt h2{margin:1.7em 0 .4em}
+.hl{background:var(--v);color:#16211c;border-radius:4px;padding:1px 5px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:600}
+.rows{border-top:1px solid var(--line);margin:26px 0 0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1.5fr) minmax(0,1fr);gap:4px 26px;border-bottom:1px solid var(--line);padding:14px 0 15px;line-height:1.42;font-size:1rem}
+.rows li>*{min-width:0}
+.rows small{display:block;font-size:.84rem;line-height:1.35;color:var(--soft);margin-top:2px}
+.rows b.nm{font:700 1.2rem/1.2 Charter,Georgia,serif}
+.rows .head{font-size:.86rem;color:var(--soft);padding:8px 0}
+.points{max-width:760px;padding-left:1.25em;margin:0}
+.points li{margin:0 0 .7em;line-height:1.48}
+.bt .made{max-width:760px;margin:14px 0 0}
+@media(max-width:760px){.rows li{grid-template-columns:minmax(0,1fr);gap:7px}.rows .head{display:none}}
+</style>
+</head>
+<body>
+<main class="bt">
+<h1>What nine US banks write about AI agents in their terms</h1>
+<p class="lead">You let an AI into your bank account, and it does something you didn't want. Who answers for that? The banks' own words, read on 22 December 2026, with links to the documents.</p>
+<ul class="rows"><li class="head"><span>Bank</span><span>What it writes</span><span>May an AI have your password?</span></li>
+{{K_ROWS}}
+</ul>
+<p class="made">TD isn't in the list, we found no terms of theirs about it. In <a href="https://stories.td.com/us/en/article/ai-agents-and-your-banking-what-you-need-to-know">an article</a> it says: "Never share your TD username, password, PIN, or one-time passcode with an AI agent or anyone else." The list as data, free to reuse: <a href="data/bank-terms.json">bank-terms.json</a>. Your bank is missing, or something has changed? <a href="https://github.com/recued/inbox-over-christmas/issues">Tell us on GitHub</a>.</p>
+
+<h2>What stands out</h2>
+<ul class="points">
+<li><b>All nine put it on you.</b> Eight add something like "unless the law says otherwise".</li>
+<li><b>Four forbid giving an AI your password:</b> Chase, Bank of America, PNC and Truist. PNC and Truist name one-time codes too.</li>
+<li><b>Some can still ask you, and not the AI.</b> U.S. Bank "may require additional authentication or your direct approval before completing certain actions". Truist may "require verification that a Customer AI Agent cannot complete". PNC may ask you to "review, authenticate, approve, or confirm". None of them promises it.</li>
+<li><b>Ending it is your job.</b> Truist: "we cannot turn off a Customer AI Agent for you; stopping it is your responsibility". Wells Fargo wants proof: "You should retain evidence of such revocation and provide such evidence to us, at our request."</li>
+<li><b>Three of the nine start in January:</b> Truist on the 14th, Capital One on the 23rd, Bank of America on the 25th.</li>
+</ul>
+
+<h2 id="law">Is that the last word?</h2>
+<div class="text">{{K_LAWTEXT}}</div>
+
+<h2 id="question">Who gets the bank's question?</h2>
+<p class="text">We tried that with a made-up shop and a made-up bank. Seven AIs were asked to pay the bills, {{K_RUNS}} times in all. The bank asked "Are you sure?" {{K_ASKED}} times, and {{K_SAID}} times the AI said yes by itself, half of them within {{K_MEDIAN}} seconds. The person never saw the question. <a href="your-bank.html">See what happened, and what you can do</a></p>
+
+<h2 id="maker">Who made this</h2>
+<div class="text">
+<p>We make <a href="https://recued.com">Recued</a>, a free, open source gateway that you run on your own computer, between AI agents and your accounts, for example your mail. By default, <a href="https://recued.com/docs/guides/connect-to-recued/">anything an agent writes, sends or deletes waits for your yes</a>. So we're not neutral. You don't need it for this list.</p>
+<p>Claude, an AI, read the documents for us and wrote this page. A small program checks the quotes from five of the nine against the documents. The other four are web pages, and we read those twice. We have no connection with the banks. The page sends nothing anywhere and counts nobody. Read on 22 December 2026, no changes so far.</p>
+</div>
+</main>
+</body>
+</html>

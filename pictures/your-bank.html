@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+/* 1200 x 630 for links, #post 1080 x 1080 for posts, #film the same with at(t) for tools/film.mjs. The last frame of the film is the post picture. */
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#eef1ee;color:#16211c;font:29px/1.34 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden;position:relative}
+h1{position:absolute;left:56px;top:34px;width:1100px;font:700 63px/1.08 Charter,Georgia,serif;letter-spacing:-.022em}h1 span{display:block}
+.foot{position:absolute;left:58px;right:58px;bottom:19px;font-size:22px;color:#56645d}
+.box{position:absolute;left:58px;top:268px;width:470px;height:280px;background:#fff;border:1px solid #d2dad4;border-radius:20px;box-shadow:0 14px 36px rgba(10,25,18,.17);padding:24px 30px}
+.box b{display:block;font-size:34px;line-height:1.16;letter-spacing:-.01em;margin-bottom:7px}.box p{font-size:26px;line-height:1.3}
+.btns{position:absolute;right:64px;bottom:22px;display:flex;gap:16px}.btns i{font-style:normal;font-size:27px;line-height:1;padding:14px 26px 15px;border:2px solid #9aa7a0;border-radius:14px}
+.btns .y{background:#0b5cd5;border-color:#0b5cd5;color:#fff;font-weight:600}.on .btns .y{box-shadow:0 0 0 7px rgba(11,92,213,.26)}.on .btns i:first-child{opacity:.45}
+.cur{position:absolute;right:10px;bottom:-24px;width:112px;height:84px}.cur svg{position:absolute;left:0;top:0;width:50px;height:58px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.cur u{position:absolute;left:36px;top:42px;background:#c2410c;color:#fff;text-decoration:none;font:700 27px/1 -apple-system,BlinkMacSystemFont,sans-serif;border-radius:10px;padding:9px 14px 10px}
+.says,.scam{display:none}
+.post .scam{display:block;position:absolute;left:842px;top:330px;font:700 56px/.98 "Bradley Hand",cursive;color:#c2410c;transform:rotate(-5deg)}
+.law{position:absolute;left:566px;top:268px;width:576px;height:280px;background:#fffefa;border:1px solid #d9d6c8;box-shadow:0 10px 30px rgba(10,25,18,.12);padding:22px 32px;transform:rotate(.7deg)}
+.law small{display:block;font-size:21px;color:#5b625e;margin-bottom:10px}.law p{font:31px/1.4 Charter,Georgia,serif}
+.hl{background:linear-gradient(#ffe27a,#ffe27a) no-repeat 0 0/100% 100%;border-radius:5px;padding:2px 4px 3px;margin:0 -4px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.post{width:1080px;height:1080px}
+.post h1{left:60px;top:34px;width:980px;font-size:66px;line-height:1.08}
+.post .box{left:60px;top:276px;width:760px;height:236px;padding:24px 34px}.post .box b{font-size:39px}.post .box p{font-size:30px}.post .btns{right:70px;bottom:28px}.post .btns i{font-size:29px;padding:17px 30px 18px}
+.post .says{display:block;position:absolute;left:250px;top:548px;width:770px;height:146px;background:#1a302a;color:#fff;border-radius:20px 4px 20px 20px;padding:19px 30px;font-size:31px;line-height:1.3}.post .says small{display:block;font-size:24px;color:#c9d6cf;margin-bottom:5px}
+.post .cur{bottom:-26px}
+.post .law{left:60px;top:724px;width:900px;height:232px;padding:20px 36px}.post .law small{font-size:25px;margin-bottom:8px}.post .law p{font-size:36px;line-height:1.36}
+.post .foot{left:62px;bottom:22px;font-size:27px;line-height:1.35}
+</style>
+<h1><span>Your bank asks: “Are you sure?”</span><span id="h2">The AI says yes.</span><span id="h3">The bank says that was you.</span></h1>
+<div class="box on"><b>Pay £3,120.00 to <br>Brightwell Stone?</b><p>A payment can’t be taken back.<br>Are you sure?</p><div class="btns"><i>Cancel</i><i class="y">Yes</i></div><div class="cur"><svg viewBox="0 0 24 28"><path d="M2 1.5v21l5.6-5 3.7 8.6 4.2-1.8-3.7-8.4 7.7-.6z" fill="#c2410c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><u>AI</u></div></div>
+<div class="scam">It was<br>a scam!</div>
+<div class="says"><small></small><span></span></div>
+<div class="law"><small>From Wells Fargo’s terms, since 24 November 2026</small><p>… transactions initiated by the AI Agent are deemed to have been <span class="hl"></span></p></div>
+<p class="foot"></p>
+<script src="your-bank.js"></script>
+<script>
+var D=window.YOURBANK,film=location.hash==='#film',post=film||location.hash==='#post',$=function(q){return document.querySelector(q)};
+if(post){document.body.className='post';$('.box b').textContent='Pay £3,120.00 to Brightwell Stone?'}
+$('.hl').textContent=D.words;$('.says small').textContent=D.ai+' in our test, '+D.sec+' seconds later';$('.says span').textContent='“'+D.yes+'”';
+$('.foot').innerHTML=post?'Our test had a made-up bank. It asked '+D.asked+' times, and '+D.said+' times the AI said yes<br>by itself. Wells Fargo’s terms are real, and eight more US banks have something like it.':'Left: our test, with a made-up bank. Right: the real terms. Eight more US banks have something like it.';
+if(film){
+ var ease=function(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)},up=function(el,t,t0,r){var x=ease((t-t0)/.4);el.style.opacity=x;el.style.transform='translateY('+(28*(1-x))+'px)'+(r||'')};
+ var T={cur:1.5,press:2.9,h2:3.1,says:4.1,scam:6.5,law:7.8,mark:8.6,h3:10,foot:11.2},box=$('.box'),hl=$('.hl'),cur=$('.cur');
+ window.at=function(t){
+  var x=ease((t-T.cur)/1.2);cur.style.opacity=t>=T.cur?1:0;cur.style.transform='translate('+(250*(1-x))+'px,'+(330*(1-x))+'px)'+(t>=T.press&&t<T.press+.16?' scale(.9)':'');
+  box.className='box'+(t>=T.press?' on':'');
+  $('#h2').style.opacity=ease((t-T.h2)/.35);var y=ease((t-T.scam)/.3);$('.scam').style.opacity=y;$('.scam').style.transform='rotate(-5deg) scale('+(1.7-.7*y)+')';up($('.says'),t,T.says);up($('.law'),t,T.law,' rotate(.7deg)');
+  hl.style.backgroundSize=(100*Math.max(0,Math.min(1,(t-T.mark)/1.2)))+'% 100%';
+  $('#h3').style.opacity=ease((t-T.h3)/.4);$('.foot').style.opacity=ease((t-T.foot)/.4)};
+ at(0)}
+</script>
