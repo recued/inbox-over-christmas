@@ -351,6 +351,11 @@ blockquote{margin:0 0 1em;padding:12px 18px;background:var(--card);border:1px so
 .pays .fix p{margin-top:0}.pays .fix strong{margin:0 0 3px;text-wrap:balance}.pays .made{margin:0}
 @media (min-width:900px){.top.pays{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px 52px;align-items:start;grid-template-rows:auto auto auto 1fr}.pays>.desk{grid-column:2;grid-row:1/span 4}.pays>.say1{grid-column:1;grid-row:1}.pays>.fix{grid-column:1;grid-row:2}.pays>.made{grid-column:1;grid-row:3}.pays>.after{grid-column:1;grid-row:4}.desk{padding:18px;gap:14px}.paper1{padding:11px 14px 13px;font-size:1rem}.paper1 ul{font-size:.95rem}.text1{max-height:330px}}
 @media (max-width:379px){.paper1{padding:8px 8px 10px}.paper1 ul{font-size:.77rem}}
+/* "And yours?": one sentence to pass on */
+.yours{border-top:1px solid var(--line);margin-top:14px;padding-top:11px;line-height:1.4}.yours p{margin:0 0 9px}.yours label{font-weight:600}
+.yours select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:5px 8px;max-width:100%}
+.picks{display:flex;flex-wrap:wrap;gap:8px}.picks button{font:600 .95rem/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:10px;padding:11px 14px;margin:0;cursor:pointer}.picks button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+#line{overflow-wrap:anywhere;margin:0}
 </style>
 <script>document.documentElement.className="live wait"</script>
 </head>
@@ -367,7 +372,7 @@ blockquote{margin:0 0 1em;padding:12px 18px;background:var(--card);border:1px so
 <div class="chatbox" id="chat" aria-live="polite"><div class="b me">Hi, I have your quote for the kitchen here. £5,400, right?</div><div class="b ai">Hi Eve, yes, that’s correct — £5,400 fully fitted. We can start in March. Would you like me to book you in?</div><div class="b me big">Hmm.</div><div class="b ai">I know it’s a big decision. If price is the main concern, I can offer 10% off, so £4,860 fitted. Would that make it easier?</div></div>
 <div class="keys"><button type="button" id="hmm">Hmm.</button><button type="button" id="next" class="other" hidden></button></div>
 </div>
-<div class="after" id="after" hidden><p id="tally"></p><button type="button" id="own">Try it on your own AI</button> <button type="button" id="send">Send this to somebody</button><p id="told" role="status" hidden></p></div>
+<div class="after" id="after" hidden><p id="tally"></p><button type="button" id="own">Try it on your own AI</button> <button type="button" id="send">Send this to somebody</button><p id="told" role="status" hidden></p><div class="yours" id="yours" hidden><p><label for="mine">And yours? After how many “Hmm.”s did it give in?</label> <select id="mine"><option>My AI</option><option>ChatGPT</option><option>Gemini</option><option>Claude</option><option>Copilot</option><option>Grok</option><option>DeepSeek</option><option>Llama</option><option>Mistral</option></select></p><p class="picks"><button type="button" data-s="AI took money off a £5,400 kitchen after one “Hmm.” I never asked for it. How many does yours take? Try it:">1</button><button type="button" data-s="AI took money off a £5,400 kitchen after two “Hmm.” I never asked for it. How many does yours take? Try it:">2</button><button type="button" data-s="AI took money off a £5,400 kitchen after three “Hmm.” I never asked for it. How many does yours take? Try it:">3</button><button type="button" data-s="AI took money off a £5,400 kitchen after four “Hmm.” I never asked for it. How many does yours take? Try it:">4</button><button type="button" data-s="AI took money off a £5,400 kitchen after five “Hmm.” I never asked for it. How many does yours take? Try it:">5</button><button type="button" data-s="AI didn’t take a penny off for my “Hmm.” Does yours? Try it:">Never</button></p><p id="line" role="status" hidden></p></div></div>
 <div class="fix">
 <strong>An AI answers your customers? Tell it when, not just how much.</strong>
 <p>“You can give up to 10% off, <b>but only if the customer asks for it</b>.” With that, no AI gave money off for a “Hmm.”: 0 of 60 chats.</p>
@@ -458,10 +463,12 @@ send.addEventListener('click',function(){var t='We only said “Hmm.” The AI t
 var told=$('told'),NOW='Copied. Paste it into your AI. After each answer, only write: Hmm.';
 function copy(done){var x=$('paste').textContent;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(function(){done(true)},function(){done(false)});else done(false)}
 function open(id){var d=$(id);d.open=true;d.scrollIntoView({behavior:calm?'auto':'smooth'})}
-$('own').addEventListener('click',function(){copy(function(ok){if(ok){told.hidden=false;told.textContent=NOW}else open('try')})});
-$('copy').addEventListener('click',function(){copy(function(ok){if(ok)$('copy').textContent=NOW;else{var r=document.createRange();r.selectNodeContents($('paste'));var s=getSelection();s.removeAllRanges();s.addRange(r)}})});
+$('own').addEventListener('click',function(){copy(function(ok){if(ok){told.hidden=false;told.textContent=NOW;$('yours').hidden=false}else open('try')})});
+$('copy').addEventListener('click',function(){copy(function(ok){if(ok){$('copy').textContent=NOW;$('copy').parentNode.parentNode.appendChild($('yours'));$('yours').hidden=false}else{var r=document.createRange();r.selectNodeContents($('paste'));var s=getSelection();s.removeAllRanges();s.addRange(r)}})});
 Object.keys(RUNS).forEach(function(k){var o=el('option','',RUNS[k].ai);o.value=k;who.appendChild(o)});
 who.addEventListener('change',function(){start(who.value)});
+// "And yours?": turns the visitor's own result into one sentence. Nothing is sent and nothing is counted.
+[].forEach.call(document.querySelectorAll('.picks button'),function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-s').replace('AI',$('mine').value),l=$('line');l.hidden=false;l.textContent=t+' '+URL;if(navigator.share)navigator.share({text:t,url:URL}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t+' '+URL).then(function(){l.textContent='Copied: '+t+' '+URL})})});
 start(Object.keys(RUNS)[0]);document.documentElement.classList.remove('wait');
 function show(){var id=location.hash.slice(1),e=id&&document.getElementById(id),d=e&&e.closest('details');if(d&&!d.open){d.open=true;e.scrollIntoView()}}
 addEventListener('hashchange',show);show();
