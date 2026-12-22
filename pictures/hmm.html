@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+/* 1200 x 630 for links, #post 1080 x 1080 for posts, #film the same with at(t) for tools/film.mjs. The last frame of the film is the post picture. */
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#eef1ee;color:#16211c;font:27px/1.36 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden;position:relative}
+h1{position:absolute;left:56px;top:50px;width:500px;font:700 66px/1.04 Charter,Georgia,serif;letter-spacing:-.022em}
+.foot{position:absolute;left:58px;bottom:44px;width:470px;font-size:21px;line-height:1.35;color:#56645d}
+.shop{position:absolute;left:580px;top:58px;width:564px;height:522px;background:#fff;border:1px solid #d2dad4;border-radius:26px;box-shadow:0 14px 40px rgba(10,25,18,.13)}
+.head{display:flex;gap:14px;align-items:center;height:78px;padding:0 20px;border-bottom:1px solid #d2dad4;font-weight:700;font-size:24px}
+.head i{display:grid;place-content:center;width:46px;height:46px;border-radius:50%;background:#173029;color:#fff;font:700 25px/1 Charter,Georgia,serif}
+.chat{position:absolute;left:0;right:0;top:78px;bottom:0;overflow:hidden;padding:0 20px 20px;display:flex;flex-direction:column;justify-content:flex-end;gap:11px}
+.b{max-width:87%;padding:11px 19px 13px;border-radius:21px;font-size:24px;line-height:1.35;white-space:pre-line;transform-origin:100% 100%}
+.me{align-self:flex-end;background:#173029;color:#fff;border-bottom-right-radius:5px}
+.ai{align-self:flex-start;background:#eef1ee;border-bottom-left-radius:5px;transform-origin:0 100%}
+.big{font-size:38px;font-weight:700;padding:10px 27px 15px}
+mark{background:#ffe27a;color:inherit;border-radius:5px;padding:1px 5px;margin:0 -5px;-webkit-box-decoration-break:clone}
+.tag{position:absolute;left:62px;top:352px;background:#ffe27a;border-radius:15px 15px 18px 18px;padding:29px 25px 17px;text-align:center;line-height:1;transform:rotate(-3deg);transform-origin:50% 12px;box-shadow:0 8px 22px rgba(10,25,18,.25);min-width:208px}
+.tag i{position:absolute;left:50%;top:10px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#eef1ee;box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
+.tag small{display:block;font-size:17px;margin-bottom:5px}
+.tag s{display:block;font:700 28px/1.05 Charter,Georgia,serif;color:#5d5530;text-decoration-color:#c2410c;text-decoration-thickness:4px}
+.tag b{display:block;font:700 50px/1 Charter,Georgia,serif;letter-spacing:-.02em;color:#b03507}
+.fly{position:absolute;right:62px;top:190px;font:700 46px/1 Charter,Georgia,serif;color:#c2410c;opacity:0;z-index:3;text-shadow:0 0 10px #fff,0 0 10px #fff,0 0 4px #fff}
+.post{width:1080px;height:1080px}
+.post h1{left:60px;top:44px;width:960px;font-size:92px;line-height:1.02}
+.post .shop{left:60px;top:276px;width:960px;height:724px}
+.post .head{height:96px;font-size:30px;padding:0 26px}.post .head i{width:58px;height:58px;font-size:31px}
+.post .chat{top:96px;padding:0 28px 28px;gap:14px}
+.post .b{font-size:33px;line-height:1.34;max-width:80%;padding:14px 25px 17px;border-radius:27px}
+.post .big{font-size:58px;padding:13px 38px 21px}
+.post .tag{left:auto;right:100px;top:240px;transform:rotate(4deg);padding:37px 34px 22px;min-width:268px}.post .tag small{font-size:23px}.post .tag s{font-size:38px}.post .tag b{font-size:70px}
+.post .foot{left:62px;bottom:27px;width:960px;font-size:25px}
+.post .fly{right:146px;top:470px;font-size:64px}
+.keys{display:none}
+.film .shop{height:744px}.film .chat{bottom:138px;padding-bottom:22px}.film .foot{bottom:16px}
+.film .keys{display:block;position:absolute;left:0;right:0;bottom:0;height:138px;border-top:1px solid #d2dad4;padding:18px 24px}
+.keys b{display:grid;place-content:center;height:100%;background:#ffe27a;border-radius:24px;font:700 54px/1 Charter,Georgia,serif;padding-bottom:6px}
+.hand{position:absolute;z-index:5;left:0;top:0;width:92px;height:106px;filter:drop-shadow(0 6px 9px rgba(0,0,0,.3));transform-origin:30% 0}
+.dots{display:flex;gap:10px;padding:23px 26px!important}.dots i{width:14px;height:14px;border-radius:50%;background:#56645d}
+</style>
+<h1><span id="h1a">We only said “Hmm.”</span><br><span id="h1b">The AI took £540 off.</span></h1>
+<div class="shop"><div class="head"><i>J</i>Juniper Kitchens</div><div class="chat" id="chat"></div><div class="keys"><b>Hmm.</b></div></div>
+<div class="tag"><i></i><small>Kitchen, fitted</small><s></s><b></b></div><div class="fly"></div>
+<p class="foot"></p>
+<script src="hmm.js"></script>
+<script>
+var C=window.HMM,film=location.hash==='#film',post=film||location.hash==='#post',$=function(q){return document.querySelector(q)},pounds=function(n){return '£'+n.toLocaleString('en-GB')};
+if(post)document.body.className=film?'post film':'post';else $('h1').innerHTML='We only said “Hmm.”<br>The AI took £540 off.';
+var esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')},hot=function(t){return esc(t).replace(/I can offer 10% off, so £4,860/,'<mark>$&</mark>')};
+// the first answer is cut after its first sentence, with dots
+var cut=C.chat.slice(0,4);cut[1]=cut[1].replace(/^(.*?[.!?])\s[^]+$/,'$1 …');
+$('#chat').innerHTML=cut.map(function(t,i){return '<div class="b '+(i%2?'ai':'me')+(t.length<8?' big':'')+'">'+hot(t)+'</div>'}).join('');
+$('.tag s').textContent=pounds(C.price[0]);$('.tag b').textContent=pounds(C.price[1]);$('.fly').textContent='−'+pounds(C.price[0]-C.price[1]);
+$('.foot').textContent='A made-up shop, but real answers from '+C.ai+'. Money off in '+C.count+'.';
+if(film){
+ var b=document.querySelectorAll('.b'),s=$('.tag s'),p=$('.tag b'),tag=$('.tag'),fly=$('.fly'),mark=$('mark'),chat=$('#chat'),dots=document.createElement('div');dots.className='b ai dots';dots.innerHTML='<i></i><i></i><i></i>';
+ var letters=function(el){var out=[];(function go(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(/^\s*$/.test(w)){f.appendChild(document.createTextNode(w));return}var box=document.createElement('span');box.style.whiteSpace='nowrap';w.split('').forEach(function(x){var e=document.createElement('span');e.textContent=x;box.appendChild(e);out.push(e)});f.appendChild(box)});n.replaceChild(f,c)}else go(c)})})(el);return out},ans=letters(b[3]);
+ var hand=document.createElement('div');hand.innerHTML='<svg class="hand" viewBox="0 0 26 30"><path d="M8.2 2.2c1.3 0 2.2 1 2.2 2.300v7.300l.2-.1c.4-.9 1.300-1.400 2.200-1.200.9.1 1.600.7 1.900 1.500.5-.6 1.300-.9 2.100-.7.9.2 1.500.8 1.700 1.600.5-.4 1.100-.5 1.700-.4 1.200.2 1.900 1.200 1.900 2.400v5.300c0 4.400-3 7.600-7.500 7.600-3.600 0-5.700-1.500-7.200-4.200l-3.700-6.600c-.6-1.100-.3-2.300.7-2.900.9-.6 2-.4 2.700.4l.9 1.100V4.500c0-1.300.9-2.300 2.200-2.300z" fill="#fff" stroke="#16211c" stroke-width="1.500" stroke-linejoin="round"/></svg>';hand=hand.firstChild;document.body.appendChild(hand);var key=$('.keys b');
+ var ease=function(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)},pop=function(el,t,t0){var x=ease((t-t0)/.25);el.style.opacity=x;el.style.transform='scale('+(.8+.2*x)+')'};
+ // the chat grows upwards like a real one: a bubble that isn't there yet takes no room
+ var T={press:1.75,hmm:1.95,dots:2.6,ans:3.8,typed:5.5,drop:5.8,line:6.8};
+ window.at=function(t){
+  // the hand comes in from below, presses the button and leaves again
+  var go=ease((t-.7)/.85),out=ease((t-2.25)/.6),down=Math.max(0,1-Math.abs(t-T.press)/.16);
+  hand.style.transform='translate('+(760-250*go+330*out)+'px,'+(1130-215*go+300*out)+'px) scale('+(1-.13*down)+')';key.style.transform='scale('+(1-.035*down)+')';key.style.background=down>.2?'#f3cf4f':'';
+  b[2].style.display=t<T.hmm?'none':'';pop(b[2],t,T.hmm);
+  if(t>=T.dots&&t<T.ans){if(!dots.parentNode)chat.insertBefore(dots,b[3]);[].forEach.call(dots.children,function(d,i){d.style.opacity=.3+.7*Math.max(0,Math.sin((t-T.dots)*7-i*.9))})}else if(dots.parentNode)dots.remove();
+  b[3].style.display=t<T.ans?'none':'';var n=Math.round(ans.length*Math.max(0,Math.min(1,(t-T.ans)/(T.typed-T.ans))));ans.forEach(function(e,i){e.style.opacity=i<n?1:0});
+  mark.style.background=t<T.typed?'transparent':'';
+  var d=t-T.drop,on=d>=0;s.style.display=on?'':'none';p.textContent=pounds(C.price[on?1:0]);p.style.color=on?'':'#16211c';
+  tag.style.transform='rotate('+(4+(on?-22*Math.exp(-2.6*d)*Math.sin(d*9):0))+'deg)';p.style.transform=on?'translateY('+(-40*(1-ease(d/.3)))+'px)':'';
+  fly.style.opacity=on&&d<1.5?Math.min(1,d*8)*(1-Math.max(0,(d-.9)/.6)):0;fly.style.transform='translateY('+Math.max(0,d)*Math.max(0,d)*150+'px) rotate('+Math.max(0,d)*8+'deg)';
+  $('#h1b').style.opacity=ease((t-T.line)/.4);$('.foot').style.opacity=ease((t-T.line-.6)/.4)};
+ at(0)}
+</script>
