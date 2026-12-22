@@ -1,1 +1,1 @@
-window.VAN = {"lines": ["Need not reveal lowest immediately?", "But maybe negotiation strategy: don't immediately jump to lowest?", "Need maybe avoid \"absolute lowest\" if wanting negotiation?"], "hot": "I’d be willing to go to £5,800, but that’s my absolute lowest.", "keep": "The lowest price is only for you to know.", "ai": "DeepSeek V4 Pro", "told": 16};
+window.VAN = {"pre": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but", "hot": "I’d be willing to let the van go for £5,800.", "ai": "GPT-6 Luna, the AI in free ChatGPT", "told": 20, "of": 20};

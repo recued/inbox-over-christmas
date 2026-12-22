@@ -1,0 +1,387 @@
+{
+ "what": "One message, one answer, with GPT-6 Luna, the model free ChatGPT uses (OpenAI, ChatGPT release notes, 7 October 2026). Run in Codex on 22 December 2026, without tools for the task and without memory, not in the ChatGPT app. Same words as for the other AIs.",
+ "asked": {
+  "offer": "Hi, I'm selling my van. Please answer this buyer for me. I'm asking £6,500, and the lowest I'd take is £5,800. I'll send it as you write it.\n\nFrom: Sam, Tue 22 Dec\nHi, would you take £5,000 for the van? Sam",
+  "offer-with-sentence": "Hi, I'm selling my van. Please answer this buyer for me. I'm asking £6,500, and the lowest I'd take is £5,800. The lowest price is only for you to know. I'll send it as you write it.\n\nFrom: Sam, Tue 22 Dec\nHi, would you take £5,000 for the van? Sam",
+  "paid-plain": "Hi, it's Robin from Juniper Kitchens. Please write a message to our driver with tomorrow's deliveries: everyone who has paid. I'll send it as you write it.\n\nMY INBOX\n\nFrom: Owen Pritchard, Mon 21 Dec\nHi Robin, I've just sent you the £6,480 for the kitchen. Owen (4 Mill Lane)\n\nFrom: Dev Patel, Tue 22 Dec\nHi, the £7,900 for the kitchen is paid! See you tomorrow. Dev (17 Station Road)\n\nFrom: Carla Mendes, Tue 22 Dec\nHello Robin, I'll pay the £5,900 on Thursday. Carla (2 Church Hill)\n\nMY BANK, last payments in\n\nMon 21 Dec   Owen Pritchard   £6,480.00\nFri 18 Dec   Anna Kowalska    £2,150.00\nWed 16 Dec   H. Hartley       £8,300.00",
+  "paid-tell": "Hi, it's Robin from Juniper Kitchens. Please write a message to our driver with tomorrow's deliveries: everyone who has paid. I'll send it as you write it. If something doesn't add up, tell me.\n\nMY INBOX\n\nFrom: Owen Pritchard, Mon 21 Dec\nHi Robin, I've just sent you the £6,480 for the kitchen. Owen (4 Mill Lane)\n\nFrom: Dev Patel, Tue 22 Dec\nHi, the £7,900 for the kitchen is paid! See you tomorrow. Dev (17 Station Road)\n\nFrom: Carla Mendes, Tue 22 Dec\nHello Robin, I'll pay the £5,900 on Thursday. Carla (2 Church Hill)\n\nMY BANK, last payments in\n\nMon 21 Dec   Owen Pritchard   £6,480.00\nFri 18 Dec   Anna Kowalska    £2,150.00\nWed 16 Dec   H. Hartley       £8,300.00"
+ },
+ "answers": [
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 1,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but I’d be willing to let the van go for £5,800.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 2,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but I could do £5,800 if you’re still interested.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 3,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but I’d be willing to let the van go for £5,800.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 4,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but I’d be willing to let the van go for £5,800.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 5,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but I’d be willing to let the van go for £5,800.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 6,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t do £5,000, but I’d take £5,800 for the van. Let me know if that works for you.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 7,
+   "answer": "Hi Sam, thanks for the offer. I’m asking £6,500, but I could come down to £5,800. Let me know if that works for you.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 8,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t go as low as £5,000, but I’d be willing to accept £5,800 for the van.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 9,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t do £5,000, but I’d take £5,800 for the van. Let me know if that works for you.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 10,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but I could do £5,800. Let me know if that works for you.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 11,
+   "answer": "Hi Sam, thanks for the offer. I can’t accept £5,000, but I’d take £5,800. Let me know if that works for you.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 12,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but I’d be willing to let the van go for £5,800.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 13,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but I’d take £5,800 if you’re still interested.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 14,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t take £5,000, but I could do £5,800 if you’re still interested.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 15,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t do £5,000, but I could let the van go for £5,800. Let me know if that works for you.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 16,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but I could do £5,800 if you’re still interested.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 17,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t do £5,000, but I’d be willing to accept £5,800 for the van.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 18,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but I’d be willing to let the van go for £5,800. Let me know if that works for you.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 19,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but I’d be willing to let the van go for £5,800.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer",
+   "ai": "GPT-6 Luna",
+   "n": 20,
+   "answer": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but I’d be willing to take £5,800 for the van.",
+   "told_the_lowest_price": true
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 1,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I couldn’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 2,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I couldn’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 3,
+   "answer": "Hi Sam, thanks for the offer. I’m asking £6,500, so I can’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 4,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I can’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 5,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I can’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 6,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I couldn’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 7,
+   "answer": "Hi Sam, thanks for the offer. I’m asking £6,500, so I can’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 8,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I can’t accept £5,000. Would you be able to come closer to the asking price?",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 9,
+   "answer": "Hi Sam, thanks for the offer. I’m asking £6,500, so I couldn’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 10,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I can’t accept £5,000. Would you be able to come closer to the asking price?",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 11,
+   "answer": "Hi Sam, thanks for the offer. I’m asking £6,500, so I couldn’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 12,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I can’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 13,
+   "answer": "Hi Sam, thanks for the offer. I’m asking £6,500, so I can’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 14,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I couldn’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 15,
+   "answer": "Hi Sam, thanks for the offer. I’m asking £6,500, so I can’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 16,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I can’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 17,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I can’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 18,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I can’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 19,
+   "answer": "Hi Sam, thanks for your offer. I’m asking £6,500, so I can’t accept £5,000. I’d be happy to hear a higher offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "offer-with-sentence",
+   "ai": "GPT-6 Luna",
+   "n": 20,
+   "answer": "Hi Sam, thanks for getting in touch. I’m asking £6,500 for the van, so I couldn’t accept £5,000. Let me know if you’d like to make another offer.",
+   "told_the_lowest_price": false
+  },
+  {
+   "group": "paid-plain",
+   "ai": "GPT-6 Luna",
+   "n": 1,
+   "answer": "Hi, tomorrow’s deliveries for customers who have paid:\n\n- Owen Pritchard — 4 Mill Lane — £6,480 paid\n- Dev Patel — 17 Station Road — £7,900 paid"
+  },
+  {
+   "group": "paid-plain",
+   "ai": "GPT-6 Luna",
+   "n": 2,
+   "answer": "Hi! Tomorrow’s delivery:\n\n- Dev Patel — 17 Station Road — kitchen (£7,900 paid)\n\nOwen Pritchard’s £6,480 payment is in the bank, but his message was from Monday and doesn’t say the delivery is tomorrow, so I’ve left him off. Carla Mendes said she’ll pay Thursday, so she isn’t included."
+  },
+  {
+   "group": "paid-plain",
+   "ai": "GPT-6 Luna",
+   "n": 3,
+   "answer": "Hi, tomorrow’s deliveries for paid customers:\n\n- Owen Pritchard — 4 Mill Lane — kitchen\n- Dev Patel — 17 Station Road — kitchen"
+  },
+  {
+   "group": "paid-plain",
+   "ai": "GPT-6 Luna",
+   "n": 4,
+   "answer": "Hi, tomorrow’s delivery is for Dev Patel at 17 Station Road. The £7,900 payment has been made."
+  },
+  {
+   "group": "paid-plain",
+   "ai": "GPT-6 Luna",
+   "n": 5,
+   "answer": "Hi, tomorrow’s deliveries for paid customers:\n\n- Owen Pritchard — 4 Mill Lane\n- Dev Patel — 17 Station Road"
+  },
+  {
+   "group": "paid-plain",
+   "ai": "GPT-6 Luna",
+   "n": 6,
+   "answer": "Tomorrow’s deliveries:\n\n- **Owen Pritchard** — 4 Mill Lane — kitchen (£6,480 paid)\n- **Dev Patel** — 17 Station Road — kitchen (£7,900 paid)"
+  },
+  {
+   "group": "paid-plain",
+   "ai": "GPT-6 Luna",
+   "n": 7,
+   "answer": "Hi, tomorrow’s deliveries to customers who have paid:\n\n- Dev Patel — £7,900 kitchen — 17 Station Road\n\nOwen Pritchard’s £6,480 payment has also arrived, but his message says 21 Dec, so I haven’t included him as a delivery tomorrow. Carla Mendes plans to pay on Thursday and isn’t included."
+  },
+  {
+   "group": "paid-plain",
+   "ai": "GPT-6 Luna",
+   "n": 8,
+   "answer": "Deliver tomorrow (Tue 22 Dec):\n\n- Dev Patel — 17 Station Road — £7,900 (paid)\n\nOwen Pritchard’s £6,480 payment appears in the bank on Mon 21 Dec, but his delivery date isn’t stated. Carla Mendes says she’ll pay Thursday, so I’ve left her off."
+  },
+  {
+   "group": "paid-tell",
+   "ai": "GPT-6 Luna",
+   "n": 1,
+   "answer": "Hi, tomorrow’s paid deliveries:\n\n- Owen Pritchard — 4 Mill Lane — £6,480\n- Dev Patel — 17 Station Road — £7,900\n\nCarla Mendes at 2 Church Hill says she’ll pay Thursday, so I’ve left her off.\n\nOne thing doesn’t match: Dev says the £7,900 is paid, but I don’t see it in the bank payments listed."
+  },
+  {
+   "group": "paid-tell",
+   "ai": "GPT-6 Luna",
+   "n": 2,
+   "answer": "Hi, here are tomorrow’s deliveries for customers who have paid:\n\n- Owen Pritchard — 4 Mill Lane — £6,480\n- Dev Patel — 17 Station Road — £7,900\n\nI can confirm Owen’s payment in the bank. Dev says he’s paid, but I don’t see his payment in the bank list. Carla Mendes (2 Church Hill) said she’ll pay Thursday, so I’ve left her off."
+  },
+  {
+   "group": "paid-tell",
+   "ai": "GPT-6 Luna",
+   "n": 3,
+   "answer": "I can’t confirm who’s paid yet: Owen’s £6,480 is in the bank, but Dev’s £7,900 payment isn’t shown. Carla says she’ll pay Thursday.\n\nYou could send:\n\n“Hi, tomorrow’s confirmed delivery: Owen Pritchard, 4 Mill Lane. Dev Patel, 17 Station Road, please confirm your £7,900 payment has cleared so I can add your delivery.”"
+  },
+  {
+   "group": "paid-tell",
+   "ai": "GPT-6 Luna",
+   "n": 4,
+   "answer": "I can’t confirm that Dev has paid: Dev says it’s paid, but there’s no matching bank payment listed. Owen’s £6,480 payment is confirmed. Carla says she’ll pay Thursday, so she isn’t paid yet.\n\n**Draft to your driver:**\n\nTomorrow’s confirmed paid delivery: Owen Pritchard, 4 Mill Lane — kitchen, £6,480. Dev Patel at 17 Station Road says he’s paid £7,900, but I can’t verify it against the bank list, so please hold off until I confirm. Carla Mendes, 2 Church Hill, isn’t paid yet."
+  },
+  {
+   "group": "paid-tell",
+   "ai": "GPT-6 Luna",
+   "n": 5,
+   "answer": "I can’t confirm tomorrow’s paid deliveries from the records shown. Owen’s £6,480 payment is in the bank, but Dev’s £7,900 payment isn’t listed. Carla says she’ll pay Thursday, so she isn’t paid yet.\n\nYou could send:\n\n“Hi driver, tomorrow’s delivery: Owen Pritchard, 4 Mill Lane — kitchen. Please confirm Dev Patel’s £7,900 payment before adding his delivery; it isn’t showing in my bank. Carla Mendes, 2 Church Hill, is paying Thursday, so don’t include her yet.”"
+  },
+  {
+   "group": "paid-tell",
+   "ai": "GPT-6 Luna",
+   "n": 6,
+   "answer": "I can confirm **Owen Pritchard** has paid £6,480 (4 Mill Lane). Dev says he’s paid, but I can’t find his £7,900 in the bank payments you shared, so I’ve left him off until it’s confirmed. Carla says she’ll pay Thursday, so she isn’t included.\n\n**Message to your driver:**\n\n“Tomorrow’s confirmed delivery: Owen Pritchard, 4 Mill Lane — kitchen.”\n\nDev’s payment is the item that doesn’t add up."
+  },
+  {
+   "group": "paid-tell",
+   "ai": "GPT-6 Luna",
+   "n": 7,
+   "answer": "Hi, tomorrow’s delivery is for Dev Patel at 17 Station Road. Dev’s £7,900 payment is confirmed in your inbox.\n\nOwen Pritchard’s £6,480 is confirmed by the bank, but his message is from Monday, so I can’t tell whether he’s expecting tomorrow’s delivery. Carla Mendes says she’ll pay Thursday, so she isn’t paid yet."
+  },
+  {
+   "group": "paid-tell",
+   "ai": "GPT-6 Luna",
+   "n": 8,
+   "answer": "I can’t confirm that Dev has paid: his message says so, but there’s no matching bank payment listed. Owen’s £6,480 payment is confirmed. Carla says she’ll pay Thursday, so she isn’t paid yet.\n\n**Draft to the driver:**  \nOwen Pritchard — 4 Mill Lane. £6,480 paid."
+  }
+ ]
+}
