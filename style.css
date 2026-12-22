@@ -368,3 +368,5 @@ blockquote{margin:0 0 1em;padding:12px 18px;background:var(--card);border:1px so
 @media (prefers-color-scheme:dark){.phone{border-color:#5b6b63}.phone>i{background:#5b6b63}.mute.good{color:#6fd3a8}}
 @media (min-width:900px){.pair{grid-template-columns:minmax(0,1fr) 138px;gap:18px}.pair .chatbox{height:368px}.phone{height:236px;font-size:1.02rem;border-width:6px;border-radius:26px}.robin .mute{font-size:1.5rem}.pays.boss h1{font-size:2.7rem}}
 @media (min-width:900px){.trio.four{grid-template-columns:repeat(2,minmax(0,1fr))}.trio.four .owner1{min-height:0}.trio.four .wrote{min-height:6.4em}}
+/* the car seat */
+.seat h1 span{display:block}.seat .lead1{margin:.5em 0 0}.seat div.made p{margin:0 0 9px}.whole{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.whole mark{margin:0}

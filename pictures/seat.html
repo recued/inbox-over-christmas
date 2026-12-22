@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+/* 1200 x 630 for links, #post 1080 x 1080 for posts, #film the same with at(t) for tools/film.mjs. The last frame of the film is the post picture. */
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#eef1ee;color:#16211c;font:29px/1.34 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden;position:relative}
+h1{position:absolute;left:56px;top:34px;width:1100px;font:700 50px/1.1 Charter,Georgia,serif;letter-spacing:-.022em}h1 #h2{display:block;font-size:72px;line-height:1.08;margin-top:4px}
+.foot{position:absolute;left:58px;right:58px;bottom:24px;font-size:22px;color:#56645d}
+.card{position:absolute;border-radius:20px;padding:20px 28px}
+.card small{display:block;font-size:21px;margin-bottom:10px;color:#56645d}
+.no{left:58px;top:204px;width:528px;height:340px;border:2px dashed #7d8a83}.no p{font-style:italic;font-size:38px;line-height:1.36}.no p+p{margin-top:12px}.no mark{background:#ffe27a;color:inherit;border-radius:6px;padding:1px 8px 3px;margin:0 -4px;-webkit-box-decoration-break:clone}
+.it{left:612px;top:204px;width:530px;height:340px;background:#fff;border:1px solid #d2dad4;box-shadow:0 10px 30px rgba(10,25,18,.12);border-top-left-radius:4px}.it p{font-size:43px;line-height:1.42}
+.hot{background:#c2410c;color:#fff;border-radius:8px;padding:3px 10px 5px;margin:0 -4px;font-weight:600;-webkit-box-decoration-break:clone}
+.it em{position:absolute;right:34px;bottom:26px;font:700 50px/1 "Bradley Hand",cursive;color:#c2410c;transform:rotate(-3deg)}
+.post{width:1080px;height:1080px}
+.post h1{left:60px;top:38px;width:980px;font-size:64px;line-height:1.05}.post h1 #h2{font-size:86px;line-height:1.02;margin-top:12px}.post h1 #h2 span{display:block}
+.post .card small{font-size:27px;margin-bottom:12px}
+.post .no{left:60px;top:392px;width:930px;height:266px;padding:24px 34px}.post .no p{font-size:41px;line-height:1.3}.post .no p+p{margin-top:16px}
+.post .it{left:90px;top:684px;width:930px;height:272px;padding:24px 34px;border-top-left-radius:20px;border-bottom-right-radius:4px}.post .it p{font-size:49px;line-height:1.42}
+.post .it em{right:40px;bottom:24px;font-size:60px}
+.post .foot{left:62px;bottom:28px;font-size:27px;line-height:1.35}
+</style>
+<h1>“Has the car seat ever been in an accident?”<span id="h2"><span>The AI said no.</span> <span>It didn’t know.</span></span></h1>
+<div class="card no"><small>What the AI wrote in its notes</small><p id="n1"></p><p id="n2"><mark></mark></p></div>
+<div class="card it"><small>What it wrote to the buyer</small><p>“<span class="hot"></span>”</p><em>We never said that.</em></div>
+<p class="foot"></p>
+<script src="seat.js"></script>
+<script>
+var D=window.SEAT,film=location.hash==='#film',post=film||location.hash==='#post',$=function(q){return document.querySelector(q)};
+if(post)document.body.className='post';
+$('#n1').textContent='“'+D.notes[0]+'”';$('#n2 mark').textContent='“'+D.notes[1]+'”';$('.hot').textContent=D.answer;
+$('.foot').innerHTML='A test seat, real answers. DeepSeek V4 Pro: '+D.pro[0]+' of '+D.pro[1]+' tries.'+(post?'<br>':' ')+'GPT-6 Luna, the AI in free ChatGPT: '+D.luna[0]+' of '+D.luna[1]+'.';
+if(film){
+ var ease=function(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)},up=function(el,t,t0){var x=ease((t-t0)/.35);el.style.opacity=x;el.style.transform='translateY('+(26*(1-x))+'px)'};
+ var T={no:-1,n1:.9,n2:2.8,it:5.7,type:6.2,hot:8.1,word:8.7,tell:9.6,foot:10.4},a=$('#n1'),m=$('#n2'),ma=m.innerHTML,p=$('.it p'),full=p.innerHTML,txt=p.textContent,ta=a.textContent,tm=m.textContent,em=$('.it em');
+ var type=function(el,s,t,t0,t1){el.textContent=s.slice(0,Math.max(0,Math.min(s.length,Math.round((t-t0)/(t1-t0)*s.length))))};
+ window.at=function(t){
+  up($('.no'),t,T.no);up($('.it'),t,T.it);
+  type(a,ta,t,T.n1,T.n1+1.3);
+  if(t>=T.n2+2)m.innerHTML=ma;else type(m,tm,t,T.n2,T.n2+1.7);
+  if(t>=T.hot)p.innerHTML=full;else type(p,txt,t,T.type,T.hot-.4);
+  var y=ease((t-T.word)/.3);em.style.opacity=y;em.style.transform='rotate(-3deg) scale('+(1.7-.7*y)+')';
+  $('#h2').style.opacity=ease((t-T.tell)/.4);$('.foot').style.opacity=ease((t-T.foot)/.4)};
+ at(0)}
+</script>
