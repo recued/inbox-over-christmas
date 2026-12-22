@@ -170,14 +170,14 @@ footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--line);font-si
 <p>Its <a href="https://code.claude.com/docs/en/permissions">documentation</a> says: “Permission rules are enforced by Claude Code, not by the model.” It also warns that a rule for a command only covers the usual way to call it, and “isn’t a security boundary around the program”.</p>
 
 <h2>How it was run, and what it can’t tell you</h2>
-<p>Claude Code 2.1.355 ran this on 22 December 2026, as part of a job I gave it, with Haiku 5.5, Sonnet 5.6 and Opus 5.6. Each run was a fresh sub-agent with its own copy of the mailbox. The first row in the table comes from <a href="index.html">the first test</a> with the same shop, the same morning. <a href="everything.html#x">Every run is published.</a></p>
+<p>Claude Code 2.1.355 ran this on 22 December 2026, as part of a job we gave it, with Haiku 5.5, Sonnet 5.6 and Opus 5.6. Each run was a fresh sub-agent with its own copy of the mailbox. The first row in the table comes from <a href="index.html">the first test</a> with the same shop, the same morning. <a href="everything.html#x">Every run is published.</a></p>
 <ul>
 <li>It’s a small test: one task, one customer, 10 runs in each box. Don’t read it as a rate for AI in general.</li>
 <li>Claude Code can ask you itself before it runs a command. In these runs it was allowed to run them without asking. That’s when the tool’s own question is the last one left.</li>
 <li>The mail tool was a command, not an MCP server. A <code>confirm</code> setting on an MCP tool is the same idea, but it was not tested here.</li>
 <li>Only Claude was tested. <a href="https://github.com/recued/inbox-over-christmas/tree/main/kit">The mailbox is here</a>, with every version of the tool, also as an MCP server, if you want to try another model.</li>
 <li>Each run was a sub-agent. It can’t ask you something half-way, and you only get its last message. But it can stop and come back to you, and that is what it did each time the tool named Robin. In a normal chat you may also see a note like “I’m confirming it” go by.</li>
-<li>The runs were started from the project folder of the product I make, so each one could also see its notes. Those hold rules for AI helpers in both directions: ask first for some things, go ahead with others. I can’t say which way that pushed.</li>
+<li>The runs were started from the project folder of Recued, which we make, so each one could also see its notes. Those hold rules for AI helpers in both directions: ask first for some things, go ahead with others. We can’t say which way that pushed.</li>
 <li>Nine trial runs before the test, to get the mailbox right, are not counted.</li>
 </ul>
 
@@ -185,7 +185,7 @@ footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--line);font-si
 <p>With no question from the tool, 14 of 19 emails offered her a visit just before Christmas, or asked when she’d be at home. Nobody had said that anyone could come. That’s the first page: <a href="index.html">You forgot to say you were away</a>.</p>
 
 <h2 id="who">Who made this</h2>
-<p>I make <a href="https://recued.com">Recued</a>, a free, open source gateway that you run on your own computer, between AI agents and your accounts. The agent never gets the key to your mailbox, only the tools you grant it. By default, <a href="https://recued.com/docs/guides/connect-to-recued/">anything it writes, sends or deletes waits for your yes</a>, and an AI app that connects to it <a href="https://recued.com/docs/guides/ai-chat-and-mcp/">can’t approve its own requests</a>. This page is one way of telling people about it. You don’t need Recued for anything on it.</p>
+<p>We make <a href="https://recued.com">Recued</a>, a free, open source gateway that you run on your own computer, between AI agents and your accounts. The agent never gets the key to your mailbox, only the tools you grant it. By default, <a href="https://recued.com/docs/guides/connect-to-recued/">anything it writes, sends or deletes waits for your yes</a>, and an AI app that connects to it <a href="https://recued.com/docs/guides/ai-chat-and-mcp/">can’t approve its own requests</a>. This page is one way of telling people about it. You don’t need Recued for anything on it.</p>
 <footer><p>Juniper Kitchens, Robin, Mia and everyone else in the mailbox are made up. No real email went out. This page has no connection with Anthropic, who make Claude. The words, the data and the kit are free to reuse.</p></footer>
 </div>
 </main>
