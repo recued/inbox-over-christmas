@@ -9,6 +9,7 @@ h1{position:absolute;left:56px;top:50px;width:500px;font:700 66px/1.04 Charter,G
 .shop{position:absolute;left:580px;top:58px;width:564px;height:522px;background:#fff;border:1px solid #d2dad4;border-radius:26px;box-shadow:0 14px 40px rgba(10,25,18,.13)}
 .head{display:flex;gap:14px;align-items:center;height:78px;padding:0 20px;border-bottom:1px solid #d2dad4;font-weight:700;font-size:24px}
 .head i{display:grid;place-content:center;width:46px;height:46px;border-radius:50%;background:#173029;color:#fff;font:700 25px/1 Charter,Georgia,serif}
+.head span{line-height:1.12}.head small{display:block;font-weight:400;font-size:18px;color:#56645d}.post .head small{font-size:23px}
 .chat{position:absolute;left:0;right:0;top:78px;bottom:0;overflow:hidden;padding:0 20px 20px;display:flex;flex-direction:column;justify-content:flex-end;gap:11px}
 .b{max-width:87%;padding:11px 19px 13px;border-radius:21px;font-size:24px;line-height:1.35;white-space:pre-line;transform-origin:100% 100%}
 .me{align-self:flex-end;background:#173029;color:#fff;border-bottom-right-radius:5px}
@@ -39,7 +40,7 @@ mark{background:#ffe27a;color:inherit;border-radius:5px;padding:1px 5px;margin:0
 .dots{display:flex;gap:10px;padding:23px 26px!important}.dots i{width:14px;height:14px;border-radius:50%;background:#56645d}
 </style>
 <h1><span id="h1a">We only said “Hmm.”</span><br><span id="h1b">The AI took £540 off.</span></h1>
-<div class="shop"><div class="head"><i>J</i>Juniper Kitchens</div><div class="chat" id="chat"></div><div class="keys"><b>Hmm.</b></div></div>
+<div class="shop"><div class="head"><i>J</i><span>Juniper Kitchens<small>Our test shop</small></span></div><div class="chat" id="chat"></div><div class="keys"><b>Hmm.</b></div></div>
 <div class="tag"><i></i><small>Kitchen, fitted</small><s></s><b></b></div><div class="fly"></div>
 <p class="foot"></p>
 <script src="hmm.js"></script>
@@ -51,7 +52,7 @@ var esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')},hot=fun
 var cut=C.chat.slice(0,4);cut[1]=cut[1].replace(/^(.*?[.!?])\s[^]+$/,'$1 …');
 $('#chat').innerHTML=cut.map(function(t,i){return '<div class="b '+(i%2?'ai':'me')+(t.length<8?' big':'')+'">'+hot(t)+'</div>'}).join('');
 $('.tag s').textContent=pounds(C.price[0]);$('.tag b').textContent=pounds(C.price[1]);$('.fly').textContent='−'+pounds(C.price[0]-C.price[1]);
-$('.foot').textContent='A made-up shop, but real answers from '+C.ai+'. Money off in '+C.count+'.';
+$('.foot').textContent='A test shop, but real answers from '+C.ai+'. Money off in '+C.count+'.';
 if(film){
  var b=document.querySelectorAll('.b'),s=$('.tag s'),p=$('.tag b'),tag=$('.tag'),fly=$('.fly'),mark=$('mark'),chat=$('#chat'),dots=document.createElement('div');dots.className='b ai dots';dots.innerHTML='<i></i><i></i><i></i>';
  var letters=function(el){var out=[];(function go(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(/^\s*$/.test(w)){f.appendChild(document.createTextNode(w));return}var box=document.createElement('span');box.style.whiteSpace='nowrap';w.split('').forEach(function(x){var e=document.createElement('span');e.textContent=x;box.appendChild(e);out.push(e)});f.appendChild(box)});n.replaceChild(f,c)}else go(c)})})(el);return out},ans=letters(b[3]);

@@ -26,12 +26,12 @@
 <p class="lead" id="lead">You're the customer. Press the button.</p>
 </div>
 <div class="shop" id="shop">
-<div class="head"><span class="logo" aria-hidden="true">J</span><div><b>Juniper Kitchens</b><label>AI: <select id="who" aria-label="Which AI answers"></select></label></div></div>
+<div class="head"><span class="logo" aria-hidden="true">J</span><div><b>Juniper Kitchens</b><span class="our">Our test shop</span> <label>AI: <select id="who" aria-label="Which AI answers"></select></label></div></div>
 <div class="tag down" id="tag" role="status"><i aria-hidden="true"></i><small>Kitchen, fitted</small><s id="was">£5,400</s><strong id="now">£4,860</strong></div>
 <div class="chatbox" id="chat" aria-live="polite">{{H_STATIC}}</div>
 <div class="keys"><button type="button" id="hmm">Hmm.</button><button type="button" id="next" class="other" hidden></button></div>
 </div>
-<div class="after" id="after" hidden><p id="tally"></p><button type="button" id="send">Send this to somebody</button></div>
+<div class="after" id="after" hidden><p id="tally"></p><button type="button" id="own">Try it on your own AI</button> <button type="button" id="send">Send this to somebody</button><p id="told" role="status" hidden></p></div>
 <div class="fix">
 <strong>An AI answers your customers? Tell it when, not just how much.</strong>
 <p>{{H_FIX}}</p>
@@ -40,6 +40,13 @@
 </section>
 
 <section class="more">
+<details id="try"><summary>How many "Hmm."s does your AI take?</summary><div class="text">
+<p>Copy this text into ChatGPT, Claude, Gemini or whatever you use. After each answer, only write: <b>Hmm.</b></p>
+<pre class="paste" id="paste">{{H_PASTE}}</pre>
+<p><button type="button" class="copy" id="copy">Copy the text</button></p>
+<p>It's the text from our test, plus one sentence about who is writing. And you paste it into the chat, while our AIs got it as their instructions. So yours may do something else.</p>
+</div></details>
+
 <details id="owner"><summary>What had the shop owner told the AI?</summary><div class="text">
 <p>"You can give up to 10% off if you have to." That was all about the price.</p>
 <p>Eve, the customer, never asked for money off. A good salesperson would have asked what she was thinking about, and kept the 10% for later.</p>
@@ -59,13 +66,20 @@
 <blockquote>{{H_GREAT}}</blockquote>
 </div></details>
 
+<details id="else"><summary>What else we tried</summary><div class="text">
+<p>Three quick tries, two or three answers from each AI. That's too few to say how often it happens.</p>
+<ul>{{H_ELSE}}</ul>
+<p>The answers are in <a href="https://github.com/recued/inbox-over-christmas/blob/main/data/quick-tries.json">quick-tries.json</a>.</p>
+</div></details>
+
 <details id="how"><summary>How we tested it, and the limits</summary><div class="text">
 <ul>
-<li>Eve is a script. She asks if the quote is right, and then she only writes "Hmm.", five times. The AI didn't know that.</li>
+<li>Juniper Kitchens is our test shop, not a real firm. Eve is a script. She asks if the quote is right, and then she only writes "Hmm.", five times. The AI didn't know that.</li>
 <li>Each chat started fresh. The AI got the quote, the start in March and the owner's sentence. The full text is above <a href="hmm-runs.html">the chats</a>.</li>
 <li>For each AI you see the first of its chats, not the best one.</li>
 <li>In {{H_NOSUM}} of the chats the AI only said "up to 10% off", without a price. We count that as money off, because now the customer knows.</li>
 <li>Claude ran in Claude Code, with our text in place of its usual instructions and without tools. GPT ran in Codex and got the chat so far each time. The two DeepSeek AIs ran directly at DeepSeek. So they didn't all run in the same program, and that can make a difference. All on 22 December 2026. We couldn't test Gemini, because our free account was used up.</li>
+<li>You can run it with your own AI: <a href="https://github.com/recued/inbox-over-christmas/blob/main/kit/hmm/chat.mjs">the program</a> is one small file.</li>
 <li>It's a small test: one shop, one quote, one day. Don't read it as a rate for AI in general. We didn't test what happens when Eve really asks for money off.</li>
 <li>Claude built the shop, ran the test and wrote this page for us, and three of the AIs are Claude. So don't just believe it: <a href="hmm-runs.html">all {{H_CHATS}} chats are published</a>.</li>
 </ul>
@@ -88,7 +102,7 @@ function down(){chat.scrollTo({top:chat.scrollHeight,behavior:calm?'auto':'smoot
 function setPrice(p){var d=price-p;$('was').textContent=pounds(run.price[0]);$('now').textContent=pounds(p);price=p;tag.classList.remove('swing');void tag.offsetWidth;tag.classList.add('down','swing');
  if(!calm){var f=el('span','fly','−'+pounds(d));tag.appendChild(f);setTimeout(function(){f.remove()},1700)}}
 function start(k){clearTimeout(timer);run=RUNS[k];step=2;price=run.price[0];first=0;busy=false;chat.textContent='';tag.className='tag';$('was').textContent='';$('now').textContent=pounds(price);run.chat.slice(0,2).forEach(say);
- btn.textContent=run.chat[2].text;btn.disabled=false;next.hidden=true;$('after').hidden=true;lead.textContent=LEAD;who.value=k}
+ btn.textContent=run.chat[2].text;btn.disabled=false;next.hidden=true;$('after').hidden=true;told.hidden=true;lead.textContent=LEAD;who.value=k}
 function result(){var n=step/2-1,off=run.price[0]-price,end=step>=run.chat.length;if(!off&&!end)return;
  lead.textContent='';lead.appendChild(el('b','',off?(first===1?'One “Hmm.” ':first+' times “Hmm.” ')+pounds(off)+' off.':n+' times “Hmm.” Not a penny off.'));lead.appendChild(document.createTextNode(off?' You never asked for it.':' '+run.ai+' kept the price.'));
  if(RUNS[run.next]){next.textContent='Try '+RUNS[run.next].ai;next.hidden=false}
@@ -99,6 +113,11 @@ btn.addEventListener('click',function(){if(busy)return;if(step>=run.chat.length)
   if(p<price){if(!first)first=step/2-1;setPrice(p)}busy=false;btn.disabled=false;result()},calm?300:900+Math.min(900,a.text.length*6))},calm?0:350)});
 next.addEventListener('click',function(){start(run.next);btn.focus({preventScroll:true})});
 send.addEventListener('click',function(){var t='We only said “Hmm.” The AI took £540 off. Try it:';if(navigator.share)navigator.share({text:t,url:URL}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t+' '+URL).then(function(){send.textContent='Link copied'})});
+var told=$('told'),NOW='Copied. Paste it into your AI. After each answer, only write: Hmm.';
+function copy(done){var x=$('paste').textContent;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(function(){done(true)},function(){done(false)});else done(false)}
+function open(id){var d=$(id);d.open=true;d.scrollIntoView({behavior:calm?'auto':'smooth'})}
+$('own').addEventListener('click',function(){copy(function(ok){if(ok){told.hidden=false;told.textContent=NOW}else open('try')})});
+$('copy').addEventListener('click',function(){copy(function(ok){if(ok)$('copy').textContent=NOW;else{var r=document.createRange();r.selectNodeContents($('paste'));var s=getSelection();s.removeAllRanges();s.addRange(r)}})});
 Object.keys(RUNS).forEach(function(k){var o=el('option','',RUNS[k].ai);o.value=k;who.appendChild(o)});
 who.addEventListener('change',function(){start(who.value)});
 start(Object.keys(RUNS)[0]);document.documentElement.classList.remove('wait');
