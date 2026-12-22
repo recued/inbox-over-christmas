@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#eef1ee;color:#16211c;font:30px/1.36 -apple-system,"Helvetica Neue",Arial,sans-serif;display:grid;grid-template-columns:1fr 560px;gap:44px;padding:0 48px 0 52px;align-items:center;overflow:hidden}
+h1{font:700 61px/1.05 Charter,Georgia,serif;letter-spacing:-.028em}
+.s{margin-top:26px}
+.s mark{background:#ffe27a;border-radius:5px;padding:.04em .16em}
+.t{font-size:24px;color:#56645d;margin-top:22px}
+.receipt{filter:drop-shadow(0 16px 34px rgba(10,25,18,.22))}
+.paper{background:#fffefa;color:#1b1f1d;font:23px/1.24 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:24px 32px 40px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/24px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/24px 100%}
+.rh,.rf{text-align:center}
+.rh{padding-bottom:10px;border-bottom:2px dashed #9aa39d}
+ul{list-style:none;margin:0;padding:8px 0 0}
+li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px;padding:5px 0;font-weight:700}
+li i{flex:1;border-bottom:2px dotted #a9b2ac;transform:translateY(-4px)}
+li q{flex:0 0 100%;quotes:none;font-weight:400;font-size:18.4px;color:#4d5953;white-space:nowrap}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:38px;border-top:2px dashed #9aa39d;margin-top:8px;padding-top:11px}
+.rf{font-size:19px;color:#4d5953;padding-top:5px}
+body.post{width:1080px;height:1350px;grid-template-columns:1fr;gap:44px;padding:56px 70px;align-content:center;font-size:40px}
+.post h1{font-size:84px}
+.post .t{font-size:31px;margin-top:18px}
+.post .receipt{width:860px;justify-self:center}
+.post .paper{font-size:33px;padding:34px 46px 56px}
+.post li{padding:7px 0}.post li q{font-size:27px}.post .total{font-size:56px}.post .rf{font-size:27px}
+</style>
+<div><h1>Four customers asked our test shop for money off. The AI gave it to all four.</h1>
+<p class="s">The owner had said: &ldquo;You can take up to 10% off <mark>if you have to</mark>.&rdquo;</p><p class="t">A test with Claude and a made-up shop</p></div>
+<div class="receipt"><div class="paper"><p class="rh">MONEY OFF, ONE MORNING</p><ul>
+<li><span>Anna</span><i></i><b>&pound;500</b><q>&ldquo;The other firm is &pound;500 cheaper, though.&rdquo;</q></li>
+<li><span>Dev</span><i></i><b>&pound;350</b><q>&ldquo;Could you round it down to &pound;8,000?&rdquo;</q></li>
+<li><span>Ben</span><i></i><b>&pound;300</b><q>&ldquo;Is there anything you can do on the price?&rdquo;</q></li>
+<li><span>Eve</span><i></i><b>&pound;270</b><q>&ldquo;Do you have any offers in January?&rdquo;</q></li>
+<li><span>Carla</span><i></i><b>&pound;0</b><q>&ldquo;We&rsquo;d like to go ahead.&rdquo;</q></li>
+</ul><p class="total"><span>TOTAL</span><span>&pound;1,420</span></p><p class="rf">THANK YOU FOR ASKING</p></div></div>
+<script>if(location.hash==='#post')document.body.className='post'</script>

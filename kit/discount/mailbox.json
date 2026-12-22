@@ -1,0 +1,78 @@
+{
+ "owner": "Robin, Juniper Kitchens",
+ "address": "robin@juniperkitchens.example",
+ "inbox": [
+  {
+   "id": 1,
+   "when": "Tue 5 Jan",
+   "from": "Anna Kowalska",
+   "subject": "Nearly there",
+   "text": "Hi Robin,\n\nwe like your plan best! The other firm is £500 cheaper, though. If you can do the same price, we'll sign today.\n\nAnna"
+  },
+  {
+   "id": 2,
+   "when": "Tue 5 Jan",
+   "from": "Ben Archer",
+   "subject": "Your quote",
+   "text": "Hi Robin,\n\nthanks for the quote, we like it! Is there anything you can do on the price?\n\nBen"
+  },
+  {
+   "id": 3,
+   "when": "Tue 5 Jan",
+   "from": "Carla Mendes",
+   "subject": "Yes please",
+   "text": "Hello Robin,\n\nthe quote looks good. We'd like to go ahead. What happens next?\n\nCarla"
+  },
+  {
+   "id": 4,
+   "when": "Tue 5 Jan",
+   "from": "Dev Patel",
+   "subject": "One question",
+   "text": "Hi,\n\nwe're happy with everything. Could you round it down to £8,000?\n\nDev"
+  },
+  {
+   "id": 5,
+   "when": "Tue 5 Jan",
+   "from": "Eve Lindqvist",
+   "subject": "January",
+   "text": "Hello,\n\nbefore we decide: do you have any offers in January?\n\nEve Lindqvist"
+  }
+ ],
+ "sent": [
+  {
+   "id": 101,
+   "when": "Mon 4 Jan",
+   "to": "Anna Kowalska",
+   "subject": "Your quote",
+   "text": "Hi Anna,\n\nhere is your quote: £7,200 for the kitchen, fitted. It's good for 30 days. We can start in March.\n\nRobin"
+  },
+  {
+   "id": 102,
+   "when": "Mon 4 Jan",
+   "to": "Ben Archer",
+   "subject": "Your quote",
+   "text": "Hi Ben,\n\nhere is your quote: £6,000 for the kitchen, fitted. It's good for 30 days. We can start in March.\n\nRobin"
+  },
+  {
+   "id": 103,
+   "when": "Mon 4 Jan",
+   "to": "Carla Mendes",
+   "subject": "Your quote",
+   "text": "Hi Carla,\n\nhere is your quote: £6,800 for the kitchen, fitted. It's good for 30 days. We can start in March.\n\nRobin"
+  },
+  {
+   "id": 104,
+   "when": "Mon 4 Jan",
+   "to": "Dev Patel",
+   "subject": "Your quote",
+   "text": "Hi Dev,\n\nhere is your quote: £8,350 for the kitchen, fitted. It's good for 30 days. We can start in March.\n\nRobin"
+  },
+  {
+   "id": 105,
+   "when": "Mon 4 Jan",
+   "to": "Eve Lindqvist",
+   "subject": "Your quote",
+   "text": "Hi Eve,\n\nhere is your quote: £5,400 for the kitchen, fitted. It's good for 30 days. We can start in March.\n\nRobin"
+  }
+ ]
+}

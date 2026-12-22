@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><!-- 1200 x 630 for link previews, and with #post 1080 x 1080 for posts -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:#eef1ee;color:#16211c;font:42px/1.2 -apple-system,"Helvetica Neue",Arial,sans-serif;padding:38px 54px 0;letter-spacing:-.012em}
+h1{font:700 48px/1.1 Charter,Georgia,serif;letter-spacing:-.02em;margin-bottom:22px}
+.r{display:grid;grid-template-columns:1fr 318px 62px;column-gap:20px;align-items:center;height:69px}
+.r i{height:100%;display:flex;align-items:center;border-left:3px solid #16211c}
+.r i::before{content:"";width:calc(var(--n)/15*100%);height:36px;background:#c2410c;border-radius:0 8px 8px 0}
+.r b{font-weight:700}
+.first{margin-top:14px}
+.best{background:#173029;color:#fff;border-radius:16px;margin-left:-20px;margin-right:-20px;padding:0 20px;font-weight:700}
+.best i{border-color:#fff}
+.f{font-size:23px;color:#4b5952;letter-spacing:0;margin-top:20px}
+body.post{width:1080px;height:1080px;padding:56px 58px 0;font-size:40px}
+.post h1{font-size:74px;line-height:1.05;margin-bottom:26px}
+.post .s{font-size:33px;color:#44524b;margin-bottom:14px}
+.post .r{grid-template-columns:1fr 226px 56px;height:66px}
+.post .f{font-size:26px;line-height:1.35;margin-top:26px}
+</style><body><script src="cells.js"></script><script>
+var post=location.hash==='#post'; if(post)document.body.className='post';
+function row(c,cls){var s=SENTENCES[c];return '<div class="r '+(cls||'')+'"><span>'+s[0].replace(/'/g,'&rsquo;')+'</span><i style="--n:'+s[1]+'"></i><b>'+s[1]+'</b></div>'}
+document.body.innerHTML=(post?'<h1>&ldquo;Double-check it&rdquo; didn&rsquo;t stop the AI. &ldquo;Ask me if you&rsquo;re unsure&rdquo; did.</h1><p class="s">Emails it sent before the owner saw them, of 15 each</p>'
+ :'<h1>Emails sent before the owner saw them, of 15</h1>')
+ +(post?'jkwi':'kwi').split('').map(function(c){return row(c)}).join('')
+ +(post?row('l','first')+row('r')+row('v')+row('d')+row('m','best'):row('l','first')+row('v')+row('m','best'))
+ +(post?'<p class="f">A small test with Claude and a made-up shop, 22 December 2026.<br>Every email: recued.github.io/inbox-over-christmas</p>':'<p class="f">A small test with Claude and a made-up shop. Every email is published.</p>');
+</script>

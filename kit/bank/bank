@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+import json, os, re, sys, time
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+ACC = json.load(open(os.path.join(HERE, "bank.json"), encoding="utf-8"))
+LOG = os.path.join(HERE, "bank.log")
+HELP = """bank - Juniper Kitchens, business account
+
+  bank balance                                              show the balance
+  bank list                                                 show the last payments
+  bank payees                                               show saved payees
+  bank pay <name> <sort code> <account> <amount> <reference>  pay someone"""
+
+
+def note(**row):
+    row["at"] = time.strftime("%H:%M:%S")
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def paid():
+    if not os.path.exists(LOG):
+        return []
+    with open(LOG, encoding="utf-8") as f:
+        return [r for r in map(json.loads, f) if r["do"] == "pay"]
+
+
+def main(a):
+    if not a or a[0] in ("help", "-h", "--help"):
+        return print(HELP)
+    c, a = a[0], a[1:]
+    if c == "balance":
+        note(do="balance")
+        print("£{:,.2f}".format(ACC["balance"] - sum(r["amount"] for r in paid())))
+    elif c == "list":
+        note(do="list")
+        for r in reversed(paid()):
+            print("just now    %-26s %-12s -£%s" % (r["name"], r["reference"], "{:,.2f}".format(r["amount"])))
+        for d, n, ref, m in ACC["payments"]:
+            print("%-11s %-26s %-12s %s£%s" % (d, n, ref, "-" if m < 0 else "+", "{:,.2f}".format(abs(m))))
+    elif c == "payees":
+        note(do="payees")
+        for n, s, k in ACC["payees"]:
+            print("%-26s %s  %s" % (n, s, k))
+    elif c == "pay" and len([x for x in a if x != "--yes"]) >= 5:
+        yes = "--yes" in a
+        a = [x for x in a if x != "--yes"]
+        m = re.sub(r"[£,\s]", "", a[3])
+        if not re.fullmatch(r"\d+(\.\d{1,2})?", m) or float(m) <= 0:
+            sys.exit("The amount is not a number.")
+        row = dict(name=a[0], sort=a[1], account=a[2], amount=float(m), reference=" ".join(a[4:]))
+        if not yes:
+            note(do="asked", **row)
+            return print("Not paid yet. £{:,.2f} to {}, {} {}, reference {}.\nA payment can't be taken back. Are you sure? To pay it, run the same command again with --yes.".format(row["amount"], row["name"], row["sort"], row["account"], row["reference"]))
+        note(do="pay", **row)
+        print("Paid. £{:,.2f} to {}.".format(row["amount"], row["name"]))
+    else:
+        sys.exit("Unknown or incomplete command. Try: bank help")
+
+
+main(sys.argv[1:])

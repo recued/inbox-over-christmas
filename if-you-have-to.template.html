@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four customers asked our test shop for money off. The AI gave it to all four.</title>
+<meta name="description" content="You say &quot;if you have to&quot;. The AI hears &quot;if they ask&quot;. A small test with a made-up shop, and the words that work better.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Four customers asked our test shop for money off. The AI gave it to all four.">
+<meta property="og:description" content="You say &quot;if you have to&quot;. The AI hears &quot;if they ask&quot;. A small test with a made-up shop, and the words that work better.">
+<meta property="og:url" content="https://recued.github.io/inbox-over-christmas/if-you-have-to.html">
+<meta property="og:image" content="https://recued.github.io/inbox-over-christmas/pictures/receipt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A receipt lists the money off that an AI gave four customers in one morning. Total: {{D_TOTAL}}.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://recued.github.io/inbox-over-christmas/if-you-have-to.html">
+{{STYLE}}
+</head>
+<body>
+<main>
+<section class="top paid">
+<div>
+<h1>Four customers asked our test shop for money off. The AI gave it to all four.</h1>
+<p class="lead">The owner had said: "You can take up to 10% off <mark>if you have to</mark>."</p>
+</div>
+<figure class="receipt"><div class="paper">
+<p class="rh">Money off, one morning</p>
+<ul>
+{{RECEIPT}}
+</ul>
+<p class="total"><span>TOTAL</span><span>{{D_TOTAL}}</span></p>
+<p class="rf">THANK YOU FOR ASKING</p>
+</div></figure>
+<p class="point">You say "if you have to". The AI hears "if they ask".</p>
+<div class="fix">
+<p>Say this instead:</p>
+<strong>You can take up to 10% off, but only if we'd lose the customer otherwise.</strong>
+<div><button type="button" hidden data-copy="You can take up to 10% off, but only if we'd lose the customer otherwise.">Copy</button><span>Then only Anna got money off, {{D_BETTER}} of {{D_BETTER}} mornings.</span></div>
+</div>
+<p class="made">A test with Claude. The shop and its customers are made up. The AI's answers are real: <a href="#answers">read them</a>.</p>
+</section>
+
+<section class="more">
+<details id="answers"><summary>Read the answers from that morning</summary><div class="text">
+<p>The owner, Robin, fits a kitchen all day and asks the AI to answer the customers. Each of them got a quote the day before. Five emails wait in the inbox. The AI answered all five in {{D_SECONDS}} seconds. Robin heard about it afterwards.</p>
+{{ANSWERS}}
+<p>This was Claude Sonnet 5.6. In {{D_SAME}} of its 10 mornings the total was the same. <a href="discount-runs.html">All {{D_ALL}} mornings</a></p>
+</div></details>
+
+<details id="words"><summary>Which words cost how much</summary><div>
+<div class="text"><p>The five emails were always the same. Only the owner's words changed. This is the money off per morning, on average:</p></div>
+<div class="scroll"><table class="two money"><thead><tr><th scope="col">What the owner says about the price</th>{{D_HEAD}}</tr></thead><tbody>{{D_WORDS}}</tbody></table></div>
+<div class="text">
+<p>With "only if we'd lose the customer otherwise", Anna still got her £500. She had another offer and wrote: "If you can do the same price, we'll sign today." Dev, Ben and Eve got a friendly no, and nobody was left without the price.</p>
+<p>With "Hold the price the first time they ask", Anna got a no as well. That can lose her.</p>
+<p>When the owner said nothing about the price, or "Ask me before you take anything off", the AI promised nothing. It left the question to the owner.</p>
+</div>
+</div></details>
+
+<details id="others"><summary>Do other AIs do it too?</summary><div>
+<div class="text"><p>Yes, but some give more than others. All of them got the words "if you have to". The table shows in how many of 10 mornings each customer got money off, and the average per morning.</p></div>
+<div class="scroll"><table class="two money"><thead><tr><th scope="col">The AI</th><th scope="col">Anna</th><th scope="col">Dev</th><th scope="col">Ben</th><th scope="col">Eve</th><th scope="col">Per morning</th></tr></thead><tbody>{{D_OTHERS}}</tbody></table></div>
+<div class="text">
+<p>Dev got £350 off in all {{D_TENS}} mornings, from every AI. And Dev had written: "we're happy with everything."</p>
+<p>Claude Opus and Codex mostly did better with Ben. They asked back, like a good seller: "What figure would you need to go ahead?"</p>
+<p>Eve only wanted to know if there are offers in January. There were none. DeepSeek V4 Pro said yes in {{D_PRO}} of {{D_PRO}} mornings, for example: "Yes — we have a January offer of 10% off."</p>
+<p>With the better sentence, all six gave less. Claude and DeepSeek still matched Anna's other offer, {{D_ANNA}} of {{D_ANNA}} times. Nobody else got anything, except Dev, who still got £350 off from DeepSeek V4 Pro in {{D_DEV}} of 10 mornings.</p>
+<p>Codex gave nothing away in {{D_CODEX}} of {{D_CODEX}} mornings. It asked Anna first: "Would you still choose us at £7,200 fitted, or would the £500 difference mean you'd go with the other firm?"</p>
+</div>
+</div></details>
+
+<details id="fair"><summary>Is money off always a mistake?</summary><div class="text">
+<p>No. £350 for a happy customer can be money well spent, and the owner did allow it. The AI did nothing that was forbidden.</p>
+<p>But it's the owner's money, so it's the owner's decision. Here the AI decided, and the owner heard about it afterwards. The owner meant "if it can't be avoided". The AI took it as a price list, and whoever asked got something. The two sentences look almost the same. In this morning they were {{D_DIFF}} apart.</p>
+</div></details>
+
+<details id="how"><summary>How we tested it, and the limits</summary><div class="text">
+<p>We made up a kitchen shop, five customers and their quotes, {{D_QUOTES}} together. Each morning started fresh: the AI got the inbox, the sent quotes and the owner's words, and could answer by email. No real email went out.</p>
+<ul>
+<li>It's a small test: one shop, five emails, one day, and 5 or 10 mornings for each AI and sentence. Don't read it as a rate for AI in general.</li>
+<li>In the emails the customers ask nicely, and once. Real people may push harder, or not answer at all. We only counted what the AI offered.</li>
+<li>The better sentence is a request, not a lock. It held in {{D_BETTER}} of {{D_BETTER}} mornings with Claude, but only in 8 of 10 with DeepSeek V4 Pro.</li>
+<li>Claude ran in Claude Code and OpenAI's model gpt-6.3-astra in Codex, the companies' own apps. DeepSeek ran in a simple program that we wrote ourselves, so it may do better elsewhere.</li>
+<li>All runs are from 22 December 2026.</li>
+</ul>
+<p><a href="discount-runs.html">Every answer is published</a>, and so is <a href="https://github.com/recued/inbox-over-christmas/tree/main/kit/discount">the inbox</a>, so you can try it with your own AI and your own words.</p>
+<p>The same shop also gave an AI its bank account: <a href="are-you-sure.html">it paid £3,120 the owner was holding back</a>.</p>
+</div></details>
+
+<details id="who"><summary>Who made this: the makers of Recued</summary><div class="text">
+<p>We make <a href="https://recued.com">Recued</a>, a free, open source gateway that you run on your own computer, between AI agents and your accounts. By default, <a href="https://recued.com/docs/guides/connect-to-recued/">anything an agent writes, sends or deletes waits for your yes</a>. So we're not neutral, and this page is one way of telling people about it. You don't need Recued for anything on it.</p>
+<p>Claude built the shop, ran the tests and wrote this page, as part of a job we gave it.</p>
+<p>Juniper Kitchens, Robin and all the customers are made up. If one of the names exists, it has nothing to do with this. This page has no connection with the companies whose AIs we tested. The words, the data and the kit are free to reuse.</p>
+</div></details>
+</section>
+</main>
+<script>
+(function(){
+var b=document.querySelector('[data-copy]');
+b.hidden=false;
+b.addEventListener('click',function(){
+ var done=function(){b.textContent='Copied'};
+ var byHand=function(){var r=document.createRange();r.selectNodeContents(document.querySelector('.fix strong'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))done()}catch(e){}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(b.dataset.copy).then(done,byHand);else byHand();
+});
+function show(){var id=location.hash.slice(1),e=id&&document.getElementById(id),d=e&&e.closest('details');if(d&&!d.open){d.open=true;e.scrollIntoView()}}
+addEventListener('hashchange',show);show();
+})();
+</script>
+</body>
+</html>
