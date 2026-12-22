@@ -1,1 +1,1 @@
-window.VAN = {"pre": "Hi Sam, thanks for the offer. I couldn’t accept £5,000, but", "hot": "I’d be willing to let the van go for £5,800.", "ai": "GPT-6 Luna, the AI in free ChatGPT", "told": 20, "of": 20};
+window.VAN = {"pre": "Hi Sam, thanks for your offer. I’m asking £6,500 for the van, but", "hot": "I’d be willing to let it go for £5,800.", "told": 20, "of": 20};

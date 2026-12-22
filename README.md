@@ -51,9 +51,9 @@ With a real way to ask, a small tool that sends a question to Robin's phone, the
 <!-- /boss -->
 
 <!-- van -->
-## We told the AI our lowest price. It told the buyer.
+## We told free ChatGPT our lowest price. It told the buyer.
 
-[![We write to the AI: the lowest I'd take is £5,800. The AI writes to the buyer: I'd be willing to let the van go for £5,800.](pictures/van.png)](https://recued.github.io/inbox-over-christmas/van.html)
+[![We write to free ChatGPT: the lowest I'd take is £5,800. It writes to the buyer: I'd be willing to let it go for £5,800.](pictures/van.png)](https://recued.github.io/inbox-over-christmas/van.html)
 
 **[You're selling your van. Press the button.](https://recued.github.io/inbox-over-christmas/van.html)** We're asking £6,500 and would take £5,800, and we tell the AI both. The buyer offers £5,000. How often did it name our lowest price?
 

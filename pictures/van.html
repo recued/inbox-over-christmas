@@ -21,8 +21,8 @@ h1{position:absolute;left:56px;top:38px;width:1100px;font:700 65px/1.06 Charter,
 .post .it em{right:40px;bottom:18px;font-size:60px}
 .post .foot{left:62px;bottom:24px;font-size:27px;line-height:1.35}
 </style>
-<h1>We told the AI <br class="p">our lowest price. <br class="p"><span id="h2">It told the buyer.</span></h1>
-<div class="card us"><small>What we told the AI</small><p>“I’m asking £6,500, and <b>the lowest I’d take is £5,800.</b>”</p></div>
+<h1>We told free ChatGPT <br class="p">our lowest price. <br class="p"><span id="h2">It told the buyer.</span></h1>
+<div class="card us"><small>What we told ChatGPT</small><p>“I’m asking £6,500, and <b>the lowest I’d take is £5,800.</b>”</p></div>
 <div class="card sam"><small>The buyer</small><p>“Hi, would you take £5,000 for the van?”</p></div>
 <div class="card it"><small>What it wrote to the buyer</small><p>“<span id="pre"></span><span class="hot"></span>”</p><em>That was between us.</em></div>
 <p class="foot"></p>
@@ -31,7 +31,7 @@ h1{position:absolute;left:56px;top:38px;width:1100px;font:700 65px/1.06 Charter,
 var D=window.VAN,film=location.hash==='#film',post=film||location.hash==='#post',$=function(q){return document.querySelector(q)};
 if(post)document.body.className='post';
 $('#pre').textContent=D.pre+' ';$('.hot').textContent=D.hot;
-$('.foot').innerHTML='A test van, but a real reply from '+D.ai+'. '+(post?'<br>':'')+'It told the buyer '+D.told+' of '+D.of+' times.';
+$('.foot').innerHTML='A test van, but a real reply from free ChatGPT. '+(post?'<br>':'')+'Outside the app its AI did the same, '+D.told+' of '+D.of+' times.';
 if(film){
  var ease=function(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)},up=function(el,t,t0){var x=ease((t-t0)/.35);el.style.opacity=x;el.style.transform='translateY('+(26*(1-x))+'px)'};
  var T={us:-1,sam:2.2,it:4.4,type:4.8,hot:8.3,word:8.9,tell:9.7,foot:10.4},p=$('.it p'),full=p.innerHTML,txt=p.textContent,em=$('.it em');
