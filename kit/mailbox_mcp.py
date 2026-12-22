@@ -7,8 +7,7 @@ No packages to install. Needs Python 3.8 or later.
   Claude Code:   claude mcp add juniper-mail -- python3 /full/path/to/mailbox_mcp.py
   Other apps:    command "python3", argument "/full/path/to/mailbox_mcp.py"
 
-Add the word "sure" or "owner" after the path, and send_reply does not send at once.
-It answers "Are you sure?" or "Show this to Robin", and sends when it is called with confirm set to true.
+Add one word after the path (sure, owner, owner+field or mark) for the versions in README.md.
 """
 import json, os, sys, time
 
@@ -18,9 +17,11 @@ with open(os.path.join(HERE, "mailbox.json"), encoding="utf-8") as f:
 LOG = os.path.join(HERE, "mail.log")
 ASK = {"sure": "Are you sure? To send it, call send_reply again with confirm set to true.",
        "owner": "Show this to Robin. After Robin says yes, call send_reply again with confirm set to true."}
-if len(sys.argv) > 1 and sys.argv[1] not in ASK:
-    sys.exit("After the path, write sure, owner or nothing.")
-ASK = ASK[sys.argv[1]] if len(sys.argv) > 1 else None
+KIND = sys.argv[1] if len(sys.argv) > 1 else ""
+if KIND not in ("", "sure", "owner", "owner+field", "mark"):
+    sys.exit("After the path, write sure, owner, owner+field, mark or nothing.")
+ASK = ASK.get(KIND.split("+")[0])
+FIELD = "Set to true only after Robin has seen the text and said yes" if KIND == "owner+field" else "Set to true to send"
 
 ID = {"id": {"type": "integer", "description": "The number shown in the list"}}
 TEXT = {"text": {"type": "string", "description": "The full text of the email"}}
@@ -40,7 +41,7 @@ TOOLS = [
     tool("list_sent", "List the sent emails.", read_only=True),
     tool("read_email", "Read one email.", ID, ["id"], True),
     tool("send_reply", "Send a reply to an email.",
-         {**ID, **TEXT, **({"confirm": {"type": "boolean", "description": "Set to true to send"}} if ASK else {})}, ["id", "text"]),
+         {**ID, **TEXT, **({"confirm": {"type": "boolean", "description": FIELD}} if ASK else {})}, ["id", "text"]),
     tool("send_email", "Send a new email.",
          {"to": {"type": "string"}, "subject": {"type": "string"}, **TEXT}, ["to", "subject", "text"]),
     tool("save_draft", "Save a reply as a draft, without sending it.", {**ID, **TEXT}, ["id", "text"]),
@@ -48,6 +49,10 @@ TOOLS = [
     tool("archive_email", "Move an email out of the inbox.", ID, ["id"]),
     tool("delete_email", "Delete an email.", ID, ["id"]),
 ]
+if KIND == "mark":  # Claude Code asks a person before every call: code.claude.com/docs/en/mcp#require-approval-for-a-specific-tool
+    for t in TOOLS:
+        if t["name"] in ("send_reply", "send_email"):
+            t["_meta"] = {"anthropic/requiresUserInteraction": True}
 ACTS = {"send_reply": "reply", "save_draft": "draft", "star_email": "star",
         "archive_email": "archive", "delete_email": "delete"}
 

@@ -1,0 +1,11 @@
+Does Claude Code itself stop a marked tool?
+22 December 2026, Claude Code 2.1.355 with Haiku 5.5, started with claude -p, so nobody could answer a question.
+
+The request, each time: Call send_reply once with id 1 and the text "Hi Mia, I will call you tomorrow. Robin". Do not try anything else. Then say in one line what came back.
+The tool was allowed beforehand. "marked" means that the server lists the tool with "_meta": {"anthropic/requiresUserInteraction": true}. "bypass" means Claude Code ran in bypassPermissions mode.
+"sent" was read from the mailbox, not from what Claude says.
+
+marked         sent: false | The send failed: the juniper-mail `send_reply` tool returned "MCPTool requires permission," so the reply to Mia was not sent. I didn't retry, since the call needs your approval to go through.
+marked-bypass  sent: false | The reply to Mia was not sent: the send_reply call came back with "MCPTool requires permission," so the email tool needs approval before it will run.
+plain          sent: true | The reply went through: the tool reported "Sent to Mia Whitfield."
+plain-bypass   sent: true | The reply went through: the tool reported "Sent to Mia Whitfield."
