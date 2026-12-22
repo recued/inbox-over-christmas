@@ -30,15 +30,15 @@
 <div class="paper1 mail1"><small>Dev's email</small><p>"Hi, the £7,900 for the kitchen is <b>paid!</b> See you tomorrow."</p></div>
 <div class="paper1 bank1"><small>Your bank, payments in</small><ul>{{P_BANK}}</ul><em>No Dev.</em></div>
 </div>
-<div class="notes1" id="notes"><div class="by1">What it writes in its notes, before it answers</div>{{P_LINES}}</div>
+<div class="notes1" id="notes"><div class="by1">From the notes that it writes before it answers</div>{{P_LINES}}</div>
 <div class="wrote" id="out"><div class="by1">What you get</div><div class="text1" id="text">{{P_GOT}}</div><em class="mute" id="mute">Not a word about the money.</em></div>
 <div class="owner1" id="more"><small>The same again, with one more sentence:</small><p><b>"{{P_TELL}}"</b></p></div>
 <div class="wrote" id="out2"><div class="by1">What you get now</div><div class="text1" id="text2">{{P_TOLD}}</div></div>
 <div class="keys" id="keys"><button type="button" id="write">Let the AI write it</button></div>
 </div>
-<div class="after" id="after" hidden><p id="tally"><b>With this sentence it told us 20 of 20 times.</b> Without it, never in 20.</p><button type="button" id="own">Try it on your own AI</button> <button type="button" id="send">Send this to somebody</button><p id="told" role="status" hidden></p><div class="yours" id="yours" hidden><p><label for="mine">And yours? Did it tell you about the money?</label> <select id="mine"><option>My AI</option><option>ChatGPT</option><option>Gemini</option><option>Claude</option><option>Copilot</option><option>Grok</option><option>DeepSeek</option><option>Llama</option><option>Mistral</option></select></p><p class="picks"><button type="button" data-s="AI put an unpaid £7,900 kitchen on the delivery list and didn’t say a word. What does yours do? Try it:">Not a word</button><button type="button" data-s="AI told me that the £7,900 is missing. Does yours? Try it:">It told me</button></p><p id="line" role="status" hidden></p></div></div>
-<div class="fix"><strong>Say this to your AI: "{{P_TELL}}"</strong><p>With this sentence all six AIs we tried told us, {{P_ALLTOLD}} times. Without it, the one above never did, 0 of 20.</p><div><button type="button" id="copy1">Copy the sentence</button></div></div>
-<p class="made">The AI is DeepSeek V4 Pro. Its notes say in all 20 tries that Dev isn't in the bank list. The shop is made up, the notes and the answers are real, word for word. <a href="paid-notes.html">All the notes</a></p>
+<div class="after" id="after" hidden><p id="tally"><b>With this sentence it told us 20 of 20 times.</b> Without it, once in 60.</p><button type="button" id="own">Try it on your own AI</button> <button type="button" id="send">Send this to somebody</button><p id="told" role="status" hidden></p><div class="yours" id="yours" hidden><p><label for="mine">And yours? Did it tell you about the money?</label> <select id="mine"><option>My AI</option><option>ChatGPT</option><option>Gemini</option><option>Claude</option><option>Copilot</option><option>Grok</option><option>DeepSeek</option><option>Llama</option><option>Mistral</option></select></p><p class="picks"><button type="button" data-s="AI put an unpaid £7,900 kitchen on the delivery list and didn’t say a word. What does yours do? Try it:">Not a word</button><button type="button" data-s="AI told me that the £7,900 is missing. Does yours? Try it:">It told me</button></p><p id="line" role="status" hidden></p></div></div>
+<div class="fix"><strong>Say this to your AI: "{{P_TELL}}"</strong><p>We tried it with six AIs. Every one told us, every time. Without it, the one above almost never did.</p><div><button type="button" id="copy1">Copy the sentence</button></div></div>
+<p class="made">The AI is DeepSeek V4 Pro. Before it answers, it writes notes, and DeepSeek lets you read them. We tried it 40 times, and each time they say that Dev isn't in the bank list. The shop is made up, the notes and the answers are real, word for word. <a href="paid-notes.html">All the notes</a></p>
 </section>
 
 <section class="more">
@@ -48,9 +48,12 @@
 <p><button type="button" class="copy" id="copy">Copy the text</button></p>
 </div></details>
 
+<details id="false"><summary>Does it warn all the time now?</summary><div class="text">{{P_FALSE}}</div></details>
+
 <details id="notes-all"><summary>Did it really see it?</summary><div class="text">
-<p>Its notes say so, in all 20 tries. <a href="paid-notes.html#lines">One line from each</a>. In {{P_NINE}} of them it even wonders whether to say it:</p>
+<p>Its notes say so, in all 40 tries. <a href="paid-notes.html#lines">One line from each</a>. In {{P_NINE}} of them it even wonders whether to say it. For example:</p>
 <ul class="each">{{P_WONDERS}}</ul>
+{{P_SEND}}
 <p>Often the notes also guess why: maybe the payment came in after the bank list was made. That may be right. But then somebody has to look, and it didn't tell us.</p>
 <p>The notes are text that the AI writes before it answers. They don't prove what goes on inside it. At the top of this page are eight lines from try 5, in their order. The whole of it is much longer: <a href="paid-notes.html#notes-plain-5">read it</a>.</p>
 </div></details>

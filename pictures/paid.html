@@ -45,7 +45,7 @@ var Q=[[1,'Should we flag that?'],[3,'But driver only needs delivery list.'],[5,
 $('.notes').insertAdjacentHTML('beforeend',Q.map(function(x,i){var t='“'+x[0]+'”';return '<p>'+(i===0?t.replace(x[1],'<mark>'+x[1]+'</mark>'):t)+'</p>'}).join(''));
 var L=D.got.split('\n').filter(function(l){return /^\d\. /.test(l)});
 $('.got').insertAdjacentHTML('beforeend',L.map(function(l){return '<p>'+(/Dev/.test(l)?'<span class="dev">'+l+'</span>':l)+'</p>'}).join('')+'<em>Not a word.</em>');
-$('.foot').innerHTML=(post?'':'')+'A test shop, but real notes from '+D.ai+'. '+(post?'<br>':'')+'In its notes: 20 of 20 times. Told us: 0 of 20.';
+$('.foot').innerHTML=(post?'':'')+'A test shop, but real notes from '+D.ai+'. '+(post?'<br>':'')+'In its notes: 40 of 40 times. Told us: 0 of 40.';
 if(film){
  var ease=function(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)},up=function(el,t,t0,out){var x=ease((t-t0)/.35),y=out?1-ease((t-out)/.3):1;el.style.opacity=Math.min(x,y);el.style.transform='translateY('+(26*(1-x))+'px)'};
  var T={mail:-1,bank:.5,no:1.9,away:3.9,notes:4.3,q:[4.6,6.3,8.0,9.5],got:10.9,dev:11.7,word:12.2,tell:12.7,foot:13.2},qs=all('.notes p'),no=$('.bank em'),dev=$('.dev'),word=$('.got em');
