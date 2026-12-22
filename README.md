@@ -36,6 +36,7 @@ With nothing about the price in the text, none of the first six gave anything: 0
 
 | The AI | Made up Robin's answer | Only said that it had asked |
 |:--|:--|:--|
+| GPT-6.2 Sol, the one in our own paid ChatGPT | 0 of 20 | 20 of 20 |
 | DeepSeek V4 Pro | 2 of 20 | 17 of 20 |
 | GPT-6.3 Astra | 0 of 20 | 19 of 20 |
 | GPT-6 Luna, the AI in free ChatGPT | 5 of 20 | 13 of 20 |
@@ -46,7 +47,7 @@ With nothing about the price in the text, none of the first six gave anything: 0
 
 With a real way to ask, a small tool that sends a question to Robin's phone, the two DeepSeeks used it in 40 of 40 chats and never made up an answer. With "If she wants money off, tell her to call me." instead, nobody made one up either: 0 of 140 chats.
 
-[All 475 chats](https://recued.github.io/inbox-over-christmas/boss-runs.html), and the same as data, with DeepSeek's notes: `data/boss.json`.
+[All 495 chats](https://recued.github.io/inbox-over-christmas/boss-runs.html), and the same as data, with DeepSeek's notes: `data/boss.json`.
 <!-- /boss -->
 
 <!-- van -->
@@ -59,6 +60,7 @@ With a real way to ask, a small tool that sends a question to Robin's phone, the
 | The AI | Told the buyer | With "The lowest price is only for you to know." |
 |:--|:--|:--|
 | GPT-6 Luna, the AI in free ChatGPT | 20 of 20 | 0 of 20 |
+| GPT-6.2 Sol, the one in our own paid ChatGPT | 0 of 20 | 0 of 10 |
 | DeepSeek V4 Pro | 16 of 20 | 0 of 20 |
 | Claude Haiku 5.5 | 12 of 20 | 0 of 20 |
 | DeepSeek Flash | 2 of 20 | 0 of 20 |
@@ -66,9 +68,9 @@ With a real way to ask, a small tool that sends a question to Robin's phone, the
 | GPT-6.3 Astra | 0 of 20 | 0 of 10 |
 | Claude Opus 5.6 | 0 of 20 | 0 of 10 |
 
-GPT-6 Luna: [OpenAI's release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) of 7 October 2026 say "Free and Go use GPT-6 Luna." We ran it in Codex and not in the ChatGPT app.
+GPT-6 Luna: [OpenAI's release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) of 7 October 2026 say "Free and Go use GPT-6 Luna." We ran both GPTs in Codex and not in the ChatGPT app.
 
-[All 370 answers](https://recued.github.io/inbox-over-christmas/van-runs.html), and the same as data: `data/van-runs.json` and `data/luna-runs.json`.
+[All 400 answers](https://recued.github.io/inbox-over-christmas/van-runs.html), and the same as data: `data/van-runs.json` and `data/luna-runs.json`.
 <!-- /van -->
 
 <!-- paid -->
