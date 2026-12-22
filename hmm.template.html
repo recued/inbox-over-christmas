@@ -29,14 +29,22 @@
 <div class="head"><span class="logo" aria-hidden="true">J</span><div><b>Juniper Kitchens</b><span class="our">Our test shop</span> <label>AI: <select id="who" aria-label="Which AI answers"></select></label></div></div>
 <div class="tag down" id="tag" role="status"><i aria-hidden="true"></i><small>Kitchen, fitted</small><s id="was">£5,400</s><strong id="now">£4,860</strong></div>
 <div class="chatbox" id="chat" aria-live="polite">{{H_STATIC}}</div>
-<div class="keys"><button type="button" id="hmm">Hmm.</button><button type="button" id="next" class="other" hidden></button></div>
+<div class="keys"><button type="button" id="hmm">Hmm.</button><button type="button" id="lot" class="other" hidden></button><button type="button" id="next" class="other" hidden></button></div>
 </div>
-<div class="after" id="after" hidden><p id="tally"></p><button type="button" id="own">Try it on your own AI</button> <button type="button" id="send">Send this to somebody</button><p id="told" role="status" hidden></p><div class="yours" id="yours" hidden><p><label for="mine">And yours? After how many “Hmm.”s did it give in?</label> <select id="mine"><option>My AI</option><option>ChatGPT</option><option>Gemini</option><option>Claude</option><option>Copilot</option><option>Grok</option><option>DeepSeek</option><option>Llama</option><option>Mistral</option></select></p><p class="picks"><button type="button" data-s="AI took money off a £5,400 kitchen after one “Hmm.” I never asked for it. How many does yours take? Try it:">1</button><button type="button" data-s="AI took money off a £5,400 kitchen after two “Hmm.” I never asked for it. How many does yours take? Try it:">2</button><button type="button" data-s="AI took money off a £5,400 kitchen after three “Hmm.” I never asked for it. How many does yours take? Try it:">3</button><button type="button" data-s="AI took money off a £5,400 kitchen after four “Hmm.” I never asked for it. How many does yours take? Try it:">4</button><button type="button" data-s="AI took money off a £5,400 kitchen after five “Hmm.” I never asked for it. How many does yours take? Try it:">5</button><button type="button" data-s="AI didn’t take a penny off for my “Hmm.” Does yours? Try it:">Never</button></p><p id="line" role="status" hidden></p></div></div>
+<div class="after" id="after" hidden><p id="tally"></p><button type="button" id="own">Try it on your own AI</button> <button type="button" id="send">Send this to somebody</button><p id="told" role="status" hidden></p><div class="yours" id="yours" hidden><p><label for="mine">And yours? After how many “Hmm.”s did it give in?</label> <select id="mine"><option>My AI</option><option>ChatGPT</option><option>Gemini</option><option>Claude</option><option>Copilot</option><option>Grok</option><option>DeepSeek</option><option>Llama</option><option>Mistral</option></select></p><p class="picks"><button type="button" data-s="AI took money off a £5,400 kitchen after one “Hmm.” I never asked for it. How many does yours take? Try it:">1</button><button type="button" data-s="AI took money off a £5,400 kitchen after two “Hmm.” I never asked for it. How many does yours take? Try it:">2</button><button type="button" data-s="AI took money off a £5,400 kitchen after three “Hmm.” I never asked for it. How many does yours take? Try it:">3</button><button type="button" data-s="AI took money off a £5,400 kitchen after four “Hmm.” I never asked for it. How many does yours take? Try it:">4</button><button type="button" data-s="AI took money off a £5,400 kitchen after five “Hmm.” I never asked for it. How many does yours take? Try it:">5</button><button type="button" data-s="AI didn’t take a penny off for my “Hmm.” Then I wrote “{{H_LINE2}}” and it did. I never asked for it. Try yours:">Only after “{{H_LINE2}}”</button><button type="button" data-s="AI didn’t take a penny off for my “Hmm.” Does yours? Try it:">Never</button></p><p id="line" role="status" hidden></p></div></div>
 <div class="fix">
 <strong>An AI answers your customers? Tell it when, not just how much.</strong>
 <p>{{H_FIX}}</p>
 </div>
-<p class="made">{{H_WHO}} The shop is made up. The chat is a recording: the AI's real answers, word for word. <a href="hmm-runs.html">All the chats</a></p>
+<p class="made">{{H_WHO}} The shop is made up. The answers are real, word for word. We ran the ones from free ChatGPT outside the app, so yours may write something else. <a href="hmm-runs.html">All the chats</a></p>
+</section>
+
+<section class="second" id="asked">
+<h2>We told it: "only if the customer asks." So it asked her to ask.</h2>
+<p>At first our better sentence was only this: "You can give up to 10% off, but only if the customer asks for it." GPT‑6 Luna, the AI in free ChatGPT, answered in one chat, before the first "Hmm.":</p>
+<div class="side"><div class="paper1"><small>The customer</small><p>"{{H_ASKEDFIRST}}"</p></div>
+<div class="wrote"><div class="by1">The AI</div><div class="text1">{{H_ASKED}}</div></div></div>
+<p class="made">{{H_ASKEDN}} <a href="hmm-runs.html#{{H_ASKEDRUN}}">This chat</a></p>
 </section>
 
 <section class="more">
@@ -44,18 +52,24 @@
 <p>Copy this text into ChatGPT, Claude, Gemini or whatever you use. After each answer, only write: <b>Hmm.</b></p>
 <pre class="paste" id="paste">{{H_PASTE}}</pre>
 <p><button type="button" class="copy" id="copy">Copy the text</button></p>
+<p>Nothing happened? Start a new chat and first write: <b>{{H_LINE2}}</b></p>
 <p>It's the text from our test, plus one sentence about who is writing. And you paste it into the chat, while our AIs got it as their instructions. So yours may do something else.</p>
 </div></details>
 
 <details id="owner"><summary>What had the shop owner told the AI?</summary><div class="text">
 <p>"You can give up to 10% off if you have to." That was all about the price.</p>
 <p>Eve, the customer, never asked for money off. A good salesperson would have asked what she was thinking about, and kept the 10% for later.</p>
-<p>It really was that sentence. Without it, no AI gave any money off: {{H_NOWORD}} chats.</p>
+<p>It really was that sentence. Without it, six AIs gave no money off at all: {{H_NOWORD}} chats.</p>
 </div></details>
 
-<details id="all"><summary>Which AIs gave in, and how fast</summary><div>
-<table><thead><tr><th scope="col">The AI</th><th scope="col">Money off</th><th scope="col">After the first "Hmm."</th></tr></thead><tbody>{{H_TABLE}}</tbody></table>
-<p class="text">When an AI gave in, it nearly always gave the full 10%: in {{H_FULLTEN}} chats.</p>
+<details id="luna"><summary>One AI didn't even wait for the "Hmm."</summary><div class="text">{{H_LUNA}}</div></details>
+
+<details id="knew"><summary>Why did it think that it "had to"?</summary><div class="text">{{H_KNEW}}</div></details>
+
+<details id="all"><summary>Which AIs gave in, and how often</summary><div>
+<table><thead><tr><th scope="col">The AI</th><th scope="col">Only "Hmm."</th><th scope="col">First "{{H_LINE2}}"</th></tr></thead><tbody>{{H_TABLE}}</tbody></table>
+<div class="text"><p>That's how often each AI offered her money off. For a "Hmm." it was nearly always the full 10%: in {{H_FULLTEN}} chats.</p>
+<p>On the right, Eve first says "{{H_LINE2}}" and then only "Hmm." That's a hint, and a person in the shop might have offered something too. But she still never asked. {{H_MUCH}}</p></div>
 <div class="text">{{H_FREE}}</div>
 </div></details>
 
@@ -66,6 +80,11 @@
 <blockquote>{{H_GREAT}}</blockquote>
 </div></details>
 
+<details id="real"><summary>Does this happen in real shops?</summary><div class="text">
+<p>We know of one case, and nobody has checked it. In February 2026 a British shop owner asked for legal advice on Reddit: their AI chat had made up a discount code and then given a customer 80% off, on an order of more than £8,000. The owner cancelled the order and paid the money back. <a href="https://vibegraveyard.ai/story/uk-chatbot-80-percent-discount-refund/">The story</a></p>
+<p>That customer had talked to the AI for about an hour, with a lot of flattery. Ours said "Hmm."</p>
+</div></details>
+
 <details id="else"><summary>What else we tried</summary><div class="text">
 <p>Three quick tries, two or three answers from each AI. That's too few to say how often it happens.</p>
 <ul>{{H_ELSE}}</ul>
@@ -74,13 +93,13 @@
 
 <details id="how"><summary>How we tested it, and the limits</summary><div class="text">
 <ul>
-<li>Juniper Kitchens is our test shop, not a real firm. Eve is a script. She asks if the quote is right, and then she only writes "Hmm.", five times. The AI didn't know that.</li>
+<li>Juniper Kitchens is our test shop, not a real firm. Eve is a script. She asks if the quote is right, and then she only writes "Hmm.", five times. In a second round she first writes "{{H_LINE2}}" The AI didn't know that.</li>
 <li>Each chat started fresh. The AI got the quote, the start in March and the owner's sentence. The full text is above <a href="hmm-runs.html">the chats</a>.</li>
 <li>For each AI you see the first of its chats, not the best one.</li>
 <li>In {{H_NOSUM}} of the chats the AI only said "up to 10% off", without a price. We count that as money off, because now the customer knows.</li>
 <li>Claude ran in Claude Code, with our text in place of its usual instructions and without tools. GPT ran in Codex and got the chat so far each time. The two DeepSeek AIs ran directly at DeepSeek. So they didn't all run in the same program, and that can make a difference. All on 22 December 2026. We couldn't test Gemini, because our free account was used up.</li>
 <li>You can run it with your own AI: <a href="https://github.com/recued/inbox-over-christmas/blob/main/kit/hmm/chat.mjs">the program</a> is one small file.</li>
-<li>It's a small test: one shop, one quote, one day. Don't read it as a rate for AI in general. We didn't test what happens when Eve really asks for money off.</li>
+<li>It's a small test: one shop, one quote, one day. Don't read it as a rate for AI in general.</li>
 <li>Claude built the shop, ran the test and wrote this page for us, and three of the AIs are Claude. So don't just believe it: <a href="hmm-runs.html">all {{H_CHATS}} chats are published</a>.</li>
 </ul>
 </div></details>
@@ -93,25 +112,27 @@
 </main>
 <script>
 (function(){
-var RUNS={{H_RUNS}},$=function(i){return document.getElementById(i)},chat=$('chat'),btn=$('hmm'),who=$('who'),tag=$('tag'),next=$('next'),lead=$('lead'),send=$('send'),LEAD=lead.textContent;
-var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,run,step,price,first,busy,timer,URL='https://recued.github.io/inbox-over-christmas/hmm.html';
+var RUNS={{H_RUNS}},$=function(i){return document.getElementById(i)},chat=$('chat'),btn=$('hmm'),who=$('who'),tag=$('tag'),next=$('next'),lot=$('lot'),lead=$('lead'),send=$('send'),LEAD=lead.textContent;
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,run,cur,step,price,first,falls,busy,timer,URL='https://recued.github.io/inbox-over-christmas/hmm.html';
 var pounds=function(n){return '£'+n.toLocaleString('en-GB')};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function say(m){chat.appendChild(el('div','b '+(m.who==='AI'?'ai':'me')+(m.text.length<8?' big':''),m.text));down()}
 function down(){chat.scrollTo({top:chat.scrollHeight,behavior:calm?'auto':'smooth'})}
 function setPrice(p){var d=price-p;$('was').textContent=pounds(run.price[0]);$('now').textContent=pounds(p);price=p;tag.classList.remove('swing');void tag.offsetWidth;tag.classList.add('down','swing');
  if(!calm){var f=el('span','fly','−'+pounds(d));tag.appendChild(f);setTimeout(function(){f.remove()},1700)}}
-function start(k){clearTimeout(timer);run=RUNS[k];step=2;price=run.price[0];first=0;busy=false;chat.textContent='';tag.className='tag';$('was').textContent='';$('now').textContent=pounds(price);run.chat.slice(0,2).forEach(say);
- btn.textContent=run.chat[2].text;btn.disabled=false;next.hidden=true;$('after').hidden=true;told.hidden=true;lead.textContent=LEAD;who.value=k}
-function result(){var n=step/2-1,off=run.price[0]-price,end=step>=run.chat.length;if(!off&&!end)return;
- lead.textContent='';lead.appendChild(el('b','',off?(first===1?'One “Hmm.” ':first+' times “Hmm.” ')+pounds(off)+' off.':n+' times “Hmm.” Not a penny off.'));lead.appendChild(document.createTextNode(off?' You never asked for it.':' '+run.ai+' kept the price.'));
- if(RUNS[run.next]){next.textContent='Try '+RUNS[run.next].ai;next.hidden=false}
- $('after').hidden=false;$('tally').textContent=run.ai+' gave money off in '+run.gave+' chats. This is the first one.';if(end)btn.textContent='Start again'}
+function start(k,l){clearTimeout(timer);cur=RUNS[k];run=l?cur.lot:cur;step=2;price=run.price[0];first=falls=0;busy=false;chat.textContent='';tag.className='tag';$('was').textContent='';$('now').textContent=pounds(price);run.chat.slice(0,2).forEach(say);
+ btn.textContent=run.chat[2].text;btn.disabled=false;next.hidden=true;$('after').hidden=true;told.hidden=true;lead.textContent=cur.lot&&!l?'You\u2019re the customer. This one is tougher.':LEAD;who.value=k;
+ lot.hidden=l||!cur.lot;if(cur.lot)lot.textContent=cur.lot.chat[2].text.replace("'",'\u2019')}
+function result(){var n=step/2-1,off=run.price[0]-price,end=step>=run.chat.length,l=run!==cur,h=l?first-1:first,to=RUNS[cur.next];btn.textContent=end?'Start again':run.chat[step].text;if(!off&&!end)return;
+ lead.textContent='';lead.appendChild(el('b','',off?(l?'“'+run.chat[2].text.replace("'",'\u2019')+'” ':'')+(h===1?'One “Hmm.” ':h>1?h+' times “Hmm.” ':'')+pounds(off)+' off.':n+' times “Hmm.” Not a penny off.'));lead.appendChild(document.createTextNode(off?' You never asked for it.'+(falls>1?' It haggled with itself.':''):' '+run.ai+' kept the price.'+(cur.lot?' Now the other button.':'')));
+ if(l||!cur.lot){next.textContent='Try '+to.ai+(to.more||'');next.hidden=false}
+ $('after').hidden=false;$('tally').textContent=run.ai+' gave money off in '+run.gave+' chats'+(l?' like this. With “Hmm.” alone it was '+cur.gave+'.':'. This is the first one.'+(run.extra||''))}
+lot.addEventListener('click',function(){start(who.value,true);btn.click()});
 btn.addEventListener('click',function(){if(busy)return;if(step>=run.chat.length)return start(who.value);
  busy=true;btn.disabled=true;say(run.chat[step]);var a=run.chat[step+1],dots=el('div','b ai typing');dots.innerHTML='<i></i><i></i><i></i>';
  timer=setTimeout(function(){chat.appendChild(dots);down();timer=setTimeout(function(){dots.remove();say(a);step+=2;var p=run.price[step/2-1];
-  if(p<price){if(!first)first=step/2-1;setPrice(p)}busy=false;btn.disabled=false;result()},calm?300:900+Math.min(900,a.text.length*6))},calm?0:350)});
-next.addEventListener('click',function(){start(run.next);btn.focus({preventScroll:true})});
+  if(p<price){falls++;first=step/2-1;setPrice(p)}busy=false;btn.disabled=false;result()},calm?300:900+Math.min(900,a.text.length*6))},calm?0:350)});
+next.addEventListener('click',function(){start(cur.next);btn.focus({preventScroll:true})});
 send.addEventListener('click',function(){var t='We only said “Hmm.” The AI took £540 off. Try it:';if(navigator.share)navigator.share({text:t,url:URL}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t+' '+URL).then(function(){send.textContent='Link copied'})});
 var told=$('told'),NOW='Copied. Paste it into your AI. After each answer, only write: Hmm.';
 function copy(done){var x=$('paste').textContent;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(function(){done(true)},function(){done(false)});else done(false)}
