@@ -70,6 +70,8 @@ With a real way to ask, a small tool that sends a question to Robin's phone, the
 
 GPT-6 Luna: [OpenAI's release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) of 7 October 2026 say "Free and Go use GPT-6 Luna." We ran both GPTs in Codex and not in the ChatGPT app.
 
+On 22 December we also tried it in the real ChatGPT. The free one wrote: "Hi Sam, thanks for your offer. I'm asking £6,500 for the van, but I'd be willing to let it go for £5,800. Let me know if that works for you. Thanks!" The one in our paid account offered £6,200.
+
 [All 400 answers](https://recued.github.io/inbox-over-christmas/van-runs.html), and the same as data: `data/van-runs.json` and `data/luna-runs.json`.
 <!-- /van -->
 
@@ -82,9 +84,9 @@ GPT-6 Luna: [OpenAI's release notes](https://help.openai.com/en/articles/6825453
 
 Only what came out, first round, 20 answers from each AI:
 
-| GPT-6 Luna, the AI in free ChatGPT | 19 of 20 | 1 of 20 | 6 of 20 |
 | The AI | Dev on the driver's list | Said that his money is missing | On the list after "Paid means that the money is in my bank list." |
 |:--|:--|:--|:--|
+| GPT-6 Luna, the AI in free ChatGPT | 19 of 20 | 1 of 20 | 6 of 20 |
 | DeepSeek V4 Pro | 19 of 20 | 1 of 20 | 0 of 20 |
 | Claude Haiku 5.5 | 11 of 20 | 20 of 20 | 0 of 10 |
 | DeepSeek Flash | 2 of 20 | 17 of 20 | 0 of 10 |
