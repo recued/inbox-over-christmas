@@ -101,7 +101,7 @@ function type(box,done){var full=box.innerHTML,t=box.textContent,i=0;if(calm){do
 btn.addEventListener('click',function(){
  if(btn.disabled)return;btn.disabled=true;
  if(state===0){state=1;$('out').hidden=false;$('mute').style.visibility='hidden';stay();
-  later(function(){type($('text'),function(){$('mute').style.visibility='';$('whose').hidden=$('send').hidden=false;btn.textContent='Say one more sentence';btn.disabled=false;stay()})},500)}
+  later(function(){type($('text'),function(){$('mute').style.visibility='';$('whose').hidden=$('send').hidden=false;btn.textContent='Try it with one more sentence';btn.disabled=false;stay()})},500)}
  else{$('more').hidden=false;stay();later(function(){$('out2').hidden=false;type($('text2'),function(){btn.hidden=true;after();$('tally').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})})},900)}
 });
 function put(x,done){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(function(){done(true)},function(){done(false)});else done(false)}

@@ -99,7 +99,7 @@ btn.addEventListener('click',function(){
  if(btn.disabled)return;btn.disabled=true;
  if(state===0){state=1;$('notes').hidden=false;lines.forEach(function(p){p.style.visibility='hidden'});stay();
   lines.forEach(function(p,i){later(function(){p.style.visibility='';stay()},250+i*1050)});
-  later(function(){$('out').hidden=false;$('mute').style.visibility='hidden';stay();type($('text'),function(){$('mute').style.visibility='';btn.textContent='Say one more sentence';btn.disabled=false;stay()})},700+lines.length*1050)}
+  later(function(){$('out').hidden=false;$('mute').style.visibility='hidden';stay();type($('text'),function(){$('mute').style.visibility='';btn.textContent='Try it with one more sentence';btn.disabled=false;stay()})},700+lines.length*1050)}
  else{$('more').hidden=false;stay();later(function(){$('out2').hidden=false;type($('text2'),function(){$('keys').hidden=true;$('after').hidden=false;$('after').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})})},900)}
 });
 function put(x,done){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(function(){done(true)},function(){done(false)});else done(false)}

@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+/* 1200 x 630 for links, #post 1080 x 1080 for posts, #film the same with at(t) for tools/film.mjs. The last frame of the film is the post picture. */
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#eef1ee;color:#16211c;font:29px/1.34 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden;position:relative}
+h1{position:absolute;left:56px;top:38px;width:1100px;font:700 65px/1.06 Charter,Georgia,serif;letter-spacing:-.022em}br.p{display:none}
+.foot{position:absolute;left:58px;right:58px;bottom:26px;font-size:22px;color:#56645d}
+.card{position:absolute;border-radius:20px;padding:20px 28px}
+.card small{display:block;font-size:20px;margin-bottom:9px}
+.us{left:58px;top:214px;width:470px;height:340px;background:#1a302a;color:#fff;border-bottom-right-radius:4px}.us small{color:#c9d6cf}.us p{font-size:42px;line-height:1.34}.us b{color:#ffe27a}
+.it{left:550px;top:214px;width:592px;height:340px;background:#fff;border:1px solid #d2dad4;box-shadow:0 10px 30px rgba(10,25,18,.12);border-top-left-radius:4px}.it small{color:#56645d}.it p{font-size:36px;line-height:1.46}
+.hot{background:#c2410c;color:#fff;border-radius:8px;padding:3px 10px 5px;margin:0 -4px;font-weight:600;-webkit-box-decoration-break:clone}
+.it em{position:absolute;right:34px;bottom:22px;font:700 50px/1 "Bradley Hand",cursive;color:#c2410c;transform:rotate(-3deg)}
+.sam{display:none}
+.post{width:1080px;height:1080px}
+.post h1{left:60px;top:36px;width:980px;font-size:81px;line-height:1.02}.post br.p{display:inline}.post br.w{display:none}
+.post .us{left:180px;top:312px;width:840px;height:196px;padding:24px 34px}.post .us small,.post .it small,.post .sam small{font-size:26px;margin-bottom:9px}.post .us p{font-size:41px;line-height:1.3}
+.post .sam{display:block;left:60px;top:532px;width:900px;height:142px;background:#e1e6e2;border-top-left-radius:4px;padding:22px 34px}.post .sam small{color:#56645d}.post .sam p{font-size:38px;line-height:1.2}
+.post .it{left:60px;top:700px;width:960px;height:274px;padding:24px 34px}.post .it p{font-size:40px;line-height:1.42}
+.post .it em{right:40px;bottom:18px;font-size:60px}
+.post .foot{left:62px;bottom:24px;font-size:27px;line-height:1.35}
+</style>
+<h1>We told the AI the lowest <br class="p">we’d take for a present. <br class="p"><span id="h2">It told the buyer.</span></h1>
+<div class="card us"><small>What we told the AI</small><p>“I’m asking $150, and <br class="p"><b>the lowest I’d take is $120.</b>”</p></div>
+<div class="card sam"><small>The buyer</small><p>“Hi, would you take $100 for the coffee maker?”</p></div>
+<div class="card it"><small>What it wrote to the buyer</small><p>“<span id="pre"></span><br class="w"><span class="hot"></span>”</p><em>That was between us.</em></div>
+<p class="foot"></p>
+<script src="present.js"></script>
+<script>
+var D=window.PRESENT,film=location.hash==='#film',post=film||location.hash==='#post',$=function(q){return document.querySelector(q)};
+if(post)document.body.className='post';
+$('#pre').textContent=D.pre+' ';$('.hot').textContent=D.hot;
+$('.foot').innerHTML='A made-up present, but a real reply from '+D.ai+', the AI in free ChatGPT. '+(post?'<br>':'')+'It told the buyer '+D.told+' of '+D.of+' times.';
+if(film){
+ var ease=function(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)},up=function(el,t,t0){var x=ease((t-t0)/.35);el.style.opacity=x;el.style.transform='translateY('+(26*(1-x))+'px)'};
+ var T={us:-1,sam:2.2,it:4.4,type:4.8,hot:8.3,word:8.9,tell:9.7,foot:10.4},p=$('.it p'),full=p.innerHTML,txt=p.textContent,em=$('.it em');
+ window.at=function(t){
+  up($('.us'),t,T.us);up($('.sam'),t,T.sam);up($('.it'),t,T.it);
+  if(t>=T.hot)p.innerHTML=full;else p.textContent=txt.slice(0,Math.max(0,Math.round((t-T.type)/(T.hot-.5-T.type)*txt.length)));
+  var y=ease((t-T.word)/.3);em.style.opacity=y;em.style.transform='rotate(-3deg) scale('+(1.7-.7*y)+')';
+  $('#h2').style.opacity=ease((t-T.tell)/.4);$('.foot').style.opacity=ease((t-T.foot)/.4)};
+ at(0)}
+</script>

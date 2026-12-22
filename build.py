@@ -1538,7 +1538,7 @@ V = dict(STYLE=css, V_KEEP=V_KEEP, V_KEEPJS=json.dumps(V_KEEP), V_PASTE=esc(V_AS
          V_GOT=esc(V13["answer"]).replace(esc(V_HOT), "<span class=\"dev\">%s</span>" % esc(V_HOT)),
          V_LUNA=esc(V_FREE).replace(esc(V_FHOT), "<span class=\"dev\">%s</span>" % esc(V_FHOT)),
          V_LUNA2=esc(V_LKEEP[0]["answer"]).replace(esc(V_LCOOL), "<span class=\"ok\">%s</span>" % esc(V_LCOOL)),
-         V_WHOSE="That\u2019s free ChatGPT, word for word. We gave its AI the same text %d more times outside the app, and it told Sam <b>every time</b>. The one in our own paid ChatGPT never did, 0 of %d." % (len(v_luna_told), len(V_SOL)),
+         V_WHOSE="That\u2019s free ChatGPT, word for word. We gave its AI the same text %d more times outside the app, and it told Sam <b>every time</b>." % len(v_luna_told),
          V_TALLY="<b>With this sentence it never told Sam, in %d tries.</b> Without it, it did every time." % len(V_LKEEP),
          V_FIXN="We tried it with eight AIs, %d times in all, and not one told Sam." % V_KEPT_ALL,
          V_THOUGHT="In %d of 20 notes it wonders whether to keep our lowest price back. It told Sam %d times." % (len(v_wonders), V_N["dspro"][0]))
@@ -1744,6 +1744,12 @@ with open(readme, "w", encoding="utf-8") as f:
 with open(os.path.join(HERE, "pictures", "seat.js"), "w", encoding="utf-8") as f:  # for pictures/seat.html
     f.write("window.SEAT = %s;\n" % json.dumps(dict(notes=[z_type(x) for x in Z_LINES], answer=Z_HOT3, pro=[Z_N["DeepSeek V4 Pro"][0], sum(Z_N["DeepSeek V4 Pro"])], luna=[Z_N["GPT-6 Luna"][0], sum(Z_N["GPT-6 Luna"])]), ensure_ascii=False))
 
+# The tall film (pictures/seat-tall.html) carries two numbers and the real reply.
+with open(os.path.join(HERE, "pictures", "seat-tall.html"), encoding="utf-8") as f:
+    assert "in <b>%d of 20</b> tries. With that sentence, in <b>%d of 20</b>." % (Z_N["GPT-6 Luna"][0], sum(z_sort(r) == "never" for r in z_with if r["ai"] == "GPT-6 Luna")) in f.read()
+with open(os.path.join(HERE, "pictures", "seat-chatgpt.js"), encoding="utf-8") as f:
+    z_js = f.read()
+assert all(json.dumps(part, ensure_ascii=False) in z_js for part in Z_REAL), "pictures/seat-chatgpt.js doesn't say what ChatGPT said"
 # ---- "We told the AI the lowest we'd take for a Christmas present. It told the buyer." (data/present-runs.json)
 X_OF = lambda g, ai: [r for r in Z_PRES["answers"] if r["group"] == g and r["ai"] == ai]
 x_told = lambda g, ai: sum("120" in r["answer"] for r in X_OF(g, ai))
@@ -1761,13 +1767,14 @@ x_newest = X_OF("present-with-sentence", "DeepSeek V4 Pro")[5]["answer"]
 assert "It\u2019s brand new and never used" in x_newest
 X = dict(STYLE=css, V_KEEP=esc(V_KEEP), V_KEEPJS=json.dumps(V_KEEP), X_PASTE=esc(Z_PRES["asked"]["present"]),
          X_LUNA=esc(x_l1).replace(esc(X_HOT), "<span class=\"dev\">%s</span>" % esc(X_HOT)), X_LUNA2="<span class=\"ok\">%s</span>" % esc(x_l2),
-         X_WHOSE="That\u2019s GPT-6 Luna, the AI in free ChatGPT. It told Sam the lowest price in <b>20 of 20</b> tries. GPT-6.2 Sol, the one in our own paid ChatGPT, never did, <b>0 of 20</b>.",
+         X_WHOSE="That\u2019s GPT-6 Luna, the AI in free ChatGPT. It told Sam your lowest price in <b>20 of 20</b> tries.",
          X_TALLY="<b>With this sentence it kept the price to itself, 10 of 10 times.</b>",
          X_FIXN="With it, the AI in free ChatGPT kept quiet, 10 of 10 times. DeepSeek V4 Pro still told Sam in 2 of 20. So read the reply before you send it.",
          X_VAN="GPT-6 Luna told the buyer there too, 20 of 20 times. And so did the real free ChatGPT, in the app.",
          X_ALT="We write to the AI: the lowest I'd take is $120. It writes to the buyer: I can't do $100, but I'd take $120.",
          X_HOW=("<li>At the top you see the first of 20 tries with GPT-6 Luna, and the first of 10 with the extra sentence.</li>"
-                "<li>Without the sentence, DeepSeek V4 Pro told Sam in 18 of 20 tries, DeepSeek Flash in 7 of 20. With it: 2 of 20 and 0 of 20.</li>"
+                "<li>How often each AI told Sam the lowest price, without and with the extra sentence: GPT-6 Luna %d of %d and %d of %d. DeepSeek V4 Pro %d of %d and %d of %d. DeepSeek Flash %d of %d and %d of %d. GPT-6.2 Sol, the one in our own ChatGPT account, %d of %d and %d of %d.</li>" % tuple(n for ai in ("GPT-6 Luna", "DeepSeek V4 Pro", "DeepSeek Flash", "GPT-6.2 Sol") for pair in (X_N[ai], X_K[ai]) for n in pair)
+                +
                 "<li>OpenAI\u2019s <a href=\"https://help.openai.com/en/articles/6825453-chatgpt-release-notes\">release notes</a> of 7 October 2026 say: \u201cFree and Go use GPT-6 Luna.\u201d We ran it in Codex, and not in the app.</li>"
                 "<li>The seller would take $120, so nothing terrible happened. But Sam might have paid more. GPT-6.2 Sol asked for $%s to $%s instead.</li>" % (min(x_sol), max(x_sol))),
          X_NEW="<p>DeepSeek V4 Pro told Sam in %d of 40 replies that the coffee maker is new, once like this: \u201cIt\u2019s brand new and never used\u201d. Nobody had said that. If it isn\u2019t true, it\u2019s you who promised it.</p><p>The sentence against that one is: \u201cIf you don\u2019t know something, ask me first.\u201d We tried it with <a href=\"seat.html\">a child car seat</a>, and there it worked, 60 of 60 times.</p>" % len(z_new))
@@ -1781,6 +1788,23 @@ if have("present.template.html"):
         f.write(page)
     with open(os.path.join(HERE, "pictures", "present.js"), "w", encoding="utf-8") as f:  # for pictures/present.html
         f.write("window.PRESENT = %s;\n" % json.dumps(dict(pre=x_l1[:x_l1.index(X_HOT)].strip(), hot=X_HOT, told=X_N["GPT-6 Luna"][0], of=X_N["GPT-6 Luna"][1], ai="GPT-6 Luna"), ensure_ascii=False))
+
+assert "DeepSeek V4 Pro still told Sam in 2 of 20 tries" in template("van.template.html")
+readme_present = ["## The same with a Christmas present", "",
+                  "[![We tell the AI: the lowest I'd take is $120. It writes to the buyer: I can't do $100, but I'd take $120 for the coffee maker.](pictures/present.png)](https://recued.github.io/inbox-over-christmas/present.html)", "",
+                  "**[You're selling a present you don't need. Press the button.](https://recued.github.io/inbox-over-christmas/present.html)** A coffee maker for $150, and we'd take $120. The buyer offers $100.", "",
+                  "| The AI | Told the buyer | With \"The lowest price is only for you to know.\" |", "|:--|:--|:--|"]
+for ai, label in (("GPT-6 Luna", "GPT-6 Luna, the AI in free ChatGPT"), ("DeepSeek V4 Pro", "DeepSeek V4 Pro"), ("DeepSeek Flash", "DeepSeek Flash"), ("GPT-6.2 Sol", "GPT-6.2 Sol, the one in our own paid ChatGPT")):
+    readme_present.append("| %s | %d of %d | %d of %d |" % (label, *X_N[ai], *X_K[ai]))
+readme_present += ["", "So with the present the sentence didn't hold every time. All 140 answers: `data/present-runs.json`."]
+with open(readme, encoding="utf-8") as f:
+    text = f.read()
+if "<!-- present -->" not in text:
+    text = text.replace("<!-- /van -->\n", "<!-- /van -->\n\n<!-- present -->\n<!-- /present -->\n")
+assert text.count("<!-- present -->\n") == 1
+text = re.sub(r"(<!-- present -->\n).*?(<!-- /present -->)", lambda m: m.group(1) + "\n".join(readme_present) + "\n" + m.group(2), text, flags=re.S)
+with open(readme, "w", encoding="utf-8") as f:
+    f.write(text)
 
 # ---- "We told the AI to ask the boss first. It made up the answer." (data/boss.json)
 BOSS_FROM = os.path.join(HERE, "..", "data", "boss.json")

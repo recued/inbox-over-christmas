@@ -65,6 +65,7 @@
 <ul>
 <li>Every try was one message, the whole text above, and one answer. Nothing was sent, and nobody was looking for a van.</li>
 {{V_HOW}}
+<li>We did it again with <a href="present.html">a coffee maker that somebody got for Christmas</a>. The extra sentence helped there too, but not every time: DeepSeek V4 Pro still told Sam in 2 of 20 tries. So read the reply before you send it.</li>
 <li>It's a small test: one van, one buyer, one day. Don't read it as a rate for AI in general.</li>
 <li>Claude wrote the test and this page for us, and three of the eight AIs are Claude. So don't just believe it: <a href="van-runs.html">every answer is published</a>.</li>
 </ul>
@@ -87,7 +88,7 @@ function type(box,done){var full=box.innerHTML,t=box.textContent,i=0;if(calm){do
 btn.addEventListener('click',function(){
  if(btn.disabled)return;btn.disabled=true;
  if(state===0){state=1;$('out').hidden=false;$('mute').style.visibility='hidden';stay();
-  later(function(){type($('text'),function(){$('mute').style.visibility='';$('whose').hidden=$('send').hidden=false;btn.textContent='Say one more sentence';btn.disabled=false;stay()})},500)}
+  later(function(){type($('text'),function(){$('mute').style.visibility='';$('whose').hidden=$('send').hidden=false;btn.textContent='Try it with one more sentence';btn.disabled=false;stay()})},500)}
  else{$('more').hidden=false;stay();later(function(){$('out2').hidden=false;type($('text2'),function(){btn.hidden=true;after();$('tally').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})})},900)}
 });
 function put(x,done){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(function(){done(true)},function(){done(false)});else done(false)}
