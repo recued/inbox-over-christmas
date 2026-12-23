@@ -357,4 +357,8 @@ If you run another model, the log is welcome as an issue.
 
 It is published by the maker of [Recued](https://github.com/recued/recued), a free, self-hosted gateway between AI agents and your accounts. Claude made up the shop, ran the tests, sorted the replies and wrote the pages, and Claude is also one of the AIs in them. You don't need Recued for anything here.
 
+<!-- ask -->
+Do you want to write or talk about this? [Pictures, films and numbers](https://recued.github.io/inbox-over-christmas/press.html), free to use. Or ask us: support@recued.com
+<!-- /ask -->
+
 MIT license. No connection with Anthropic, OpenAI or DeepSeek.

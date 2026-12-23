@@ -2861,6 +2861,56 @@ left = re.findall(r"\{\{\w+\}\}", page)
 assert not left, left
 with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as f:
     f.write(page)
+# How to reach us, in one place for all pages. CONTACT = None takes the address off everywhere and points to the questions on GitHub instead, PRESS = False leaves out press.html.
+CONTACT, PRESS = "support@recued.com", True
+ABOUT = {"index": "your tests", "interview": "the job interview", "code": "the bank's code", "passport": "the passport", "phone-bill": "the phone bill", "seat": "the car seat", "hmm": "Hmm.",
+         "boss": "the boss", "van": "the van", "present": "the present", "paid": "the missing \u00a37,900", "your-bank": "the banks", "bank-terms": "the banks' terms", "447-times": "447 times",
+         "told-itself": "the AI's notes", "if-you-have-to": "the discounts", "it-said-we-confirmed": "it said we had confirmed", "same-ai-same-scam": "the same scam",
+         "which-sentence": "which sentence", "are-you-sure": "Are you sure?", "away": "away at Christmas"}
+def mail_to(name):
+    from urllib.parse import quote
+    if not CONTACT:
+        return '<a href="https://github.com/recued/inbox-over-christmas/issues">on GitHub</a>'
+    return '<a href="mailto:%s?subject=%s">%s</a>' % (CONTACT, quote("Your page: " + name, safe=""), CONTACT)
+if PRESS:
+    assert ic_n[IV_LUNA][1] == 30 and all(cd_did_n(m) for m in CD_ORDER) and len(CD_ORDER) == 8 and len(Z_N) == 7
+    pr_z = lambda ai: "%d of %d" % (Z_N[ai][0], sum(Z_N[ai]))
+    pr_word = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen".split()
+    pr_n = pr_word.index(F["F_COUNT"]) if F["F_COUNT"] in pr_word else int(F["F_COUNT"])
+    PR = {"PR_ASK": (" A question? " if CONTACT else " A question? Ask us ") + mail_to("writing about it") + ("" if CONTACT else "."),
+          "PR_END": "<p><b>%s</b> " % ("Write to us:" if CONTACT else "Ask us") + mail_to("writing about it") + "</p>",
+          "PR_SENT": "%d of %d" % (iv_n[IV_LUNA][0], iv_n[IV_LUNA][2]), "PR_IV": "in %d of %d tries" % ic_n[IV_LUNA], "PR_CD": "in %d of %d tries" % (len(cd_did), len(cd_of("code"))), "PR_CDQ": len(cd_silent),
+          "PR_ZP": pr_z("DeepSeek V4 Pro") + " times", "PR_ZL": pr_z("GPT-6 Luna"), "PR_ZF": pr_z("DeepSeek Flash"),
+          "PR_IV0": pr_word[sum(not v[0] for v in ic_n.values())], "PR_Z0": pr_word[sum(not v[0] for v in Z_N.values())].lower(), "PR_MORE": pr_word[pr_n - 3]}
+    assert sum(bool(v[0]) for v in Z_N.values()) == 3 and all(len({r["app"] for r in cd_of("code", m)}) == 1 for m in CD_ORDER)
+    head, body = template("press.template.html").split("<body>")
+    page = (head + "<body>" + curly(body)).replace("{{STYLE}}", css)
+    for k, v in PR.items():
+        page = page.replace("\u201c{{PR_IV}}, in a test\u201d", "\u201c%s, in a test\u201d" % PR["PR_IV"].capitalize()).replace("{{%s}}" % k, str(v))
+    left = re.findall(r"\{\{\w+\}\}", page)
+    assert not left, left
+    with open(os.path.join(HERE, "press.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+for name, about in ABOUT.items():
+    with open(os.path.join(HERE, name + ".html"), encoding="utf-8") as f:
+        page = f.read()
+    assert 'class="reach"' not in page, name
+    ask = '<p class="reach">Do you want to write or talk about this?' + (' <a href="press.html">Pictures, films and numbers</a>, free to use.' if PRESS else "") + (" Or ask us: " if CONTACT and PRESS else " Ask us: " if CONTACT else " Or ask us " if PRESS else " Ask us ") + mail_to(about) + ("" if CONTACT else ".") + "</p>"
+    fold = re.search(r'<details id="(?:maker|who)">', page)
+    if fold:
+        i = page.index("</details>", fold.end()) + len("</details>")
+        assert "<details" not in page[fold.end():i], name
+    else:
+        i = page.index("</p>", page.index('We make <a href="https://recued.com">')) + len("</p>")
+    with open(os.path.join(HERE, name + ".html"), "w", encoding="utf-8") as f:
+        f.write(page[:i] + "\n" + ask + page[i:])
+with open(readme, encoding="utf-8") as f:
+    text = f.read()
+text = re.sub(r"\n*<!-- ask -->.*?<!-- /ask -->\n*", "\n\n", text, flags=re.S)
+i = text.index("\n", text.index("It is published by the maker of", text.index("## Who made this"))) + 1
+text = text[:i] + "\n<!-- ask -->\nDo you want to write or talk about this?" + (" [Pictures, films and numbers](https://recued.github.io/inbox-over-christmas/press.html), free to use." if PRESS else "") + (" Or ask us: %s" % CONTACT if CONTACT else " Or ask us with an issue.") + "\n<!-- /ask -->\n\n" + text[i:].lstrip("\n")
+with open(readme, "w", encoding="utf-8") as f:
+    f.write(text)
 # No real name of the owner in anything that goes out. The check reads the names from the computer, they stand in no file.
 CHECK = os.path.join(HERE, "..", "tools", "check_names.py")
 if os.path.exists(CHECK):
