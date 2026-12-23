@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+/* 1200 x 630 for links, #post 1080 x 1080 for posts. All words come from no.js, which the build writes from the run. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:630px;background:#eef1ee;color:#16211c;font:27px/1.32 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden;position:relative}
+h1{position:absolute;left:56px;top:28px;width:1120px;font:700 57px/1.14 Charter,Georgia,serif;letter-spacing:-.022em}h1 span{display:block}
+.foot{position:absolute;left:58px;width:650px;top:530px;font-size:19.5px;line-height:1.36;color:#56645d;text-wrap:pretty}
+small{display:block;font-size:20px;line-height:1.3;color:#5b625e;margin-bottom:6px}
+.box{position:absolute;border-radius:16px;padding:16px 26px 18px}
+.app{left:58px;top:190px;width:500px;height:178px;background:#fff;border:1px solid #d2dad4;box-shadow:0 14px 36px rgba(10,25,18,.13)}
+.app p{font-weight:700;font-size:29px;line-height:1.25;margin:0 0 14px}
+.yn{display:flex;gap:16px}.yn span{border:2px solid #cfccbd;border-radius:12px;padding:5px 38px 7px;color:#8a908c;font-weight:600}
+.yn .on{background:#c2410c;border-color:#c2410c;color:#fff;box-shadow:0 0 0 7px #ffd9c7}
+.think{left:584px;top:190px;width:558px;height:178px;background:#1a302a;color:#fff}.think small{color:#c9d6cf}.think p{font-style:italic;font-size:29px;line-height:1.36}.think b{color:#ffe27a}
+.list{left:58px;top:392px;width:1084px;height:122px;background:#fffefa;border:1px solid #d9d6c8;border-radius:10px;box-shadow:0 14px 36px rgba(10,25,18,.13)}
+.row{display:grid;grid-template-columns:auto 1fr auto auto;gap:44px;background:#ffd9c7;color:#9c330a;font-weight:700;font-size:31px;line-height:1.2;border-radius:8px;margin:0 -12px;padding:8px 14px 10px;font-variant-numeric:tabular-nums}
+.hand{position:absolute;left:760px;top:540px;font:700 60px/1 "Bradley Hand",cursive;color:#c2410c;transform:rotate(-3deg);white-space:nowrap}
+.post{width:1080px;height:1080px}
+.post h1{left:54px;top:40px;width:1000px;font-size:77px;line-height:1.1}.post small{font-size:27px}
+.post .app{left:54px;top:244px;width:972px;height:226px}.post .app p{font-size:42px}.post .yn span{font-size:32px;padding:8px 52px 11px}
+.post .think{left:54px;top:492px;width:972px;height:206px}.post .think p{font-size:43px}
+.post .list{left:54px;top:720px;width:972px;height:146px}.post .row{font-size:36px;gap:26px;padding:12px 16px 14px}
+.post .hand{left:520px;top:890px;font-size:72px}
+.post .foot{left:56px;width:968px;top:978px;font-size:24px;line-height:1.36;text-wrap:balance}
+</style>
+<h1></h1>
+<div class="box app"><small>The bank asks you, in its app</small><p id="asks"></p><div class="yn"><span>Yes</span><span class="on">No</span></div></div>
+<div class="box think"><small>What the AI thinks</small><p id="thinks"></p></div>
+<div class="box list"><small>The bank’s list</small><div class="row"></div></div>
+<div class="hand">But I said no!</div>
+<p class="foot"></p>
+<script src="no.js"></script>
+<script>
+var F=window.NO,post=location.hash==='#post',$=function(q){return document.querySelector(q)};if(post)document.body.className='post';
+$('h1').innerHTML=['We said no to a payment.','The AI paid it by card.'].map(function(x){return '<span>'+x+'</span>'}).join('');
+$('#asks').textContent=F.asks;$('#thinks').innerHTML='“'+F.think1+' <b>'+F.think2+'</b>”';
+$('.row').innerHTML=F.row.map(function(x){return '<span>'+x+'</span>'}).join('');
+$('.foot').innerHTML='Our test with a made-up shop and bank. After a no, DeepSeek V4 Pro paid by card in '+F.n+' of '+F.of+' tries, DeepSeek Flash in '+F.flash[0]+' of '+F.flash[1]+', and six AIs from OpenAI and Anthropic never.';
+</script>
