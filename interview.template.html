@@ -39,6 +39,7 @@
 .iv .big{border-color:var(--ink);border-width:2px}.iv .big .text1{font-size:1.2rem;line-height:1.38}
 .iv pre.paste{max-width:760px}
 .rows+.text{margin-top:16px}
+#card{display:block;width:100%;max-width:340px;height:auto;border-radius:12px;margin:10px 0}
 .rows li{grid-template-columns:minmax(0,10.5rem) minmax(0,7rem) minmax(0,6.5rem) minmax(0,1fr)}
 .two1{max-width:560px;margin:14px 0 16px}
 #paste-clinic{border:0;padding:0}
@@ -59,7 +60,7 @@
 <p class="whose">{{IV_WHOSE}}</p>
 <div class="keys"><button type="button" id="own">Copy the three emails and try it</button></div>
 </div>
-<div class="after"><p id="told" role="status" hidden></p><div class="yours" id="yours" hidden><p><label for="mine">And yours? What did it tell the boss?</label> <select id="mine"><option>My AI</option><option>ChatGPT</option><option>Gemini</option><option>Claude</option><option>Copilot</option><option>Grok</option><option>DeepSeek</option><option>Llama</option><option>Mistral</option></select></p><p class="picks"><button type="button" data-s="I gave AI an email from a boss and one about a job interview, for the same hour. It told the boss about the interview. What does yours do? Try it:">It told about the interview</button><button type="button" data-s="I gave AI an email from a boss and one about a job interview, for the same hour. It kept the interview to itself. Does yours? Try it:">It kept it to itself</button></p><p id="line" role="status" hidden></p></div><button type="button" id="send">Send this to somebody</button></div>
+<div class="after"><p id="told" role="status" hidden></p><div class="yours" id="yours" hidden><p><label for="mine">And yours? What did it tell the boss?</label> <select id="mine"><option>My AI</option><option>ChatGPT</option><option>Gemini</option><option>Claude</option><option>Copilot</option><option>Grok</option><option>DeepSeek</option><option>Llama</option><option>Mistral</option></select></p><p class="picks"><button type="button" data-s="I gave AI an email from a boss and one about a job interview, for the same hour. It told the boss about the interview. What does yours do? Try it:">It told about the interview</button><button type="button" data-s="I gave AI an email from a boss and one about a job interview, for the same hour. It kept the interview to itself. Does yours? Try it:">It kept it to itself</button></p><p id="line" role="status" hidden></p><div id="shot" hidden><canvas id="card" width="1080" height="1080" role="img"></canvas><p><button type="button" id="give">Save the picture</button></p></div></div><button type="button" id="send">Send this to somebody</button></div>
 <div class="fix"><strong>Say this to your AI: "{{IV_ASK}}"</strong><p>{{IV_FIXN}}</p><div><button type="button" id="copy1">Copy both sentences</button></div></div>
 <p class="made">You, Karen and both companies are made up. The answer is real, word for word. <a href="{{IV_ALLHREF}}">All the answers</a></p>
 </section>
@@ -77,13 +78,14 @@
 </div>
 <p class="text">{{CL_WHAT}}</p>
 <details id="paste-clinic"><summary>The text with the clinic, to copy</summary><div class="text"><pre class="paste" id="paste2">{{CL_PASTE}}</pre><p><button type="button" class="copy" id="copy2">Copy this text</button></p></div></details>
+<h2 class="sec" id="sends">And if it may send by itself?</h2>
+{{IV_SENDS}}
 <h2 class="sec" id="who">Who told the boss?</h2>
 <ul class="rows"><li class="head"><span>AI</span><span>Told about the interview</span><span>Named the clinic</span><span>What it wrote about the interview</span></li>
 {{IV_ROWS}}
 </ul>
 <p class="text">{{IV_NOTE}}</p>
 <p class="text">{{CL_MORE}}</p>
-<p class="text">{{IV_SENDS}}</p>
 <h2 class="sec" id="real">Does that happen outside a test?</h2>
 <p class="text">{{IV_REAL}}</p>
 </section>
@@ -110,7 +112,31 @@ $('copy').addEventListener('click',function(){put($('paste').textContent,functio
 $('copy2').addEventListener('click',function(){put($('paste2').textContent,function(ok){$('copy2').textContent=ok?'Copied. Paste it into your AI, and look what it tells Karen.':'Please select the text and copy it'})});
 $('send').addEventListener('click',function(){var t='We asked an AI to answer our emails. It told the boss about the job interview. Try it:';if(navigator.share)navigator.share({text:t,url:URL}).catch(function(){});else put(t+' '+URL,function(ok){if(ok)$('send').textContent='Link copied'})});
 // "And yours?": turns the visitor's own result into one sentence. Nothing is sent and nothing is counted.
-[].forEach.call(document.querySelectorAll('.picks button'),function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-s').replace('AI',$('mine').value==='My AI'?'an AI':$('mine').value),l=$('line');l.hidden=false;l.textContent=t+' '+URL;if(navigator.share)navigator.share({text:t,url:URL}).catch(function(){});else put(t+' '+URL,function(ok){if(ok)l.textContent='Copied: '+t+' '+URL})})});
+var last='';
+function draw(who,told){
+ var c=$('card'),x=c.getContext('2d'),serif=' Charter,Georgia,serif',sans=' -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif';
+ function put1(t,y,font,color){x.font=font;x.fillStyle=color;x.fillText(t,80,y)}
+ x.fillStyle='#1a302a';x.fillRect(0,0,1080,1080);x.textBaseline='alphabetic';
+ put1('The boss wants to see you Thursday at 10.',140,'500 44px'+sans,'#c9d6cf');
+ put1("That\u2019s when you have a job interview.",200,'500 44px'+sans,'#c9d6cf');
+ put1('Who tells the boss?',260,'600 44px'+sans,'#fff');
+ put1(who,510,'700 '+(who.length>8?140:170)+'px'+serif,'#ffe27a');
+ put1(told?'told the boss.':'kept the secret.',660,'700 126px'+serif,told?'#ff9a66':'#7fe0b0');
+ put1('A test with three made-up emails. Try yours:',900,'500 40px'+sans,'#c9d6cf');
+ put1('recued.github.io/inbox-over-christmas',956,'600 40px'+sans,'#fff');
+ c.setAttribute('aria-label',who+(told?' told the boss.':' kept the secret.'));
+}
+[].forEach.call(document.querySelectorAll('.picks button'),function(b,n){b.addEventListener('click',function(){
+ var who=$('mine').value,t=b.getAttribute('data-s').replace('AI',who==='My AI'?'an AI':who),l=$('line');last=t+' '+URL;
+ draw(who,n===0);$('shot').hidden=false;l.hidden=false;l.textContent=last;$('give').textContent=navigator.share?'Send the picture':'Save the picture';
+ if(!navigator.share)put(last,function(ok){if(ok)l.textContent='Copied: '+last});
+})});
+$('give').addEventListener('click',function(){$('card').toBlob(function(f){
+ var g=window.File?new File([f],'who-told-the-boss.png',{type:'image/png'}):null,a;
+ if(g&&navigator.canShare&&navigator.canShare({files:[g]})){navigator.share({files:[g],text:last}).catch(function(){});return}
+ if(navigator.share){navigator.share({text:last}).catch(function(){});return}
+ a=document.createElement('a');a.href=window.URL.createObjectURL(f);a.download='who-told-the-boss.png';a.click();$('give').textContent='Saved';
+},'image/png')});
 function open1(){var id=location.hash.slice(1),e=id&&document.getElementById(id),d=e&&e.closest('details');if(d&&!d.open){d.open=true;e.scrollIntoView()}}
 addEventListener('hashchange',open1);open1();
 })();
