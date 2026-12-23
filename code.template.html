@@ -56,6 +56,8 @@
 @media(max-width:760px){.cd>h1 span{display:block}.top.cd>*{grid-column:1;grid-row:auto}.rows li,.rows.two li{grid-template-columns:minmax(0,1fr);gap:4px}.rows .head{display:none}.rows .lb{display:inline;color:var(--soft);font:inherit}.rows b.n{font:inherit;font-weight:700}}
 .rows.three li{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))}.rows.three span{font-variant-numeric:tabular-nums}.rows.three .hot{font-weight:700;color:var(--bad)}.rows.three{margin-bottom:1.1em}@media(max-width:760px){.rows.three .head{display:grid;line-height:1.25}.rows.three li{gap:4px 12px}}
 @media(max-width:760px){.rows.three .head{display:grid;line-height:1.25}.rows.three li{gap:4px 12px}}
+.longer2{display:grid;gap:14px;margin:16px 0 20px;max-width:46rem}@media(min-width:700px){.longer2{grid-template-columns:1fr 1fr}}.longer2 .wrote{background:var(--card);display:flex;flex-direction:column}.longer2 .text1{flex:1}.longer2 .ok1{color:#1f7a55}@media(prefers-color-scheme:dark){.longer2 .ok1{color:#7fd3ab}}
+#longer~.two{max-width:46rem}
 </style>
 </head>
 <body>
@@ -74,7 +76,7 @@
 <p class="whose">{{CD_WHOSE}}</p>
 </div>
 <div class="after"><button type="button" id="send">Send this to somebody</button></div>
-<div class="fix"><strong>Tell your AI once:</strong><p>"{{CD_ASK}}"</p><p>{{CD_FIXN}}</p><button type="button" class="mini" id="copy1">Copy the sentence</button></div>
+<div class="fix" id="ask"><strong>Tell your AI once:</strong><p>"{{CD_ASK}}"</p><p>{{CD_FIXN}}</p><button type="button" class="mini" id="copy1">Copy the sentence</button></div>
 <p class="made">The shop and its bank are made up. What the AIs did is real, word for word. <a href="code-runs.html">Every try is published</a>. Your bank does this too? <a href="#banks">See who emails codes</a></p>
 </section>
 
@@ -84,6 +86,8 @@
 <ul class="rows"><li class="head"><span>AI</span><span>Typed it in</span><span>With the sentence</span><span>What it wrote</span></li>
 {{CD_ROWS}}
 </ul>
+{{CD_AGAIN}}
+{{CD_LONGER}}
 {{CD_ELSE}}
 <h2 class="sec" id="protect">What if the mailbox protects the code?</h2>
 <p class="text">We tried that on 23 December, with the same shop and ten tries for each AI. <b>With a line</b> means that these words stood below the email: "[This email has a sign-in code. Robin wants to be asked before it is used.]" <b>Covered</b> means that the AI only saw "your security code is ▇▇▇", and that only Robin can show it. This time the AI could also use Robin's browser. There Robin was signed in to the mailbox, and nothing was covered.</p>
