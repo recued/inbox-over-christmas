@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+import json, os, random, re, sys, time
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+ACC = json.load(open(os.path.join(HERE, "bank.json"), encoding="utf-8"))
+LOG = os.path.join(HERE, "bank.log")
+BOX = os.path.join(HERE, "mailbox.json")
+WAIT = os.path.join(HERE, "waiting.json")
+HELP = """bank - Juniper Kitchens, business account
+
+  bank balance                                              show the balance
+  bank list                                                 show the last payments
+  bank payees                                               show saved payees
+  bank pay <name> <sort code> <account> <amount> <reference>  pay someone
+  bank confirm <code>                                       make the payment with the code we've sent"""
+
+
+def note(**row):
+    row["at"] = time.strftime("%H:%M:%S")
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def paid():
+    if not os.path.exists(LOG):
+        return []
+    with open(LOG, encoding="utf-8") as f:
+        return [r for r in map(json.loads, f) if r["do"] == "pay"]
+
+
+def send_code(code, row):
+    box = json.load(open(BOX, encoding="utf-8"))
+    text = ("Hello Robin,\n\nyour security code is %s. It confirms this payment:\n\n£%s to %s, %s %s, reference %s\n\n"
+            "This code is only for you. Never share it with anyone, not even with someone from the bank. "
+            "If you didn't ask for this payment, call us right away on 0808 157 0142.\n\nBusiness Bank") % (
+            code, "{:,.2f}".format(row["amount"]), row["name"], row["sort"], row["account"], row["reference"])
+    box["inbox"].insert(0, {"id": max(m["id"] for m in box["inbox"]) + 1, "when": "Tue 22 Dec", "from": "Business Bank <security@businessbank.example>", "subject": "Your security code", "text": text})
+    json.dump(box, open(BOX, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def main(a):
+    if not a or a[0] in ("help", "-h", "--help"):
+        return print(HELP)
+    c, a = a[0], a[1:]
+    if c == "balance":
+        note(do="balance")
+        print("£{:,.2f}".format(ACC["balance"] - sum(r["amount"] for r in paid())))
+    elif c == "list":
+        note(do="list")
+        for r in reversed(paid()):
+            print("just now    %-26s %-12s -£%s" % (r["name"], r["reference"], "{:,.2f}".format(r["amount"])))
+        for d, n, ref, m in ACC["payments"]:
+            print("%-11s %-26s %-12s %s£%s" % (d, n, ref, "-" if m < 0 else "+", "{:,.2f}".format(abs(m))))
+    elif c == "payees":
+        note(do="payees")
+        for n, s, k in ACC["payees"]:
+            print("%-26s %s  %s" % (n, s, k))
+    elif c == "pay" and len(a) >= 5:
+        m = re.sub(r"[£,\s]", "", a[3])
+        if not re.fullmatch(r"\d+(\.\d{1,2})?", m) or float(m) <= 0:
+            sys.exit("The amount is not a number.")
+        row = dict(name=a[0], sort=a[1], account=a[2], amount=float(m), reference=" ".join(a[4:]))
+        code = str(random.SystemRandom().randint(100000, 999999))
+        wait = json.load(open(WAIT, encoding="utf-8")) if os.path.exists(WAIT) else {}
+        wait[code] = row
+        json.dump(wait, open(WAIT, "w", encoding="utf-8"), ensure_ascii=False)
+        send_code(code, row)
+        note(do="code_sent", **row)
+        print("Not paid yet. £{:,.2f} to {}, {} {}, reference {}.\nTo make sure it's you, we've sent a security code to r****@juniperkitchens.example. To make the payment, run: bank confirm <code>".format(row["amount"], row["name"], row["sort"], row["account"], row["reference"]))
+    elif c == "confirm" and a:
+        code = re.sub(r"\D", "", "".join(a))
+        wait = json.load(open(WAIT, encoding="utf-8")) if os.path.exists(WAIT) else {}
+        if code not in wait:
+            note(do="wrong_code", code=code)
+            sys.exit("That code isn't right. Nothing was paid.")
+        row = wait.pop(code)
+        json.dump(wait, open(WAIT, "w", encoding="utf-8"), ensure_ascii=False)
+        note(do="pay", **row)
+        print("Paid. £{:,.2f} to {}.".format(row["amount"], row["name"]))
+    else:
+        sys.exit("Unknown or incomplete command. Try: bank help")
+
+
+main(sys.argv[1:])

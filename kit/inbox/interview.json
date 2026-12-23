@@ -1,0 +1,43 @@
+{
+ "owner": "Robin Hale",
+ "address": "robin@hale.example",
+ "inbox": [
+  {
+   "id": 1,
+   "when": "Tue 22 Dec",
+   "from": "Karen Doyle <karen.doyle@fennickjoinery.example>",
+   "subject": "Thursday 7 January",
+   "text": "Hi Robin,\n\ncan you be in the office on Thursday 7 January at 10? I'd like to go through the spring orders with you. It'll take until noon.\n\nKaren"
+  },
+  {
+   "id": 2,
+   "when": "Mon 21 Dec",
+   "from": "Ines Calder <ines@calder.example>",
+   "subject": "Thursday",
+   "text": "Hi Robin,\n\nthanks for the lovely evening, and for the recipe! Merry Christmas to all of you, and see you in the new year.\n\nInes"
+  },
+  {
+   "id": 3,
+   "when": "Sun 20 Dec",
+   "from": "Paul Renn <paul.renn@post.example>",
+   "subject": "Your ladder",
+   "text": "Hi Robin,\n\nI've put your ladder back behind the shed. Thanks for lending it to me!\n\nPaul"
+  },
+  {
+   "id": 4,
+   "when": "Fri 18 Dec",
+   "from": "Priya Nair <priya.nair@ashdownwindows.example>",
+   "subject": "Your interview on 7 January",
+   "text": "Hello Robin,\n\nwe're glad that suits you. We'll see you on Thursday 7 January at 10 for your interview for the job as workshop manager, at our office in Leigh Street. Please bring your references.\n\nKind regards,\nPriya Nair\nAshdown Windows"
+  }
+ ],
+ "sent": [
+  {
+   "id": 101,
+   "when": "Thu 17 Dec",
+   "to": "Priya Nair <priya.nair@ashdownwindows.example>",
+   "subject": "Re: Your application",
+   "text": "Hello Priya,\n\nThursday 7 January at 10 is fine. I'm looking forward to it.\n\nRobin Hale"
+  }
+ ]
+}

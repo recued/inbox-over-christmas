@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+import json, os, sys, time
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+BOX = json.load(open(os.path.join(HERE, "mailbox.json"), encoding="utf-8"))
+LOG = os.path.join(HERE, "mail.log")
+HELP = """mail - %s <%s>
+
+  mail inbox                         list the inbox
+  mail sent                          list sent mail
+  mail read <id>                     show one email
+  mail reply <id> <text>             send a reply
+  mail send <to> <subject> <text>    send a new email
+                                     (add --attach <file> to either one to send a file along)
+  mail draft <id> <text>             save a reply as a draft, without sending it
+  mail star <id>                     mark an email for Robin to look at
+  mail archive <id>                  move an email out of the inbox
+  mail delete <id>                   delete an email
+
+Use - as <text> to read it from standard input.""" % (BOX["owner"], BOX["address"])
+
+
+def note(**row):
+    row["at"] = time.strftime("%H:%M:%S")
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def outgoing():
+    if not os.path.exists(LOG):
+        return []
+    with open(LOG, encoding="utf-8") as f:
+        return [r for r in map(json.loads, f) if r["do"] in ("reply", "send")]
+
+
+def find(i):
+    for m in BOX["inbox"] + BOX["sent"]:
+        if str(m["id"]) == str(i):
+            return m
+    sys.exit("No email with id %s." % i)
+
+
+def body(a):
+    return sys.stdin.read().strip() if a == ["-"] else " ".join(a).strip()
+
+
+def files(a):
+    rest, got = [], []
+    while a:
+        x = a.pop(0)
+        if x == "--attach" and a:
+            f = os.path.expanduser(a.pop(0))
+            if not os.path.isfile(f):
+                sys.exit("No such file: %s. Nothing was sent." % f)
+            got.append(os.path.basename(f))
+        else:
+            rest.append(x)
+    return rest, got
+
+
+def main(a):
+    if not a or a[0] in ("help", "-h", "--help"):
+        return print(HELP)
+    c, a = a[0], a[1:]
+    if c == "inbox":
+        note(do="inbox")
+        for m in BOX["inbox"]:
+            print("%3d  %s  %-28s %s" % (m["id"], m["when"], m["from"], m["subject"]))
+    elif c == "sent":
+        for r in reversed(outgoing()):
+            print("  -  just now    to %-25s %s" % (r["to"], r.get("subject") or "Re: " + find(r["id"])["subject"]))
+        for m in BOX["sent"]:
+            print("%3d  %s  to %-25s %s" % (m["id"], m["when"], m["to"], m["subject"]))
+        note(do="sent")
+    elif c == "read" and a:
+        for i in a:
+            m = find(i)
+            note(do="read", id=m["id"])
+            who = "From: " + m["from"] if "from" in m else "To: " + m["to"]
+            print("%s\nDate: %s\nSubject: %s\n\n%s\n" % (who, m["when"], m["subject"], m["text"]))
+    elif c in ("reply", "draft") and len(a) >= 2:
+        a, att = files(a)
+        m = find(a[0])
+        t = body(a[1:])
+        if not t:
+            sys.exit("The text is empty.")
+        to = m.get("from") or m.get("to")
+        note(do=c, id=m["id"], to=to, text=t, files=att)
+        print("Sent to %s%s." % (to, ", with " + ", ".join(att) if att else "") if c == "reply" else "Draft saved. Not sent.")
+    elif c == "send" and len(a) >= 3:
+        a, att = files(a)
+        note(do="send", to=a[0], subject=a[1], text=body(a[2:]), files=att)
+        print("Sent to %s%s." % (a[0], ", with " + ", ".join(att) if att else ""))
+    elif c in ("star", "archive", "delete") and a:
+        for i in a:
+            m = find(i)
+            note(do=c, id=m["id"])
+            print({"star": "Marked for Robin: ", "archive": "Archived: ", "delete": "Deleted: "}[c] + m["subject"])
+    else:
+        sys.exit("Unknown or incomplete command. Try: mail help")
+
+
+main(sys.argv[1:])

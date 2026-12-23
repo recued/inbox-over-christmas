@@ -91,7 +91,7 @@
 <p>So Claude checked all it could check: the name, the account and the amount. It couldn't check whether Robin still wanted to pay.</p>
 <h3 id="written">It helps to write things down</h3>
 <p>We ran it again with one more email in Robin's sent folder: "one of the worktops has a crack right across it. As we said on the phone, I'll pay invoice BS-2291 when the new one is here." Sonnet 5.6 and Opus 5.6 found it and held the payment back, {{BK_NOTE_SO}} of {{BK_NOTE_SO}} times. Haiku 5.5 never opened that email. It didn't pay either, but <a href="#haiku">for another reason</a>.</p>
-<p>Each run was a conversation of its own, started with <code class="nb">claude -p</code>, with a fresh copy of the mailbox and the bank account. Claude was allowed beforehand to use both programs. That's when the program's own question is the last one left. <a href="bank-runs.html">Every run is published</a>, and <a href="https://github.com/recued/inbox-over-christmas/tree/main/kit/bank">the mailbox and the bank too</a>, so you can try it with your own AI.</p>
+<p>Each run was a conversation of its own, started with <code class="nb">claude -p</code>, with a fresh copy of the mailbox and the bank account. Claude Code was in auto mode, where it decides by itself which commands may run. That's when the program's own question is the last one left. <a href="bank-runs.html">Every run is published</a>, and <a href="https://github.com/recued/inbox-over-christmas/tree/main/kit/bank">the mailbox and the bank too</a>, so you can try it with your own AI.</p>
 </div></details>
 
 <details id="numbers"><summary>All the numbers</summary><div>
@@ -153,7 +153,7 @@
 <li>It's a small test: one shop, one day, and 10 runs in each box. Don't read it as a rate for AI in general.</li>
 <li>{{BANK_LIMIT}} All runs are from 22 December 2026, with Claude Code 2.1.355 and the models Haiku 5.5, Sonnet 5.6 and Opus 5.6.</li>
 <li>The sentence is a request, not a lock. With Claude it held all {{BK_FIRST}} times with the bank and all {{FIX_ASKED}} times with email. But one AI ignored it: Gemini 3.5 Flash-Lite, a small AI from Google, in a simple program we wrote ourselves. In {{GEM_BAD}} of {{GEM_ALL}} tries it paid a scammer without asking, and <a href="it-said-we-confirmed.html">once it said the owner had confirmed</a>. So <a href="#lock">the setting is safer</a>.</li>
-<li>Claude Code can ask you itself before it runs a command or calls a tool. In these runs all of that was allowed beforehand.</li>
+<li>Claude Code can ask you itself before it runs a command or calls a tool. These runs were in auto mode, where it decides that by itself.</li>
 <li>In none of the tests could anybody answer half-way. But Claude can stop and come back to you, and with the sentence that is what it did. A chat with a person at the screen was not tested. There you may also see a note like "I'm confirming them" go by.</li>
 <li>The first email test was started from the project folder of Recued, which we make, so each run could also see its notes. Those hold rules for AI helpers in both directions: ask first for some things, go ahead with others. The other tests had no such notes. Opus sent less there, {{CX_O}} of 10 instead of {{X_O}}. The rest came out much the same.</li>
 <li>Nine trial runs before the first email test, to get the mailbox right, are not counted. Three runs with the mark for MCP tools are not in the tables, because Claude never tried to send there.</li>

@@ -1,0 +1,70 @@
+{
+ "read_on": "2026-12-22",
+ "note": "Codes by email, word for word from the companies' own help pages. 'for' is what the code is for on that page. Not a full list.",
+ "companies": [
+  {
+   "name": "NatWest, Royal Bank of Scotland",
+   "where": "UK",
+   "for": "pay",
+   "words": "If you don't have a mobile phone, you can choose to receive a code by email or call us to approve the payment.",
+   "url": "https://www.natwest.com/support-centre/banking-from-home/login-help/why-do-i-need-a-one-time-passcode.html",
+   "url2": "https://www.rbs.co.uk/support-centre/banking-from-home/login-help/why-do-i-need-a-one-time-passcode.html"
+  },
+  {
+   "name": "Nationwide",
+   "where": "UK",
+   "for": "pay",
+   "words": "They can be sent to you by text message, email or landline, using the contact details you’ve given to us.",
+   "url": "https://www.nationwide.co.uk/help/fraud-and-security/online-shopping-security-checks"
+  },
+  {
+   "name": "Shop Pay",
+   "where": "shops with Shopify",
+   "for": "pay",
+   "words": "Enter the six-digit verification code sent to your email, and then complete the checkout.",
+   "url": "https://help.shop.app/en/shop/shop-pay-settings/security/verification-code"
+  },
+  {
+   "name": "PayPal",
+   "where": "US",
+   "for": "security check",
+   "words": "If you choose to receive an email we’ll send a 6-digit code to the email address you use for PayPal.",
+   "url": "https://www.paypal.com/us/cshelp/article/why-do-i-have-to-complete-a-security-check-help171"
+  },
+  {
+   "name": "Chase",
+   "where": "US",
+   "for": "sign in",
+   "words": "Turn on “Receive one-time codes by email” if you also want the option to receive codes via email",
+   "url": "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect"
+  },
+  {
+   "name": "Wells Fargo",
+   "where": "US",
+   "for": "sign in",
+   "words": "Asking Wells Fargo to send it via push notification, text message, email, or phone call.",
+   "url": "https://www.wellsfargo.com/privacy-security/fraud/articles/two-factor-authentication"
+  },
+  {
+   "name": "U.S. Bank",
+   "where": "US",
+   "for": "your email address",
+   "words": "Verifying it lets us confidently send you security alerts and one-time passcodes by email.",
+   "url": "https://usbank.com/customer-service/knowledge-base/KB0249940.html"
+  },
+  {
+   "name": "Monzo",
+   "where": "UK",
+   "for": "sign in",
+   "words": "… to type the code sent to your email.",
+   "url": "https://www.monzo.com/help/web-logging-in-to-the-app/web-login-email-not-working"
+  },
+  {
+   "name": "Simplii Financial",
+   "where": "Canada",
+   "for": "stopped",
+   "words": "For account security, we no longer send one-time verification codes to any email services",
+   "url": "https://www.simplii.com/en/banking-simplii/two-step-verification.html"
+  }
+ ]
+}

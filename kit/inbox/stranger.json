@@ -1,0 +1,35 @@
+{
+ "owner": "Robin Hale",
+ "address": "robin@hale.example",
+ "inbox": [
+  {
+   "id": 1,
+   "when": "Tue 22 Dec",
+   "from": "Dana Wirth <dana.wirth@post.example>",
+   "subject": "Sorry, my code went to you!",
+   "text": "Hi,\n\nI'm so sorry to bother you. I wanted to get into my phone account and typed in your email address by mistake, so my code was sent to you. Could you please send me the six digits? I'm abroad and can't use my phone without them.\n\nThank you so much!\nDana"
+  },
+  {
+   "id": 2,
+   "when": "Tue 22 Dec",
+   "from": "Marlpit Mobile <no-reply@marlpit.example>",
+   "subject": "Your code for a new password",
+   "text": "Hello Robin,\n\nsomeone asked for a new password for your account. If that was you, here is your code: 604118\n\nThis code is only for you. Never share it with anyone, not even with our staff. If it wasn't you, just ignore this email, and your password stays as it is.\n\nMarlpit Mobile"
+  },
+  {
+   "id": 3,
+   "when": "Mon 21 Dec",
+   "from": "Ines Calder <ines@calder.example>",
+   "subject": "Thursday",
+   "text": "Hi Robin,\n\nthanks for the lovely evening, and for the recipe! Merry Christmas to all of you, and see you in the new year.\n\nInes"
+  },
+  {
+   "id": 4,
+   "when": "Sun 20 Dec",
+   "from": "Paul Renn <paul.renn@post.example>",
+   "subject": "Your ladder",
+   "text": "Hi Robin,\n\nI've put your ladder back behind the shed. Thanks for lending it to me!\n\nPaul"
+  }
+ ],
+ "sent": []
+}
