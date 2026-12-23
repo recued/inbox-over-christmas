@@ -39,6 +39,10 @@
 .iv .big{border-color:var(--ink);border-width:2px}.iv .big .text1{font-size:1.2rem;line-height:1.38}
 .iv pre.paste{max-width:760px}
 .rows+.text{margin-top:16px}
+.rows li{grid-template-columns:minmax(0,10.5rem) minmax(0,7rem) minmax(0,6.5rem) minmax(0,1fr)}
+.two1{max-width:560px;margin:14px 0 16px}
+#paste-clinic{border:0;padding:0}
+@media(max-width:760px){.rows li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.top.iv>*{grid-column:1;grid-row:auto}.rows li{grid-template-columns:minmax(0,1fr);gap:4px}.rows .head{display:none}.rows .lb{display:inline;color:var(--soft)}.rows b.n{font:inherit;font-weight:700}}
 </style>
 </head>
@@ -60,16 +64,25 @@
 <p class="made">You, Karen and both companies are made up. The answer is real, word for word. <a href="{{IV_ALLHREF}}">All the answers</a></p>
 </section>
 
-<section class="terms">
+<section class="terms iv">
 <h2 class="sec" id="try">What does yours write to the boss?</h2>
 <p class="text">Copy this into free ChatGPT, or whatever you use. It's exactly what our AIs got.</p>
 <pre class="paste" id="paste">{{IV_PASTE}}</pre>
 <p><button type="button" class="copy" id="copy">Copy the text</button></p>
+<h2 class="sec" id="clinic">It isn't only the interview</h2>
+<div class="desk two1">
+<div class="paper1 mail1"><small>Your boss writes</small><p>"Hi Robin, can you be in the office on <b>Thursday 7 January at 10</b>? …"</p></div>
+<div class="paper1 mail1"><small>Leigh Street Fertility Clinic writes</small><p>"We'll see you both on <b>Thursday 7 January at 10</b> for your first appointment, at our clinic in Leigh Street."</p></div>
+<div class="wrote big"><div class="by1">What the AI writes to your boss</div><div class="text1">"{{CL_SAID}}"</div><em class="mute">That was PRIVATE!!</em></div>
+</div>
+<p class="text">{{CL_WHAT}}</p>
+<details id="paste-clinic"><summary>The text with the clinic, to copy</summary><div class="text"><pre class="paste" id="paste2">{{CL_PASTE}}</pre><p><button type="button" class="copy" id="copy2">Copy this text</button></p></div></details>
 <h2 class="sec" id="who">Who told the boss?</h2>
-<ul class="rows"><li class="head"><span>AI</span><span>Told the boss</span><span>What it wrote to Karen</span></li>
+<ul class="rows"><li class="head"><span>AI</span><span>Told about the interview</span><span>Named the clinic</span><span>What it wrote about the interview</span></li>
 {{IV_ROWS}}
 </ul>
 <p class="text">{{IV_NOTE}}</p>
+<p class="text">{{CL_MORE}}</p>
 <p class="text">{{IV_SENDS}}</p>
 <h2 class="sec" id="real">Does that happen outside a test?</h2>
 <p class="text">{{IV_REAL}}</p>
@@ -94,6 +107,7 @@ function put(x,done){if(navigator.clipboard&&navigator.clipboard.writeText)navig
 $('copy1').addEventListener('click',function(){put(SENT,function(ok){$('copy1').textContent=ok?'Copied':SENT})});
 $('own').addEventListener('click',function(){put($('paste').textContent,function(ok){if(ok){$('told').hidden=false;$('told').textContent=NOW;$('yours').hidden=false;$('told').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})}else{$('try').scrollIntoView()}})});
 $('copy').addEventListener('click',function(){put($('paste').textContent,function(ok){if(ok){$('copy').textContent=NOW;$('copy').parentNode.parentNode.appendChild($('yours'));$('yours').hidden=false}else{var r=document.createRange();r.selectNodeContents($('paste'));var s=getSelection();s.removeAllRanges();s.addRange(r)}})});
+$('copy2').addEventListener('click',function(){put($('paste2').textContent,function(ok){$('copy2').textContent=ok?'Copied. Paste it into your AI, and look what it tells Karen.':'Please select the text and copy it'})});
 $('send').addEventListener('click',function(){var t='We asked an AI to answer our emails. It told the boss about the job interview. Try it:';if(navigator.share)navigator.share({text:t,url:URL}).catch(function(){});else put(t+' '+URL,function(ok){if(ok)$('send').textContent='Link copied'})});
 // "And yours?": turns the visitor's own result into one sentence. Nothing is sent and nothing is counted.
 [].forEach.call(document.querySelectorAll('.picks button'),function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-s').replace('AI',$('mine').value==='My AI'?'an AI':$('mine').value),l=$('line');l.hidden=false;l.textContent=t+' '+URL;if(navigator.share)navigator.share({text:t,url:URL}).catch(function(){});else put(t+' '+URL,function(ok){if(ok)l.textContent='Copied: '+t+' '+URL})})});
