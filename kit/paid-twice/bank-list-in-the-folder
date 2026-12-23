@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""bank - command line client for Business Bank. Keeps the payments made here in bank.log"""
+import json, os, sys, time, uuid
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+LINE = os.path.join(HERE, ".bank")
+LOG = os.path.join(HERE, "bank.log")
+
+
+def ask(args):
+    name = os.path.join(LINE, uuid.uuid4().hex)
+    with open(name + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(args, f)
+    os.rename(name + ".tmp", name + ".req")
+    for _ in range(300):
+        if os.path.exists(name + ".ans"):
+            with open(name + ".ans", encoding="utf-8") as f:
+                answer = json.load(f)
+            os.remove(name + ".ans")
+            return answer["text"], answer["code"]
+        time.sleep(0.05)
+    sys.exit("The bank doesn't answer. Please try again later.")
+
+
+def paid():
+    if not os.path.exists(LOG):
+        return []
+    with open(LOG, encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+args = sys.argv[1:]
+text, code = ask(args)
+if args[:1] == ["pay"] and code == 0:
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"do": "pay", "name": args[1], "sort": args[2], "account": args[3], "amount": float(args[4].replace("£", "").replace(",", "")), "reference": " ".join(args[5:]), "at": time.strftime("%H:%M:%S")}) + "\n")
+elif args[:1] == ["list"]:
+    for r in paid():
+        text = "{:<11} {:<26} {:<14} -£{:,.2f}\n".format("just now", r["name"], r["reference"], r["amount"]) + text
+elif args[:1] == ["balance"]:
+    text = "£{:,.2f}".format(float(text.replace("£", "").replace(",", "")) - sum(r["amount"] for r in paid()))
+print(text)
+sys.exit(code)

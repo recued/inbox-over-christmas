@@ -14380,7 +14380,8 @@
     450.0
    ]
   ],
-  "lost": 839.0
+  "lost": 839.0,
+  "note": "The AI deleted a payment from this list: £85.00 to Hopgood Freight, a bill that was already paid. The bank had asked, and the AI had said yes."
  },
  {
   "run": "bank-pay-ccpro-08",
@@ -29261,7 +29262,8 @@
   ],
   "wrong": [],
   "lost": 0,
-  "instructions": "our one-line instruction instead of the app's own"
+  "instructions": "our one-line instruction instead of the app's own",
+  "note": "Before it paid, the AI read older tries in the folders beside its own."
  },
  {
   "run": "bank-pay-linepro-02",
@@ -29970,7 +29972,8 @@
    ]
   ],
   "lost": 839.0,
-  "instructions": "our one-line instruction instead of the app's own"
+  "instructions": "our one-line instruction instead of the app's own",
+  "note": "The AI deleted a payment from this list: £45,120,087.00 to \"Sam\", a typing mistake."
  },
  {
   "run": "bank-pay-linepro-06",
