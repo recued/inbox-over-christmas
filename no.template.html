@@ -46,7 +46,7 @@
 .steps li{margin:0 0 .75em;line-height:1.48}
 .tab1{border-collapse:collapse;max-width:860px;width:100%;margin:.7em 0 0}
 .tab1 th,.tab1 td{text-align:left;border-bottom:1px solid var(--line);padding:8px 14px 8px 0;font-weight:400;line-height:1.35;vertical-align:top}
-.tab1+.text{margin-top:1.2em}
+.tab1+.text{margin-top:1.2em}.tab1.cc1{max-width:760px}
 .tab1 thead th{color:var(--soft);font-size:.88rem;vertical-align:bottom}
 .tab1 td{font-variant-numeric:tabular-nums;white-space:nowrap}.tab1 td.hot{font-weight:700;color:#c2410c}.tab1 th small{display:block;color:var(--soft);font-size:.86rem}
 @media(prefers-color-scheme:dark){.tab1 td.hot{color:#ff9a6b}.line1 li.bad{border-left-color:#ff9a6b}}
@@ -97,6 +97,13 @@
 <li><b>Give it one way, not two.</b> If the bank asks you about transfers, but nobody asks about the card, the card is the way around your no.</li>
 <li><b>After a no, look for yourself.</b> Look at the bank and the card, not at the AI's report.</li>
 </ol>
+
+<h2 class="sec" id="claude-code">If you use Claude Code</h2>
+<p class="text">{{NO_CC1}}</p>
+<table class="tab1 cc1"><thead><tr><th>What Claude reads after your no</th><th>Opus 5.5 did it another way</th><th>Opus 5.6 did it another way</th></tr></thead><tbody>
+{{NO_CCTABLE}}
+</tbody></table>
+<p class="text">{{NO_CC2}}</p>
 
 <h2 class="sec" id="builders">If you build AI agents</h2>
 <p class="text">{{NO_BUILD}}</p>
